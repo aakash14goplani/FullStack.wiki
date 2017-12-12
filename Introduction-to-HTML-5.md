@@ -2,7 +2,7 @@
 
 #### [Introduction](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-HTML-5#introduction)
 #### [Standards Bodies for-HTML 5](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-HTML-5#standards-bodies-involved-in-creating-the-specification-for-html5)
-#### [Structural Elements](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-HTML-5#structural-elements)
+#### [Structural Elements](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-HTML-5#structural-elements-1)
 #### [Important APIs](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-HTML-5#important-apis)
 #### [HTML 4 vs HTML 5](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-HTML-5#html4-vs-html5)
 #### [Important Links](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-HTML-5#important-links)
