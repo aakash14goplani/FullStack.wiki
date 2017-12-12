@@ -66,3 +66,5 @@ There are a number of new elements in JavaScript APIs that are introduced in HTM
 
 6. **`<nav>...</nav>` element**: Now one of the most common elements found inside a header or footer is the nav element. The nav element is a logical container for site navigation. This is explicitly reserved for links that point to locations a part of the origin web page. So, in other words, you would have links to the Contact, About Us, and Events pages of the website, but you wouldn't add in links to other domains from inside the nav structure. You can certainly still add those links inside the header and footer, but you just don't include them inside a nav element itself.
 
+7. Other important tags are: `<meter>`, `<progress>`, `<time>`, `<figure>`, `<figcaption>`, `<details>`, `<summary>`, `<mark>`, `<bdi>`, `<wbr>`, `<output>`, `<embed>`, `<video>`, `<source>`, `<datalist>`, `<math>`
+
