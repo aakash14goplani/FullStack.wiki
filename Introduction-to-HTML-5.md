@@ -68,3 +68,121 @@ There are a number of new elements in JavaScript APIs that are introduced in HTM
 
 7. Other important tags are: `<meter>`, `<progress>`, `<time>`, `<figure>`, `<figcaption>`, `<details>`, `<summary>`, `<mark>`, `<bdi>`, `<wbr>`, `<output>`, `<embed>`, `<video>`, `<source>`, `<datalist>`, `<math>`
 
+### Important APIs
+
+1. Graphics and Typography
+2. Interaction, Events, and Messaging
+3. Storage and Files
+4. Real Time Communications
+5. Web Components
+6. Performance Analysis
+7. Security and Privacy
+8. Drag and Drop
+9. Async
+10. History 
+11. Service Workers
+
+### HTML4 vs. HTML5
+
+Now that you have a lot of context to work with, let's turn our attention to some code. What we'll do is quickly review an HTML4 page and then look at the equivalent page written in HTML5. 
+```html
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+   <head></head>
+   <body>
+      <style type="text/css">
+         ...
+      </style>
+
+      <script type="text/javascript">
+         ...
+      </script>
+      <div id="container">
+         <div id="header">
+            <div id="nav"></div>
+         </div>
+         <div id="section-right-rail">
+            <div id="article-asset-1">
+               <div>...</div>
+            </div>
+         </div>
+         <div id="footer"></div>
+      </div>
+      <script src="/abc.js" type="text/javascript"></script>
+   </body>
+</html>
+```
+* And the first thing you'll notice is I'm declaring a DOCTYPE. Now this is set as a Transitional DOCTYPE. And this is important because we want to give a clue to the browsers of how to interpret this page as it encounters the markup. Being a good XHTML citizen, I went ahead and put in a namespace, again, so the browser knows how to interpret the markup, and what sort of rules to enforce as it's interpreting the page. 
+
+* Further down, there's a little style that's being applied to the page. And I'm setting the content type to text/css. And also the same thing with JavaScript, the content type is being set to text/javascript.   
+
+So now let's take a look at the same page writing a little bit different using HTML5, and let's discuss some of the differences. Now when we take a look at the HTML5 page in the browser, it's basically the same thing except we'll notice a few changes that are actually quite considerable.
+```html
+<!DOCTYPE HTML">
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <title>The HTML5 Herald</title>
+      <meta http-equiv="refresh" content="30">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <!--[if lt IE 9]>
+         <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script>
+      <![endif]-->
+   </head>
+   <body>
+      <style>
+         ...
+      </style>
+
+      <script>
+         ...
+      </script>
+      <main>
+         <header>
+            <nav></nav>
+         </header>
+         <section id="right-rail">
+            <article id="asset-1">
+               <h1>...</h1>
+               <a href="/pqr.htm">
+                  <figure>
+                     <figcaption>This is a caption</figcaption>
+                     <img src="xyz.jpg" />
+                  </figure>
+               </a>
+            </article>
+         </section>
+         <footer></footer>
+      </main>
+      <script src="/abc.js" type="text/javascript"></script>
+   </body>
+</html>
+```
+* So now let's take a look at the underlying markup so we can talk about some of the differences that you'll see there. Now here inside the code, you'll notice on line 1, we still have DOCTYPE, but it's just HTML. That's all there is. We don't need to create a traditional DOCTYPE or a standards DOCTYPE or anything like that. This just says HTML. And this flags to the browser that it can interpret this page as an HTML5 page. 
+
+* And that does two things. 
+   * Number one, it gives you the ability to access all the new elements and JavaScript APIs on the page. 
+   * And, number two, it does away with some of the very strict rules that were in force with XHTML. 
+
+* Now I'm setting the language for the page, and then you'll see some best practices used in this page that you want to pay close attention to. 
+
+* So here I'm saying that the character set for the page is `utf-8`. And then the `http-equiv`, `x-ua-compatible`, content set to `ie=edge` only has relevance for Internet Explorer and basically is telling Internet Explorer to try and use the latest version possible. 
+
+* Down here `viewport`, this is important for mobile devices. Here it's saying you want the width of the page to be device width and setting the initial zoom level or the initial scale to 1. 
+
+* Now as we come down the page a little bit, again, we've got style and script elements. But you'll notice the type attribute is missing from style and script. So pretty much for styling a page, CSS has exclusively been the only language we've used for a very long time. So CSS is the default language used for the style element, so you no longer have to add it. For scripts, JavaScript has been the de facto standard for a very long time. There was once a day where you might add interactivity to page using VBScript, but that was a very long time ago, and you won't see that anymore these days. So JavaScript is the default language. So when you're doing inline scripts, you do not need the type element. 
+
+* Now when we talk about loading scripts in from external sources, down here I'm bringing in scripts using an extra request so the type argument is required. But it's only required when you're referencing external JavaScript. 
+
+* Let's go back up to the top of the page for a moment. Now if we take a look at the contents of the page, you'll notice that many of the elements are quite different. So within the body of the page, first, we have the main element. And with the main element, you can have one and only one main element on each HTML5 page. Inside of that, we have the header for the page itself. And then inside the header, we have nav. 
+
+* Now the nav element as you may recall from the slides said that any links or navigation found within that element point to a location within the website itself. So we're not linking to external sites from here. So we're saying this is the navigation for the site here itself. And that's very important for search engines. So that makes up most of the header, which is the navigation. And now we have an article on the page. Now the article wraps up the primary content for the page. This does not have the same restrictions as the main element. You can have more than one article on the page. And, in fact, a very practical application might be, let's say, you're building a website for an actual magazine. You may have more than one article on the page, but this gives a heavier weight to the content found in these elements, especially when it comes to search indexing. 
+
+* Now something else that you might find interesting is that inside the article, I also have an h1 element. Now before you could have one and only one `h1` element on the page in order to achieve high search engine rankings. But now since elements have a semantic meaning to their parent, you could have an `h1` inside the header and inside the article and perhaps even inside the footer. So now you're not stuck with saying that this is the heading, the main heading for the entire page. So depending on the container that it's in, you can say that this is the main heading for that specific container. And so in this instance, this is the main header of the article. 
+
+* Now next we have a section, and sections are used to create logical groupings of content that's on the page. Now before HTML5 we would just use divs everywhere. And divs are great. And often the practical application between a `div` and a `section`, they're basically the same thing. But what you want to do is use `div's` when you need to change the appearance of something on the page. So if you need a container to attach some style rules to, then you'd use a `div`. Now you use a `section` when you want to create a logical group between elements. But it doesn't have any sort of change on the final UI. 
+
+* So, here I'm creating a section, and inside that section, I have an anchor tag. Now what's interesting about this anchor tag is that before in previous versions of HTML, you could not have a block level element wrapped by an anchor. Now what do I mean by that? Well if we go back to our page, you'll notice that this whole image along with the caption is a link. And that is established by one single anchor tag. So that anchor wraps around the image and the caption, which provides a link for the whole thing. So now you can use anchors to provide links to block level items, as well as inline items. So you'll also see the use of the figure and figcaption elements here to wrap up the image on the page. 
+
+* And then, finally, we're saying this semantically is the footer of the page, which includes some more links to information about me. And so now if you take a look at the overall skeleton of the page, inside the body, we have a main element with a header, an article, and a footer. And so when a search engine looks at this page, it has a very good idea of what to consider important and not important when it comes to relating to search terms. Now that you've had an introduction to the code, let's talk about how you might get started building one of your first HTML5 pages.
