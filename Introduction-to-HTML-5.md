@@ -186,3 +186,11 @@ So now let's take a look at the same page writing a little bit different using H
 * So, here I'm creating a section, and inside that section, I have an anchor tag. Now what's interesting about this anchor tag is that before in previous versions of HTML, you could not have a block level element wrapped by an anchor. Now what do I mean by that? Well if we go back to our page, you'll notice that this whole image along with the caption is a link. And that is established by one single anchor tag. So that anchor wraps around the image and the caption, which provides a link for the whole thing. So now you can use anchors to provide links to block level items, as well as inline items. So you'll also see the use of the figure and figcaption elements here to wrap up the image on the page. 
 
 * And then, finally, we're saying this semantically is the footer of the page, which includes some more links to information about me. And so now if you take a look at the overall skeleton of the page, inside the body, we have a main element with a header, an article, and a footer. And so when a search engine looks at this page, it has a very good idea of what to consider important and not important when it comes to relating to search terms. Now that you've had an introduction to the code, let's talk about how you might get started building one of your first HTML5 pages.
+
+### Important Links
+
+1. [The HTML 5 JavaScript API Index](http://html5index.org/)
+1. [HTML5 Elements supported by browsers](http://html5please.com/)
+1. [Platform for HTML 5](http://platform.html5.org/)
+1. [A place to check weather a particular functionality is supported by browser](https://caniuse.com/)
+1. [Download General or Custom HTML5 templates](http://html5boilerplate.com/)
