@@ -32,3 +32,25 @@
 
 ### SHA1
 
+* Git, at its core, is just a map. That means that it's a table with keys and values. 
+
+* The values are just sequences of bytes, for example the content of a text file or even a binary file. Any sequence of bytes can be a value. 
+
+* You can give a value to Git, and it will calculate a key for you, a hash. Git calculates hashes with a SHA1 algorithm.
+
+* Every piece of content has its own SHA1. For example, let's take a piece of content, the string `Aakash Goplani`. If you ask Git to generate a SHA1 out of this string, then you will get this hash, exactly this one. There is only one hash for this string. SHA1s are 20 bytes in hexadecimal format, so they are a sequence of 40 hex digits. These will be Git's key to store this content in the map. 
+
+* We can also calculate the SHA1 on command line using a low-level plumbing command: `git hash-object`, 
+```shell
+C:\Users\AakashGoplani>echo "Aakash Goplani" | git hash-object --stdin
+4b35045ce6e4713079261b2c1ead538091d37a86
+```
+
+* And here is the result. This is the SHA1 for the string `Aakash Goplani`. If you change anything in the content, a single letter, for example, 
+```shell
+C:\Users\AakashGoplani>echo "aakash goplani" | git hash-object --stdin
+319d1f20eb31670585f1dba0fdc39c27698d4856
+```
+then you get a completely different SHA1. Every object in Git repository has a SHA1. 
+
+* If you put the string `Aakash Goplani` in the file and store this filing Git, then the SHA1 we just generated will identify the file. Directories also have their own SHA1, as do comments and so on.
