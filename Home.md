@@ -6,6 +6,8 @@
    * #### [Drawing Shapes, Charts, and More](Drawing-Shapes,-Charts,-and-More)
    * #### [Drag and Drop](Drag-and-Drop)
 
+### [GitHub](GitHub-Notes)
+
 ### [CSS 3](CSS-3-Notes)
 ### [SASS](SASS-Notes)
 ### [LESS](LESS-Notes)
