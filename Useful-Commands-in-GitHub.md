@@ -12,6 +12,8 @@ Name | Usage | Example
 `git push` | Updates remote refs using local refs, while sending objects necessary to complete the given refs. | `git push origin master`
 `git hash-object` | Computes the object ID value for an object with specified type with the contents of the named file (which can be outside of the work tree), and optionally writes the resulting object into the object database. | `echo "text message" or symbol git hash-object --stdin`
 `git cat-file` | In its first form, the command provides the content or the type of an object in the repository | `git cat-file SHA1_key -t` OR `git cat-file SHA1_key -s` OR `git cat-file SHA1_key -p`
+`git count-objects` | This counts the number of unpacked object files and disk space consumed by them, to help you decide when it is a good time to repack | `git count-objects`
+`git tag` | Git has the ability to tag specific points in history as being important. Typically people use this functionality to mark release points (v1.0, and so on) | `git tag -a mytag -m "myTag"`
 
 
 **Windows Commands**
