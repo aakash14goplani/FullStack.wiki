@@ -9,5 +9,5 @@ Name | Usage | Example
 `git commit` | Record changes to the repository. Stores the current contents of the index in a new commit along with a log message from the user describing the changes. | `git commit -m "message"` OR `git commit -am "message"`
 `git pull` | Incorporates changes from a remote repository into the current branch | `git pull origin master`
 `git push` | Updates remote refs using local refs, while sending objects necessary to complete the given refs. | `git push origin master`
-`git hash-object` | Computes the object ID value for an object with specified type with the contents of the named file (which can be outside of the work tree), and optionally writes the resulting object into the object database. | `echo "text message" | git hash-object --stdin`
-`git cat-file` | In its first form, the command provides the content or the type of an object in the repository | `git cat-file SHA1_key -t|-s|-p`
+`git hash-object` | Computes the object ID value for an object with specified type with the contents of the named file (which can be outside of the work tree), and optionally writes the resulting object into the object database. | `echo "text message" or symbol git hash-object --stdin`
+`git cat-file` | In its first form, the command provides the content or the type of an object in the repository | `git cat-file SHA1_key -t` OR `git cat-file SHA1_key -s` OR `git cat-file SHA1_key -p`
