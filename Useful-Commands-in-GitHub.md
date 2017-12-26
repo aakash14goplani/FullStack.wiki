@@ -19,3 +19,4 @@ Name | Usage | Example
 ----|----|----
 `start` | This command opens windows explorer/file. | `start folder/file_name`
 `cat` | This command reads content of a file. | `cat file_name`
+`ls` | This command list the contents within directory. | `ls`
