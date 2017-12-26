@@ -1,0 +1,13 @@
+**[Detailed Documentation](https://git-scm.com/docs)**
+
+Name | Usage | Example
+----|----|----
+`git init`| This command creates an empty Git repository - basically a .git directory with subdirectories for objects, refs/heads, refs/tags, and template files.|`git init`
+`git add` | Add file contents to the index | `git add .` OR `git add <file_name> `
+`git revert` | The staged information (files added using `git add`) for selected paths are reverted to that of the HEAD version | `git revert`
+`git status` | Show the working tree status. Displays paths that have differences between the index file and the current HEAD commit, paths that have differences between the working tree and the index file, and paths in the working tree that are not tracked by Git | `git status`
+`git commit` | Record changes to the repository. Stores the current contents of the index in a new commit along with a log message from the user describing the changes. | `git commit -m "message"` OR `git commit -am "message"`
+`git pull` | Incorporates changes from a remote repository into the current branch | `git pull origin master`
+`git push` | Updates remote refs using local refs, while sending objects necessary to complete the given refs. | `git push origin master`
+`git hash-object` | Computes the object ID value for an object with specified type with the contents of the named file (which can be outside of the work tree), and optionally writes the resulting object into the object database. | `echo "text message" | git hash-object --stdin`
+`git cat-file` | In its first form, the command provides the content or the type of an object in the repository | `git cat-file SHA1_key -t|-s|-p`
