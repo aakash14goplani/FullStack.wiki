@@ -5,6 +5,9 @@
 #### [SHA1](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-GitHub#sha1-1)
 #### [Storing Things](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-GitHub#storing-things-1)
 #### [First Commit](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-GitHub#first-commit-1)
+#### [Versioning](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-GitHub#versioning-1)
+#### [Annotated Tags](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-GitHub#annotated-tags-1)
+#### [Conclusion](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-GitHub#conclusion-1)
 
 ### Introduction
 
@@ -186,3 +189,117 @@ The other blob, well this one looks familiar because it's the same SHA1 as the m
 * In the meantime, let's look at the object database again. The recipes tree is pointing at the blob with the content of the README file, and it's also pointing at the blob with the content of apple_pie.txt, which is the same content as the menu.txt file, so it's actually the same blob. And there you are, the whole object database, all of it.
 ![image 1](https://github.com/aakash14goplani/FullStack/blob/master/images/image-1-cookbook-1.png)
 One small note about this. If you tried building this exact same project, and you tried giving the exact same commands that I gave to Git, then you will see that you get exactly the same SHA1s for all the trees and all the blobs. However, the SHA1 of the commit, that one will be different because you have different data in your commit, a different owner and a different commit date. The important thing to understand here is that there is no magic behind SHA1. If you have the same content I do, then you get the same hashes. A commit is also just a piece of content, and your commit has different content than mine, so you get a different hash. It's as simple as that.
+
+### Versioning
+
+* First, let's change a file. I will edit the _menu.txt_ file. I will add the name of another recipe to it, _Cheesecake_. Let's save the file. And now `git status` tells us that the file has changed, so let's stage it with `git add` and create a new commit. 
+```shell
+$ git status
+On branch master
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git checkout -- <file>..." to discard changes in working directory)
+
+        modified:   menu.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ git add .
+warning: LF will be replaced by CRLF in menu.txt.
+The file will have its original line endings in your working directory.
+```
+
+* Now our working area is aligned again, and if we look at the log, we can see both commits. 
+```shell
+$ git log
+commit 22a1bdfec6dc4dc061256fce79cbb6a5c3b13908 (HEAD -> master)
+Author: aakash14goplani <goplaniaakash14@gmail.com>
+Date:   Wed Dec 27 01:42:58 2017 +0530
+
+    File updated
+
+commit 101955bd89d0bc988b8e88f33b54986927090b46
+Author: aakash14goplani <goplaniaakash14@gmail.com>
+Date:   Tue Dec 26 22:27:28 2017 +0530
+
+    First Commit!
+```
+
+* Let's use the now familiar cat-file to peek inside this second commit. There, this commit has something more than the first one. 
+```shell
+$ git cat-file -p 22a1bdfec6dc4dc061256fce79cbb6a5c3b13908
+tree 3448ae5948efcbabc5ad725bc124d78294562e8e
+parent 101955bd89d0bc988b8e88f33b54986927090b46
+author aakash14goplani <goplaniaakash14@gmail.com> 1514319178 +0530
+committer aakash14goplani <goplaniaakash14@gmail.com> 1514319178 +0530
+
+File updated
+```
+It has a parent. The parent is the first commit of course. **Commits are linked**. That makes sense. Most commits have a parent. The very first commit is an exception. So, the commits are linked like this. Also, if you look at the hash of the tree that this second commit is pointing at, you will see that this is a brand new tree. It's not the same tree that the first commit was pointing at. It's like a different root. 
+
+* Let's look at the content of this tree.
+```shell
+$ git cat-file -p 3448ae5948efcbabc5ad725bc124d78294562e8e
+100644 blob c058fb19592494dcc29ed0ea712cbbf92fa192e4    menu.txt
+040000 tree 3ee76fde69b730530f1682f1f51789e89cf30500    recipes
+```
+So, now we can see that the tree contains another tree, the _recipes folder_ and the blob _menu.txt_. Now, _menu.txt_ is a branch new blob itself because this file has changed. So, if we cat-file it, we can see that it has the new content of the file, all of it, including both Apple Pie and Cheesecake. 
+```shell
+$ git cat-file -p c058fb19592494dcc29ed0ea712cbbf92fa192e4
+Apple Pie
+Cheesecake
+```
+
+* However, the tree here that lists the content of the recipes directory, this one is the same object that we already had in the database since the first commit. Because the contents of this directory haven't changed, so there is no more reason to create a new object. **Git can just use the object that was already in the database**. 
+
+* So here is the file structure of the object database after our second commit. 
+![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/image-2-cookbook-1.png)
+The new commit is pointing to a new tree, which is pointing to a new blob and to the same tree as the first commit. Now it's clear why this tree must be new. This blob has changed, so the content of this tree must be different because it's pointing to a different blob. As usual, if you change anything in a piece of content, then you get a whole new object with a whole new SHA1.   
+
+* This tree, however, it hasn't changed because nothing inside the directory changed, so Git can reuse the same object. That's one of the reasons why Git is so efficient. It doesn't store things more than once. We changed a single file, so Git stored a new blob, and in our case a new tree and a new commit because they are ultimately pointing at that new file, so they are changed. The recent commits are really small, so that's still extremely efficient. 
+
+* If you count the number of object in this diagram, it's two commits plus six strings and blobs, eight objects in total. This is the current number of objects in the object database. Let's double-check it. The database itself is getting a bit crowded, so instead of counting the files let's use one of those seldom- used plumbing commands, `git count-objects`. 
+```shell
+$ git count-objects
+8 objects, 79 kilobytes
+```
+And there you are, eight objects and they take a very small amount of disk space. 
+
+* Speaking of efficiency, you might be surprised that **Git stores a new blob every time you change a file**. What if I have a huge file and I only change a single line? Will Git store an entire new blob in this case and duplicate the rest of the file? Well, not really. Git also does another layer of optimizations to save more space. For example, as you keep working and adding content to the repository, Git might decide to store only the differences between the two files or even compress multiple objects in the same physical file. By the way, that kind of stuff is the reason for those mysterious info and pack directories in the database. 
+
+* It's good enough to think of each commit, blob, or tree as just files, separate files that are hashed and stored in the database. At commence level, this how Git actually works, and then it has another layer of optimizations that are probably not interesting to you unless you're working on the Git source code. Just know this. When it comes to being efficient, you can assume that Git always does the right thing.
+
+### Annotated Tags
+
+* A tag is like a label for the current state of the project. There are actually two types of tags in Git, regular tags and annotated tags. Tags are object in Git
+
+* Annotated tags are the ones that come with a message. To create an annotated tag, you could use the `git tag` command with the `-a` argument, and you need a name for the tag, and you also need some kind of message here. 
+```shell
+$ git tag -a mytag -m "myTag"
+```
+We have an annotated tag. It's similar to creating a commit, and in fact an annotated tag is also an object in Git's object database, like commit. Let's use cat-file to peek inside it. In case of tags, cat-file can take either the tag's hash or the tag's name. I don't know the hash right now, so I will use the name of the tag. And here is the tag. 
+```shell
+$ git cat-file -p mytag
+object eff82d1e671ffac429f504ccf69a9927ffa139cb
+type commit
+tag mytag
+tagger aakash14goplani <goplaniaakash14@gmail.com> 1514321131 +0530
+
+myTag
+```
+It contains metadata such as the tag's message, the name, the target date, and most importantly an object that the tag is pointing to. In this case, it's a commit. So, that's what the tag is. It's just a simple label attached to an object.
+![image 3](https://github.com/aakash14goplani/FullStack/blob/master/images/image-3-cookbook-1.png) 
+
+* **In the Git object database you have blobs, arbitrary content, trees, the equivalent of directories, commits, and annotated tags. There is nothing else in the database, just these four types of objects**.
+
+### Conclusion
+
+* Look at the whole model from an abstract point of view. 
+![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/image-2-cookbook-1.png)
+What do we have here? Well, we have a structure where some things contain data, blobs, and then there are other things called trees that contain blobs and other trees so the entire structure is recursive. 
+
+* And the names of the blobs and trees, they are not in the objects themselves. Instead, they are stored in the containing tree. So, you can have the same object, say the same blob or the same tree, pointed at by different tress with different names. Does this structure remind you of anything? Well, to me it looks an awful lot like a file system. Just like in a file system, you have content, files or blobs, and nested containers, directories or trees in this case, and you can have links. The same file or directory can be reached from different places with different names. It's like links in Linux or shortcuts in Windows. In fact, you might argue that that's what Git is. It's a high-level file system built on top of your netty file system. 
+
+* It's a version file system, of course, because it also has commits, which add versioning. And that's what we mean when we say that Git is a content tracker. 
+
+* So we have seen that Git is a persistent map at its core, and layered on top of that is a stupid content tracker that looks a lot like a versioned file system.
