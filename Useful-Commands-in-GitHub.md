@@ -6,6 +6,7 @@ Name | Usage | Example
 `git add` | Add file contents to the index | `git add .` OR `git add <file_name> `
 `git revert` | The staged information (files added using `git add`) for selected paths are reverted to that of the HEAD version | `git revert`
 `git status` | Show the working tree status. Displays paths that have differences between the index file and the current HEAD commit, paths that have differences between the working tree and the index file, and paths in the working tree that are not tracked by Git | `git status`
+`git log` | Show commit logs | `git log`
 `git commit` | Record changes to the repository. Stores the current contents of the index in a new commit along with a log message from the user describing the changes. | `git commit -m "message"` OR `git commit -am "message"`
 `git pull` | Incorporates changes from a remote repository into the current branch | `git pull origin master`
 `git push` | Updates remote refs using local refs, while sending objects necessary to complete the given refs. | `git push origin master`
