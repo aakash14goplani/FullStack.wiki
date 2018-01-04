@@ -9,7 +9,7 @@
 #### [Annotated Tags](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-GitHub#annotated-tags-1)
 #### [Conclusion](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-GitHub#conclusion-1)
 
-### Introduction
+<h1 align="center"> Introduction </h1>
 
 * Imagine that Git is layered like an onion. We won't to try and understand the whole onion at once. That would be very ambitious to eat the whole onion. Instead, we will peel off the layers of the onion until we reach Git's conceptual core.
 
@@ -35,7 +35,10 @@
    * If you want to use Git safely and unleash all of its power and not get in trouble, then don't look at the commands. Look at the model instead. Once you do, the complexity of the Git commands kind of fades away. Suddenly Git looks simple, even elegant. You don't get stuck anymore. 
    * So if you really want to become a Git master, then you should understand the model, and then you will also understand the commands much more deeply after you understand the model.
 
-### SHA1
+
+***
+
+<h1 align="center"> SHA1 </h1>
 
 * Git, at its core, is just a map. That means that it's a table with keys and values. 
 
