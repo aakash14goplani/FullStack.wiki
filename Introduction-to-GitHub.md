@@ -13,13 +13,13 @@
 
 * Imagine that Git is layered like an onion. We won't to try and understand the whole onion at once. That would be very ambitious to eat the whole onion. Instead, we will peel off the layers of the onion until we reach Git's conceptual core.
 
-* If you look up Git on Wikipedia, you will read that **it's a distributed revision control system**. That's a mouthful. Not only Git does what other revision control systems do, it does that in a distributed way that's harder to understand than, for example, subversion that is client server.
+* GitHub, **it's a distributed revision control system**. 
 
-* That's a lot of stuff to wrap your head around, so let's make it easier by peeling off one layer. Let's remove distribution. In this first part of your training, _imagine Git is not distributed at all. If you can imagine that there is only one computer in the world, then there is a repository in that computer_. That's all you want to think about for the moment. _So Git becomes just a revision control system, no distribution_. However, a revision control system is still a complex beast. It includes things such as history branches, merges. And these features make things more complicated, so let's make it simple instead again.
+* Let's make it easier by peeling off one layer. Let's remove distribution. _Imagine Git is not distributed at all. If you can imagine that there is only one computer in the world, then there is a repository in that computer_. _So Git becomes just a revision control system, no distribution_. However, a revision control system is still a complex beast. It includes things such as history branches, merges. And these features make things more complicated, so let's make it simple instead again.
 
-* Let's peel off one more layer. What happens if you _forget about branches, history,_ and the like? Now we have a smaller onion. _You can call it a content tracker because that's all it does_. It tracks content files or directories. And if you look at Git's documentation, you will see that this is actually Git's definition of itself, Git, the stupid content tracker. If you look at it as a content tracker, then Git is easier to understand, but let's take this one step further. 
+* Let's peel off one more layer. What happens if you _forget about branches, history,_ and the like? _You can call it a content tracker because that's all it does_. It tracks content files or directories. And if you look at Git's documentation, you will see that this is actually Git's definition of itself, Git, the stupid content tracker. If you look at it as a content tracker, then Git is easier to understand. 
 
-* _Forget even about tracking files_. Forget about the notion of a commit or versioning. Let's look at the very core of the onion, _the basic idea behind it, and I would say that at its core Git is just a map, a simple structure that maps keys to values. And this structure is persistent. It's stored on your disk_.
+* Let's take this one step further, _forget even about tracking files_. Forget about the notion of a commit or versioning. Let's look at the very core of the onion, _the basic idea behind it, and I would say that **at its core, Git is just a map, a simple structure that maps keys to values**. And this structure is persistent. It's stored on your disk_.
 
 ### Types of Git Commands
 
@@ -29,9 +29,7 @@
 
 
 **Note**: 
-   * Now understanding all these commands can be hard, some of them can be confusing; however, here is a key point. 
-   * You could argue that the secret to Git is not about knowing the commands, either porcelain or plumbing. 
-   * Instead, the secret to Git is about **knowing the conceptual model behind the Git**. 
+   * Now understanding all these commands can be hard, some of them can be confusing; however, here is a key point. You could argue that the secret to Git is not about knowing the commands, either porcelain or plumbing. Instead, the secret to Git is about **knowing the conceptual model behind the Git**. 
    * If you want to use Git safely and unleash all of its power and not get in trouble, then don't look at the commands. Look at the model instead. Once you do, the complexity of the Git commands kind of fades away. Suddenly Git looks simple, even elegant. You don't get stuck anymore. 
    * So if you really want to become a Git master, then you should understand the model, and then you will also understand the commands much more deeply after you understand the model.
 
@@ -40,7 +38,7 @@
 
 <h1 align="center"> SHA1 </h1>
 
-* Git, at its core, is just a map. That means that it's a table with keys and values. 
+* **Git, at its core, is just a map. That means that it's a table with keys and values**. 
 
 * The values are just sequences of bytes, for example the content of a text file or even a binary file. Any sequence of bytes can be a value. 
 
@@ -68,7 +66,7 @@ then you get a completely different SHA1. Every object in Git repository has a S
 
 * So we have seen that Git is a map where the keys are SHA1s and the values are pieces of content, but I also said that Git is not just a map, it's a persistent map (ie it preserves the previous version of itself when it is modified). 
 
-* Where does persistence come from? Let's go back to the Git hash-object command we used a few minutes ago. If I want the `Aakash Goplani` content to be persistent, I can add the `-w` argument to this command. `-w` stands for write.
+* Where does persistence come from? Let's go back to the `git hash-object` command, if I want the `Aakash Goplani` content to be persistent, I can add the `-w` argument to this command. `-w` stands for write.
 ```shell
 $ echo "Aakash Goplani" | git hash-object --stdin -w
 e094bd04bb2caf22011ca0d3036ff93ba93edddd
@@ -90,15 +88,18 @@ And if we run it again with `-p` for pretty printing, then Git unzips the object
 ```shell
 $ git cat-file e094bd04bb2caf22011ca0d3036ff93ba93edddd -p
 Aakash Goplani
+OR
+$ git cat-file -p master^{tree}
 ```
 And here it is, the string `Aakash Goplani` there. So far we have seen that Git is able to take any piece of content, generate a key for it, a SHA1, and then persist the content into the repository as a blob, a persistent map. This is the very basic of the Git model. Let's build on this and move on to the next layer of the onion.
 
-### First Commit
+<h1 align="center"> First Commit </h1>
 
 * We have seen that Git is a persistent map, but you probably don't see it as a map. You see it as something more than that, something that tracks your files in your directories, a content tracker. Let's see what that means. 
 
 * We need an example project, so I built a very simple one, cookbook. 
 ```
+D:\GitProjects\FullStack>tree /f /a
 cookbook:.
 |   menu.txt
 \---recipes
@@ -193,7 +194,7 @@ The other blob, well this one looks familiar because it's the same SHA1 as the m
 ![image 1](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/image-1-cookbook-1.png)
 One small note about this. If you tried building this exact same project, and you tried giving the exact same commands that I gave to Git, then you will see that you get exactly the same SHA1s for all the trees and all the blobs. However, the SHA1 of the commit, that one will be different because you have different data in your commit, a different owner and a different commit date. The important thing to understand here is that there is no magic behind SHA1. If you have the same content I do, then you get the same hashes. A commit is also just a piece of content, and your commit has different content than mine, so you get a different hash. It's as simple as that.
 
-### Versioning
+<h1 align="center"> Versioning </h1>
 
 * First, let's change a file. I will edit the _menu.txt_ file. I will add the name of another recipe to it, _Cheesecake_. Let's save the file. And now `git status` tells us that the file has changed, so let's stage it with `git add` and create a new commit. 
 ```shell
@@ -272,7 +273,7 @@ And there you are, eight objects and they take a very small amount of disk space
 
 * It's good enough to think of each commit, blob, or tree as just files, separate files that are hashed and stored in the database. At commence level, this how Git actually works, and then it has another layer of optimizations that are probably not interesting to you unless you're working on the Git source code. Just know this. When it comes to being efficient, you can assume that Git always does the right thing.
 
-### Annotated Tags
+<h1 align="center"> Annotated Tags </h1>
 
 * A tag is like a label for the current state of the project. There are actually two types of tags in Git, regular tags and annotated tags. Tags are object in Git
 
@@ -295,7 +296,7 @@ It contains metadata such as the tag's message, the name, the target date, and m
 
 * **In the Git object database you have blobs, arbitrary content, trees, the equivalent of directories, commits, and annotated tags. There is nothing else in the database, just these four types of objects**.
 
-### Conclusion
+<h1 align="center"> Conclusion </h1>
 
 * Look at the whole model from an abstract point of view. 
 ![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/image-2-cookbook-1.png)
