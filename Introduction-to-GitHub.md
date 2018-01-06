@@ -62,7 +62,7 @@ then you get a completely different SHA1. Every object in Git repository has a S
 * If you put the string `Aakash Goplani` in the file and store this filing Git, then the SHA1 we just generated will identify the file. Directories also have their own SHA1, as do comments and so on.
 
 
-### Storing Things
+<h1 align="center"> Storing Things </h1>
 
 * So we have seen that Git is a map where the keys are SHA1s and the values are pieces of content, but I also said that Git is not just a map, it's a persistent map (ie it preserves the previous version of itself when it is modified). 
 
