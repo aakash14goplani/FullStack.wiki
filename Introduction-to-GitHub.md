@@ -190,7 +190,7 @@ The other blob, well this one looks familiar because it's the same SHA1 as the m
 * **The file name and the file permissions are not stored in the blob. They are stored in the tree that points to the blob**. 
 
 * In the meantime, let's look at the object database again. The recipes tree is pointing at the blob with the content of the README file, and it's also pointing at the blob with the content of apple_pie.txt, which is the same content as the menu.txt file, so it's actually the same blob. And there you are, the whole object database, all of it.
-![image 1](https://github.com/aakash14goplani/FullStack/blob/master/images/image-1-cookbook-1.png)
+![image 1](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/image-1-cookbook-1.png)
 One small note about this. If you tried building this exact same project, and you tried giving the exact same commands that I gave to Git, then you will see that you get exactly the same SHA1s for all the trees and all the blobs. However, the SHA1 of the commit, that one will be different because you have different data in your commit, a different owner and a different commit date. The important thing to understand here is that there is no magic behind SHA1. If you have the same content I do, then you get the same hashes. A commit is also just a piece of content, and your commit has different content than mine, so you get a different hash. It's as simple as that.
 
 ### Versioning
@@ -256,7 +256,7 @@ Cheesecake
 * However, the tree here that lists the content of the recipes directory, this one is the same object that we already had in the database since the first commit. Because the contents of this directory haven't changed, so there is no more reason to create a new object. **Git can just use the object that was already in the database**. 
 
 * So here is the file structure of the object database after our second commit. 
-![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/image-2-cookbook-1.png)
+![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/image-2-cookbook-1.png)
 The new commit is pointing to a new tree, which is pointing to a new blob and to the same tree as the first commit. Now it's clear why this tree must be new. This blob has changed, so the content of this tree must be different because it's pointing to a different blob. As usual, if you change anything in a piece of content, then you get a whole new object with a whole new SHA1.   
 
 * This tree, however, it hasn't changed because nothing inside the directory changed, so Git can reuse the same object. That's one of the reasons why Git is so efficient. It doesn't store things more than once. We changed a single file, so Git stored a new blob, and in our case a new tree and a new commit because they are ultimately pointing at that new file, so they are changed. The recent commits are really small, so that's still extremely efficient. 
@@ -291,14 +291,14 @@ tagger aakash14goplani <goplaniaakash14@gmail.com> 1514321131 +0530
 myTag
 ```
 It contains metadata such as the tag's message, the name, the target date, and most importantly an object that the tag is pointing to. In this case, it's a commit. So, that's what the tag is. It's just a simple label attached to an object.
-![image 3](https://github.com/aakash14goplani/FullStack/blob/master/images/image-3-cookbook-1.png) 
+![image 3](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/image-3-cookbook-1.png) 
 
 * **In the Git object database you have blobs, arbitrary content, trees, the equivalent of directories, commits, and annotated tags. There is nothing else in the database, just these four types of objects**.
 
 ### Conclusion
 
 * Look at the whole model from an abstract point of view. 
-![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/image-2-cookbook-1.png)
+![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/image-2-cookbook-1.png)
 What do we have here? Well, we have a structure where some things contain data, blobs, and then there are other things called trees that contain blobs and other trees so the entire structure is recursive. 
 
 * And the names of the blobs and trees, they are not in the objects themselves. Instead, they are stored in the containing tree. So, you can have the same object, say the same blob or the same tree, pointed at by different tress with different names. Does this structure remind you of anything? Well, to me it looks an awful lot like a file system. Just like in a file system, you have content, files or blobs, and nested containers, directories or trees in this case, and you can have links. The same file or directory can be reached from different places with different names. It's like links in Linux or shortcuts in Windows. In fact, you might argue that that's what Git is. It's a high-level file system built on top of your netty file system. 
