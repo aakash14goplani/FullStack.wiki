@@ -19,6 +19,7 @@ Name | Usage | Example
 `git checkout` |  Switch branches or restore working tree files. Updates files in the working tree to match the version in the index or the specified tree. If no paths are given, git checkout will also update `HEAD` to set the specified branch as the current branch. | `git checkout branch_name`
 `git merge` | Incorporates changes from the named commits (since the time their histories diverged from the current branch) into the current branch. This command is used by `git pull` to incorporate changes from another repository and can be used by hand to merge changes from one branch into another. | `git merge branch_name`
 `git rebase` | Reapply commits on top of another base tip. If <branch> is specified, git rebase will perform an automatic git checkout <branch> before doing anything else. Otherwise it remains on the current branch. | `git rebase branch_name`
+`git show-ref` | List references in a local repository | `git show-ref branch_name`
 
 **Windows Commands**
 
