@@ -9,12 +9,64 @@
 #### [A Version Control System](https://github.com/aakash14goplani/FullStack/wiki/Rebasing#a-version-control-system-1)
 
 <h1 align="center">Introduction</h1>
+
 Branching and merging are standard features for any revision control system, but rebasing is way less common. Only a handful of version control system have it, and Git is by far the most popular of them. In a way, rebasing can been seen as Git's signature feature. Let's see how it works.
 
 <h1 align="center">What a Rebase Looks Like</h1>
-Here is our cookbook project again. I worked on it for a bit since the last module, and this is the situation that we have now. There two branches. The master branch got a couple of new commits since the last time we looked at it, and these commits changed the apple pie recipe a bit, just minor changes. The other branch, spaghetti, is brand new. It has a couple of new commits, and these commits introduce a new recipe for Spaghetti alla Carbonara. I just had to sneak an Italian dish into the string, at least one thing that I can pronounce properly. So here is that situation again. We have two branches that diverged. To make diverge simpler, I also used different colors for the commits in the two branches. The apple pie commits are yellow, and the spaghetti commits are blue. Also, because spaghetti is the current branch, I drew it into green instead of drawing a separate HEAD pointer. Now, we want to put the content of the two branches together. We already know one way to do this. We can merge the two branches. We are already on the spaghetti branch, so we could easily merge it with master. I will not do this, however, but if I did, here is what would happen. We would have a new commit, and the parents of this new commit would be the former tips of the two branches. Also, the current branch would move to this new merge commit. This is the usual merge thing that we already know about. In this case, it should also be an easy merge because we're not expecting any conflicts. However, I will not complete this merge. Instead, I will use another way to put the two branches together. I will rebase the current branch over the other branch. If we rebase spaghetti over master, then here is what happens. Git looks for the first commit in spaghetti that is also a commit in master. It's this commit here. This is the base of this spaghetti branch. All the history before this commit is already shared between the two branches, so it's not relevant here. Now Git detaches the entire spaghetti branch from this commit and moves it on top of master, so it changes the base of this branch. That's why it's called a rebase. Like in a merge, we might have to solve conflicts to complete the rebase, but in this case there are no conflicts. The two branches change different files, so we're done already. Now the spaghetti branch contains all the commits from the master branch plus the spaghetti stuff, which is what we wanted. What happens if we want it to work the other way as well and we want the stuff from spaghetti in the master branch? Just like in the merge, we can just checkout master and rebase the other way. Let's checkout master here. Master is the now the current branch. It switched to green in the diagram. And now let's rebase. Actually, in this particular case I could either rebase or merge, and it would make no different whatsoever. In both cases, Git can just fast-forward branch. A rebase can be fast-forwarded just like merge. So this is what we have now. Just like in a merge, we have all the commits that deal with the spaghetti and all the commits that deal with the pie in the same history. However, different than a merge, we got that result not by letting multiple branches flow together, but by rearranging the branches so that they look like one single branch. The way I just described it, a rebase is pretty simple; however, to be honest, I'm making it a bit too simple maybe. It's actually likely more complicated than that. Let's see why.
+
+* Here is our cookbook project again.
+```
+D:.
+|   menu.txt
+|
+\---recipes
+        apple_pie.txt
+        README.txt
+```
+There two branches- The `master` branch, the other branch, `spaghetti`. 
+
+* We have two branches that diverged. To make diverge simpler, I also used different colors for the commits in the two branches. The apple pie commits are yellow, and the spaghetti commits are blue. Also, because spaghetti is the current branch, I drew it into green instead of drawing a separate HEAD pointer.   
+![image 1](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/cookbook-3_1.png)
+
+* Now, we are on `spaghetti` branch and we want to put the content of the two branches together. We already know one way to do this. We can merge the two branches. We are already on the spaghetti branch, so we could easily merge it with master.
+```shell
+$ git merge master
+```
+I will not do this, however, but if I did, here is what would happen. We would have a new commit, and the parents of this new commit would be the former tips of the two branches. Also, the current branch would move to this new merge commit. This is the usual merge thing that we already know about. In this case, it should also be an easy merge because we're not expecting any conflicts.   
+![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/cookbook-3_2.png)
+
+* However, I will not complete this merge. Instead, I will use another way to put the two branches together. I will rebase the current branch over the other branch. If we rebase spaghetti over master, then here is what happens. 
+   + Git looks for the first commit in spaghetti that is also a commit in master. It's this commit here. This is the base of this spaghetti branch. 
+   + All the history before this commit is already shared between the two branches, so it's not relevant here. 
+   + Now Git detaches the entire spaghetti branch from this commit and moves it on top of master, so it changes the base of this branch. That's why it's called a rebase.   
+```shell
+ADMIN@AAKASH-PC MINGW64 /d/GitProjects/chapter-3 (spaghetti|REBASE 1/1)
+$ git rebase (OR git rebase --continue)
+Applying: Boiled eggs added to menu.txt
+```
+![image 3](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/cookbook-3_3.png)
+
+* Like in a merge, we might have to solve conflicts to complete the rebase. 
+
+* Now the spaghetti branch contains all the commits from the master branch plus the spaghetti stuff, which is what we wanted. What happens if we want it to work the other way as well and we want the stuff from spaghetti in the master branch? Just like in the merge, we can just checkout master and rebase the other way. Let's checkout master here. Master is the now the current branch. It switched to green in the diagram. And now let's rebase. Actually, in this particular case I could either rebase or merge, and it would make no different whatsoever.
+```shell
+ADMIN@AAKASH-PC MINGW64 /d/GitProjects/chapter-3 (spaghetti)
+$ git checkout master
+Switched to branch 'master'
+
+ADMIN@AAKASH-PC MINGW64 /d/GitProjects/chapter-3 (master)
+$ git rebase spaghetti
+First, rewinding head to replay your work on top of it...
+Fast-forwarded master to spaghetti.
+``` 
+
+* In both cases, Git can just fast-forward branch. A rebase can be fast-forwarded just like merge.   
+![image 4](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/cookbook-3_4.png)
+
+* So this is what we have now. Just like in a merge, we have all the commits that deal with the spaghetti and all the commits that deal with the pie in the same history. However, different than a merge, we got that result not by letting multiple branches flow together, but by rearranging the branches so that they look like one single branch. 
 
 <h1 align="center">An Illusion of Movement</h1>
+
 I didn't tell you the whole story about rebases. Let's take a small step back. I told you that when you rebase Git detaches the current branch from its base and moves it to the top of the target branch. But actually this process cannot happen literally like that. That would be impossible in Git. You cannot detach a commit from another commit and move it elsewhere because commits are database objects, and database objects are immutable. Remember what we said in the beginning of this training. If you change anything in a commit, then you get a different hash, a different SHA1, which means a different commit. And if you want to move commits around, then you must change at least one piece of data inside the commit, its parent, so you cannot do that. Let's take a step back and mention what happens if you change the parent of this commit. The parents SHA1 is stored inside the commit, so the commit data must change, and the commit must get a new SHA1. Now that this commit has a new SHA1, this other commit also has to change because its own parent has changed, so it gets a new SHA1 as shown for all the commits in the branch. So Git cannot just move the commits. The commits in the rebase branch must have different SHA1s, so there must be different objects in the database. In other words, new commits, and indeed that's what they are. Here is how rebasing really works. When you rebase, Git makes copies of the commits. It creates new commits with mostly the same data, actually exactly the same data except for their parents. So these new commits look almost exactly like the original commits, but they are new objects with new SHA1s, so they are new files with new file names in the database directory. And finally, Git moves the rebase branch to the new commits leaving the old commits behind. Keep this in mind because as we will see in the rest of this training sometimes rebases can be tricky, and you can avoid some confusion if you remember that rebasing is an operation that creates new commits.
 
 <h1 align="center">Taking out the Garbage</h1>
