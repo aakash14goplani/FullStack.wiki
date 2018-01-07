@@ -8,6 +8,7 @@
 
 ### [GitHub](GitHub-Notes)
    * #### [How Git Works](https://github.com/aakash14goplani/FullStack/wiki/How-Git-Works)
+   * #### [Useful Commands in GitHub](https://github.com/aakash14goplani/FullStack/wiki/Useful-Commands-in-GitHub)
 
 ### [CSS 3](CSS-3-Notes)
 ### [SASS](SASS-Notes)
