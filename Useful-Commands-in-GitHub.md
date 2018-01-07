@@ -3,6 +3,7 @@
 Name | Usage | Example
 ----|----|----
 `git init`| This command creates an empty Git repository - basically a .git directory with subdirectories for objects, refs/heads, refs/tags, and template files.|`git init`
+`git clone`| Clone a repository into a new directory |`git clone`
 `git add` | Add file contents to the index | `git add .` OR `git add <file_name> `
 `git revert` | The staged information (files added using `git add`) for selected paths are reverted to that of the HEAD version | `git revert`
 `git status` | Show the working tree status. Displays paths that have differences between the index file and the current HEAD commit, paths that have differences between the working tree and the index file, and paths in the working tree that are not tracked by Git | `git status`
