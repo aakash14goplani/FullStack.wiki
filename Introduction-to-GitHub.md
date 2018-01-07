@@ -9,7 +9,7 @@
 #### [Annotated Tags](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-GitHub#annotated-tags-1)
 #### [Conclusion](https://github.com/aakash14goplani/FullStack/wiki/Introduction-to-GitHub#conclusion-1)
 
-<h1 align="center"> Introduction </h1>
+<h1 align="center">Introduction</h1>
 
 * Imagine that Git is layered like an onion. We won't to try and understand the whole onion at once. That would be very ambitious to eat the whole onion. Instead, we will peel off the layers of the onion until we reach Git's conceptual core.
 
@@ -21,7 +21,7 @@
 
 * Let's take this one step further, _forget even about tracking files_. Forget about the notion of a commit or versioning. Let's look at the very core of the onion, _the basic idea behind it, and I would say that **at its core, Git is just a map, a simple structure that maps keys to values**. And this structure is persistent. It's stored on your disk_.
 
-### Types of Git Commands
+<h1 align="center">Types of Git Commands</h1>
 
 1. **Plumbing Command**: The low-level commands, are called _plumbing commands_ such as `cat-file`, `hash-object`, and a few more. These are the basic building bricks that the porcelain commands are built upon. You might never need to use the plumbing commands unless you're doing some advanced Git scripting or the like. 
 
@@ -36,7 +36,7 @@
 
 ***
 
-<h1 align="center"> SHA1 </h1>
+<h1 align="center">SHA1</h1>
 
 * **Git, at its core, is just a map. That means that it's a table with keys and values**. 
 
@@ -62,7 +62,7 @@ then you get a completely different SHA1. Every object in Git repository has a S
 * If you put the string `Aakash Goplani` in the file and store this filing Git, then the SHA1 we just generated will identify the file. Directories also have their own SHA1, as do comments and so on.
 
 
-<h1 align="center"> Storing Things </h1>
+<h1 align="center">Storing Things</h1>
 
 * So we have seen that Git is a map where the keys are SHA1s and the values are pieces of content, but I also said that Git is not just a map, it's a persistent map (ie it preserves the previous version of itself when it is modified). 
 
@@ -93,7 +93,7 @@ $ git cat-file -p master^{tree}
 ```
 And here it is, the string `Aakash Goplani` there. So far we have seen that Git is able to take any piece of content, generate a key for it, a SHA1, and then persist the content into the repository as a blob, a persistent map. This is the very basic of the Git model. Let's build on this and move on to the next layer of the onion.
 
-<h1 align="center"> First Commit </h1>
+<h1 align="center">First Commit</h1>
 
 * We have seen that Git is a persistent map, but you probably don't see it as a map. You see it as something more than that, something that tracks your files in your directories, a content tracker. Let's see what that means. 
 
@@ -194,7 +194,7 @@ The other blob, well this one looks familiar because it's the same SHA1 as the m
 ![image 1](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/image-1-cookbook-1.png)
 One small note about this. If you tried building this exact same project, and you tried giving the exact same commands that I gave to Git, then you will see that you get exactly the same SHA1s for all the trees and all the blobs. However, the SHA1 of the commit, that one will be different because you have different data in your commit, a different owner and a different commit date. The important thing to understand here is that there is no magic behind SHA1. If you have the same content I do, then you get the same hashes. A commit is also just a piece of content, and your commit has different content than mine, so you get a different hash. It's as simple as that.
 
-<h1 align="center"> Versioning </h1>
+<h1 align="center">Versioning</h1>
 
 * First, let's change a file. I will edit the _menu.txt_ file. I will add the name of another recipe to it, _Cheesecake_. Let's save the file. And now `git status` tells us that the file has changed, so let's stage it with `git add` and create a new commit. 
 ```shell
@@ -273,7 +273,7 @@ And there you are, eight objects and they take a very small amount of disk space
 
 * It's good enough to think of each commit, blob, or tree as just files, separate files that are hashed and stored in the database. At commence level, this how Git actually works, and then it has another layer of optimizations that are probably not interesting to you unless you're working on the Git source code. Just know this. When it comes to being efficient, you can assume that Git always does the right thing.
 
-<h1 align="center"> Annotated Tags </h1>
+<h1 align="center">Annotated Tags</h1>
 
 * A tag is like a label for the current state of the project. There are actually two types of tags in Git, regular tags and annotated tags. Tags are object in Git
 
@@ -296,7 +296,7 @@ It contains metadata such as the tag's message, the name, the target date, and m
 
 * **In the Git object database you have blobs, arbitrary content, trees, the equivalent of directories, commits, and annotated tags. There is nothing else in the database, just these four types of objects**.
 
-<h1 align="center"> Conclusion </h1>
+<h1 align="center">Conclusion</h1>
 
 * Look at the whole model from an abstract point of view. 
 ![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/image-2-cookbook-1.png)
