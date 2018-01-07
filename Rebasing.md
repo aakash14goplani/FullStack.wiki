@@ -123,4 +123,40 @@ Fast-forwarded master to spaghetti.
 
 <h1 align="center">Tags in Brief</h1>
 
-So far I talked about the best features that turn Git into a revision control system, branches, merges, rebases. We have just one last such feature to talk about, tags. Tags are very useful, but they are too small to deserve their own module. I will mention them here to complete our discussion on versioning. You might remember that we talked about tags already in the first module. We even created a tag. There it is. Back then I told you that tags are one of the four types of objects in the database, together with commits, trees, and blobs. Now, let's get a bit deeper. In Git there are actually two types of tags. In module one we talked about one of the two, annotated tags. The other kind of tag doesn't have a specific name, so people sometimes call them non-annotated tags or lightweight tags. Let's create one. Let's say that I want to mark the current point in my project history. For example, let's look at the very latest commit. In this commit we have both spaghetti alla carbonara and an updated apple pie. Let's say that we want to tag this commit with a tag named dinner. We could create an annotated tag. Maybe you still remember that we can do that with tag -a. This tag would contain a lot of useful information such as the date that the tag was created, who created it, a description, and so on. However, in some cases I could decide that there is no reason to have all that information. I might just want to mark this commit with a simple label for my own use. If that is the case, then lightweight tag is enough. I can create such a tag by skipping the -a option in the tag command. There, now we have a tag. There it is. I did not have to provide the message or anything. Now, let's peek inside the .git refs directory. There is heads directory here that we already know about, it contains the branches, and then there is a tags directory that contains the tags. There are two tags in there, the one we already had and the one we just created. They are two simple files that contain the SHA1 of an object in the database. See. A tag is a reference to an object, in this case a commit just like a branch. I could actually turn this tag into a branch just by moving it to the refs heads directory. This is a lightweight tag, so it contains the SHA1 of a commit. An annotated tag is similar, but it contains the SHA1 of a tag object in the database, and that object in turn is referencing a commit besides containing all the extra information like the tag description. If tags look just like branches, then what's the difference between a tag and the branch? Simply enough, while branches move, tags don't. If I create a new commit right now, then master will move to track it because it's the current branch, but the tag will just stick to the same object forever. And that's all I had to tell you about tags.
+* Tags are one of the four types of objects in the database, together with commits, trees, and blobs. 
+
+* In Git there are actually two types of tags. 
+   + **annotated tags** 
+   + The other kind of tag doesn't have a specific name, so people sometimes call them **non-annotated tags** or lightweight tags. 
+
+* Let's create one. Let's say that I want to mark the current point in my project history. For example, let's look at the very latest commit. 
+```shell
+$ git log -l
+```
+In this commit we have both spaghetti and an updated apple pie. Let's say that we want to tag this commit with a tag named _dinner_. 
+
+* We could create an annotated tag. Maybe you still remember that we can do that with `tag -a`. 
+```shell
+$ git tag -a mytag -m "myTag"
+
+$ git cat-file -p mytag
+object eff82d1e671ffac429f504ccf69a9927ffa139cb
+type commit
+tag mytag
+tagger aakash14goplani <goplaniaakash14@gmail.com> 1514321131 +0530
+
+myTag
+```
+This tag would contain a lot of useful information such as the date that the tag was created, who created it, a description, and so on. However, in some cases I could decide that there is no reason to have all that information. 
+
+* I might just want to mark this commit with a simple label for my own use. If that is the case, then lightweight tag is enough. I can create such a tag by skipping the `-a` option in the tag command. 
+```shell
+$ git tag dinner
+```
+There, now we have a tag. There it is. I did not have to provide the message or anything. 
+
+* Now, let's peek inside the .git refs directory. There is heads directory that contains the branches, and then there is a tags directory that contains the tags. There are two tags in there, the one we already had and the one we just created. They are two simple files that contain the SHA1 of an object in the database. See. A tag is a reference to an object, in this case a commit just like a branch. I could actually turn this tag into a branch just by moving it to the refs heads directory.
+
+* **A lightweight tag contains the SHA1 of a commit. An annotated tag is similar, but it contains the SHA1 of a tag object in the database, and that object in turn is referencing a commit besides containing all the extra information like the tag description.**
+
+* If tags look just like branches, then what's the difference between a tag and the branch? Simply enough, while branches move, tags don't. If I create a new commit right now, then master will move to track it because it's the current branch, but the tag will just stick to the same object forever. And that's all I had to tell you about tags.
