@@ -1,13 +1,13 @@
 ### Topics Covered
 
-#### [Introduction]()
-#### [What Branches Really Are]()
-#### [The Mechanics of the Current Branch](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-the-mechanics-of-the-current-branch-)
-#### [Let's Merge!](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-lets-merge-)
-#### [Time Travel for Developers](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-time-travel-for-developers-)
-#### [Merging Without Merging](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-merging-without-merging-)
-#### [Losing Your HEAD](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-losing-your-head-)
-#### [Objects and References](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-objects-and-references-)
+#### [Introduction](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#introduction-1)
+#### [What Branches Really Are](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#what-branches-really-are-1)
+#### [The Mechanics of the Current Branch](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-the-mechanics-of-the-current-branch-1)
+#### [Let's Merge!](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-lets-merge-1)
+#### [Time Travel for Developers](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-time-travel-for-developers-1)
+#### [Merging Without Merging](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-merging-without-merging-1)
+#### [Losing Your HEAD](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-losing-your-head-1)
+#### [Objects and References](https://github.com/aakash14goplani/FullStack/wiki/Working-with-Branches#-objects-and-references-1)
 
 <h1 align="center">Introduction</h1>
 
