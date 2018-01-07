@@ -7,6 +7,7 @@
    * #### [Drag and Drop](Drag-and-Drop)
 
 ### [GitHub](GitHub-Notes)
+   * #### [How Git Works](https://github.com/aakash14goplani/FullStack/wiki/How-Git-Works)
 
 ### [CSS 3](CSS-3-Notes)
 ### [SASS](SASS-Notes)
