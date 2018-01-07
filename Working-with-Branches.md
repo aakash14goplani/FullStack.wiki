@@ -75,7 +75,7 @@ $ cat apple pie.txt
    + So, that's what checkout means. It means move HEAD and update the working area. Now let's modify the Apple Pie recipe again. I will paste in Lisa's versions of the ingredients. 
 ```shell
 $ vim apple pie.txt
---8 Apples added, Oranges Removed--
+--10 Apples added, Oranges Added back--
 $ git add apple pie.txt
 $ git commit -m "Updated ingridients"
 ``` 
@@ -84,7 +84,36 @@ $ git commit -m "Updated ingridients"
 
 <h1 align="center">Let's Merge!</h1>
 
-First, let's move back to the master branch. I will check it out. There. Now the branches didn't move remember, but HEAD did move. It's now pointing at master. And if I look into the Apple Pie recipe, I will find my own version of the recipe here, not Lisa's version. Now, let's say that I tried the two apple pie recipes. I actually cooked the apple pies, and I like Lisa's version a bit more, so I want to merge Lisa's changes from her branch, lisa, into the master branch. Let's do the magic. Git merge, and there you are. We have a conflict. We want to have both our changes and Lisa's changes in master, but Git is warning us that at least some of those changes are conflicting. We need to solve the conflict manually. Chances are you probably got in this situation already, either while using Git or some other versioning system. If we look inside the Apple Pie file, we will see that this line, this one was changing divergent way in our recipe and in Lisa's recipe, so now we need to take a stand and decide how many apples to use in the pie. Let's go for a middle ground. I can't just admit that Lisa's recipes better, so, you know, it a matter of pride. I will just concede that one more apple is okay. Okay, there. Now if we git status, we see that this file is not staged for the next commit. We need to add it explicitly. This is our way to tell Git that the conflict has been fixed. There. And now we can complete the merge. If we hadn't had conflicts, then Git would've done this last step automatically, but because we did have conflicts, we have to say okay, we are done fixing all the conflicts, Git. And we do that with a commit. Without even need to give it a commit message, Git knows that we are in middle of a merge, so it will create a suitable message automatically. We could change the message, but I won't. I will just approve it by putting quitting the editor. If you look at the log now, you will see a brand new commit, and if you look inside this commit with cat- file, remember cat-file it's a low-level command that we used to peek inside the objects in the database, there it is. It's just like any other commit we've seen so far. A merge is just a commit with one exception. It has two parents. That's what makes it a merge. A commit in Git usually has one parent, but it can have as many parents as you like actually. So let's update the diagram. Git created a new commit with two parents to represent the merge and moved master to point at the new commit. That's how merging works.
+* First, let's move back to the master branch. I will check it out. There. 
+```shell
+$ git checkout master
+```
+Now the branches didn't move remember, but HEAD did move. It's now pointing at master. And if I look into the Apple Pie recipe, I will find my own version of the recipe here, not Lisa's version. 
+![image 6](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/cookbook-2_6.png)
+
+* Now, let's merge Lisa's changes from her branch, lisa, into the master branch. 
+```shell
+$ git merge lisa
+```
+And there you are. We have a conflict. We want to have both our changes and Lisa's changes in master, but Git is warning us that at least some of those changes are conflicting. We need to solve the conflict manually.
+
+* If we look inside the Apple Pie file, we will see that this line, this one was changing divergent way in our recipe and in Lisa's recipe: 
+```
+Master => --8 Apples added, Oranges Removed--
+Lisa => --10 Apples added, Oranges Added back--
+```
+Let's go for a middle ground.
+```
+--9 Apples added, 5 Oranges Added--
+```
+Now if we `git status`, we see that this file is not staged for the next commit. We need to add it explicitly. This is our way to tell Git that the conflict has been fixed. 
+```shell
+$ git commit
+```
+There. And now we can complete the merge. If we hadn't had conflicts, then Git would've done this last step automatically, but because we did have conflicts, we have to say okay, we are done fixing all the conflicts, Git. And we do that with a commit. _Without even need to give it a commit message, Git knows that we are in middle of a merge, so it will create a suitable message automatically._
+
+* If you look at the log now, you will see a brand new commit, and if you look inside this commit with `cat- file`, there it is. It's just like any other commit we've seen so far. **A merge is just a commit with one exception. It has two parents. That's what makes it a merge. A commit in Git usually has one parent, but it can have as many parents as you like actually.** So let's update the diagram. Git created a new commit with two parents to represent the merge and moved master to point at the new commit. That's how merging works.
+![image 7](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/cookbook-2_7.png)
 
 <h1 align="center">Time Travel for Developers</h1>
 
