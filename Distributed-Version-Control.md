@@ -173,7 +173,7 @@ Now our new objects have been pushed to the remote, and the branches on origin m
 
 * Once again, pull requests are not a Git feature. They're not even a version control feature, strictly speaking. In a way, they are a social network feature. You're just sending a message to people. If those people like your changes, then GitHub makes it easy for them to do a remote pull and get your changes from origin.   
 
-![image 5](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/cookbook-4_6.png)
+![image 5](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/cookbook-4_7.png)
 
 <h1 align="center">The Whole Onion</h1>
 
