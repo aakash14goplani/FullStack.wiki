@@ -2,7 +2,7 @@
 #### [The Four Areas](https://github.com/aakash14goplani/FullStack/wiki/Introduction#the-four-areas-1)
 #### [The Working Area](https://github.com/aakash14goplani/FullStack/wiki/Introduction#the-working-area-1)
 #### [The Repository](https://github.com/aakash14goplani/FullStack/wiki/Introduction#the-repository-1)
-#### [The Index](https://github.com/aakash14goplani/FullStack/wiki/Introduction#the-index)
+#### [The Index](https://github.com/aakash14goplani/FullStack/wiki/Introduction#the-index-1)
 
 <h1 align="center">The Four Areas</h1>
 
