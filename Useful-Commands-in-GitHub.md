@@ -20,6 +20,7 @@ Name | Usage | Example
 `git merge` | Incorporates changes from the named commits (since the time their histories diverged from the current branch) into the current branch. This command is used by `git pull` to incorporate changes from another repository and can be used by hand to merge changes from one branch into another. | `git merge branch_name`
 `git rebase` | Reapply commits on top of another base tip. If <branch> is specified, git rebase will perform an automatic git checkout <branch> before doing anything else. Otherwise it remains on the current branch. | `git rebase branch_name`
 `git show-ref` | List references in a local repository | `git show-ref branch_name`
+`git diff` | Git diff gives you the differences between two areas. If I use `diff` without any argument, then it's going to compare the working area with the index. If I want to compare the stuff I want to commit with the stuff I already committed i.e. I want to compare the index with the repository. For that, you can use `git diff --cached` option | `git diff`
 
 **Windows Commands**
 
