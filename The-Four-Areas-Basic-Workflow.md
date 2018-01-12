@@ -1,8 +1,8 @@
 ### Topics Covered
 #### [Moving Data to the Right]()
 #### [Moving Data to the Left]()
-#### [Summary](Removing Files)
-#### [Summary](Renaming Files)
+#### [Removing Files]()
+#### [Renaming Files]()
 #### [Summary](Summary)
 
 <h1 align="center">Moving Data to the Right</h1>
