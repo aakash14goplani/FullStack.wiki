@@ -1,9 +1,9 @@
 ### Topics Covered
-#### [Moving Data to the Right]()
-#### [Moving Data to the Left]()
-#### [Removing Files]()
-#### [Renaming Files]()
-#### [Summary](Summary)
+#### [Moving Data to the Right](https://github.com/aakash14goplani/FullStack/wiki/The-Four-Areas-Basic-Workflow#moving-data-to-the-right-1)
+#### [Moving Data to the Left](https://github.com/aakash14goplani/FullStack/wiki/The-Four-Areas-Basic-Workflow#moving-data-to-the-left-1)
+#### [Removing Files](https://github.com/aakash14goplani/FullStack/wiki/The-Four-Areas-Basic-Workflow#removing-files-1)
+#### [Renaming Files](https://github.com/aakash14goplani/FullStack/wiki/The-Four-Areas-Basic-Workflow#renaming-files-1)
+#### [Summary](https://github.com/aakash14goplani/FullStack/wiki/The-Four-Areas-Basic-Workflow#summary-1)
 
 <h1 align="center">Moving Data to the Right</h1>
 
