@@ -7,11 +7,49 @@
 
 <h1 align="center">Moving Data to the Right</h1>
 
-You already know the basic workflow of Git, edit file, stage the file, and commit the file. Let's look at those commands again keeping the two questions in mind. To begin, I will edit data in my working area in the menu.txt file. I love Indian cuisine, I think it's amazing, so let's add something new or at least international Indian. There we have Chicken Tikka Masala in the menu now. So I change the menu file and I will change its color in the diagram as well. I will make it orange. And the status tells us that the file has been changed, but not staged yet. It's red. Now I want to copy the updated file from the working area to the index. You know the command that does that. It's git add. There you are. The file has been copied from working area to the index overriding the previous version of the same file. Now git status tells me that the file is modified and staged and git diff sees no difference. The working area and the index are aligned. But if I compare the index and the repository, then I can see the changes. They are ready to get into the next commit. So let's do this, git commit. And as soon as we commit, the updated file is copied from the index to the repository. And now everything is aligned again. So in the course of these few operations, we moved data from left to right so to say, from the working area to the index to the repository. And now, as a result, the three areas contain exactly the same data, no difference whatsoever. We're in the clean status again. Notice that the last command, commit, did more to the repository than just copy in this file. It also created a new commit and other objects. It updated the current branch, all stuff that I'm not showing in this picture here. So commit moves data and also changes the repository. It's actually one of the most important commands that change the repository. By contrast, add just moves data and doesn't touch the repository.
+* You already know the basic workflow of Git, edit file, stage the file, and commit the file. Let's look at those commands again keeping the two questions in mind : How does this command move information across the four areas? and how does it impact the repository? 
+
+* To begin, I will edit data in my working area in the `menu.txt` file and the `git status` tells us that the file has been changed, but not staged yet. 
+
+![image 1](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/MG_1_3.png)
+
+* Now I want to copy the updated file from the working area to the index using `git add`. There you are. The file has been copied from working area to the index overriding the previous version of the same file. 
+
+![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/MG_1_4.png)
+
+* Now `git status` tells me that the file is modified and staged and `git diff` sees no difference. The working area and the index are aligned. But if I compare the index and the repository, `git diff --cached`, then I can see the changes. They are ready to get into the next commit. 
+
+* So let's do this, `git commit`. And as soon as we commit, the updated file is copied from the index to the repository. And now everything is aligned again. 
+
+![image 3](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/MG_1_5.png)
+
+* So in the course of these few operations, we moved data from left to right so to say, from the working area to the index to the repository. And now, as a result, the three areas contain exactly the same data, no difference whatsoever. We're in the clean status again. 
+
+![image 4](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/MG_1_6.png)
+
+* Notice that the last command, `git commit`, did more to the repository than just copy in this file. It also created a new commit and other objects. It updated the current branch, all stuff that I'm not showing in this picture here. So commit moves data and also changes the repository. It's actually one of the most important commands that change the repository. By contrast, add just moves data and doesn't touch the repository.
 
 <h1 align="center">Moving Data to the Left</h1>
 
-So we've seen two commands that move data from left to right, from the working area to the index, that was add, and from the index to the repository, that was commit. A quick question for you, can you think of a command that moves data in the other direction from the repository to the working area and the index. There is one to three command. Got it? Yeah, it's checkout. Checkout does two things essentially. In the repository, it moves the head reference generally to another branch. So it changes the current commit. And the second thing it does is it takes data from the new current commit and it copies that data from the repository to the working area and to the index, so it changes the repository first and moves data second. Okay, that was probably hard to follow. Let me show you how it happens and everything should be clear. We have a few branches here. Let's look at the lisa branch. I can see the differences between that branch and our current master branch by diff in there. In lisa, the menu file is different and other files in the recipes directory are also different. So what happens if we checkout the lisa branch? A couple things just happened. The first thing you probably already know about it. Look at those files in the repository. There is a commit pointing at them and this is the current commit. It's the current commit because there is a branch pointing at it, which is master, and head is pointing at that branch. Well the first thing that happened when we checked out is that head moved to the lisa branch like this. So the current commit changed. Where we are now, the files are different. I showed these in the diagram by using different colors for the files. As usual, I took a few shortcuts to make the diagram simpler. I ignored many objects in the repository like the files in the recipes directory, if you merge commits and the like. I simply filed the diagram to make it less busy. But otherwise, this is a good enough approximation to make my point, that is it's not the data in the repository actually changed, it's just the head changed. So the current commit changed, so we're seeing different data. This is a shortcut. When we say the data in the repository changed, do we actually mean the current commit changed, so we're looking at different data in the repository. From now on, I will take the shortcuts for granted, both in my language and in my diagrams. And okay, that was the first thing that checkout did. It moved head. The second the last thing it did is it copied the current data from the repository to both the working area and the index like this. So now, all the three areas have the same content and we are in the clean status again. So checkout changes the repository because it moves the head pointer in there and it copies data from the repository to the working area and the index. Okay, enough talking about checkout. Let's go back to the master branch. So let's see. We're seeing three fundamental commands at commit and checkout. You already knew these commands, but now we'll be answering two fundamental questions about issues there. First, how does this command move data across the areas, and second, what does this command do to the repository. So far, so good.
+* `git checkout` moves data in the other direction from the repository to the working area and the index. 
+
+* Checkout does two things essentially: 
+   1. In the repository, it moves the head reference generally to another branch. So it changes the current commit.
+   2. It takes data from the new current commit and it copies that data from the repository to the working area and to the index, so it changes the repository first and moves data second. 
+
+* Let's look at the lisa branch. I can see the differences between that branch and our current master branch by diff in there. In lisa, the menu file is different and other files in the recipes directory are also different. So what happens if we checkout the lisa branch? A couple things just happened. 
+
+![image 5](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/MG_1_7.png)
+
+* There is a commit pointing at them and this is the current commit. It's the current commit because there is a branch pointing at it, which is master, and head is pointing at that branch. 
+
+* Well the first thing that happened when we checked out is that head moved to the lisa branch. So the current commit changed. Where we are now, the files are different, it's not the data in the repository actually changed, it's just the head changed. So the current commit changed, so we're seeing different data. 
+
+* The second the last thing it did is it copied the current data from the repository to both the working area and the index. 
+
+![image 6](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/1.%20How%20Git%20Works/MG_1_8.png)
+
+* So now, all the three areas have the same content and we are in the clean status again. So `git checkout` changes the repository because it moves the head pointer in there and it copies data from the repository to the working area and the index. 
 
 <h1 align="center">Removing Files</h1>
 
