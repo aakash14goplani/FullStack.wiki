@@ -21,6 +21,7 @@ Name | Usage | Example
 `git rebase` | Reapply commits on top of another base tip. If <branch> is specified, git rebase will perform an automatic git checkout <branch> before doing anything else. Otherwise it remains on the current branch. | `git rebase branch_name`
 `git show-ref` | List references in a local repository | `git show-ref branch_name`
 `git diff` | Git diff gives you the differences between two areas. If I use `diff` without any argument, then it's going to compare the working area with the index. If I want to compare the stuff I want to commit with the stuff I already committed i.e. I want to compare the index with the repository. For that, you can use `git diff --cached` option | `git diff`
+`git rm` | Removes the file from Index area and restricts it to Working area when used with `--cached` option. It permanently removes file from index as well as working area when used with `-f` option | `git rm --cached` OR `git rm -f`
 
 **Windows Commands**
 
@@ -30,3 +31,4 @@ Name | Usage | Example
 `cat` | This command reads content of a file. | `cat file_name`
 `ls` | This command list the contents within directory. | `ls`
 `tree` | This command prints the tree structure of directory. | `tree> tree.txt /a /f` OR `tree /f`
+`move` | Rename a file (in e.g. a txt file to md file) | `move abc.txt abc.md`
