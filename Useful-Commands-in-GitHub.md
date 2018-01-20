@@ -22,6 +22,7 @@ Name | Usage | Example
 `git show-ref` | List references in a local repository | `git show-ref branch_name`
 `git diff` | Git diff gives you the differences between two areas. If I use `diff` without any argument, then it's going to compare the working area with the index. If I want to compare the stuff I want to commit with the stuff I already committed i.e. I want to compare the index with the repository. For that, you can use `git diff --cached` option | `git diff`
 `git rm` | Removes the file from Index area and restricts it to Working area when used with `--cached` option. It permanently removes file from index as well as working area when used with `-f` option | `git rm --cached` OR `git rm -f`
+`git mv` | Moves/Rename files. Works like `move` | `git mv abc.txt abc.md`
 
 **Windows Commands**
 
