@@ -1,7 +1,7 @@
 ### Topics Covered
-#### [Understanding Reset](Understanding-Reset)
-#### [A Reset Example](A-Reset-Example)
-#### [More Reset Examples](More-Reset-Examples)
+#### [Understanding Reset](https://github.com/aakash14goplani/FullStack/wiki/The-Four-Areas-Git-Reset#understanding-reset-1)
+#### [A Reset Example](https://github.com/aakash14goplani/FullStack/wiki/The-Four-Areas-Git-Reset#a-reset-example-1)
+#### [More Reset Examples](https://github.com/aakash14goplani/FullStack/wiki/The-Four-Areas-Git-Reset#more-reset-examples-1)
 
 <h1 align="center">Understanding Reset</h1>
 
