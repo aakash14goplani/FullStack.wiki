@@ -1,2 +1,7 @@
 ### [Introduction](Introduction)
 ### [The Four Areas: Basic Workflow](The-Four-Areas-Basic-Workflow)
+### [The Four Areas: Git Reset](The-Four-Areas-Git-Reset)
+### [The Four Areas: More Tools](The-Four-Areas-More-Tools)
+### [History: Exploring the Past](History-Exploring-the-Past)
+### [History: Fixing Mistakes](History-Fixing-Mistakes)
+### [Finding your Workflow](Finding-your-Workflow)
