@@ -76,12 +76,40 @@ There, so now the file in my working area has changed. I made it in yellow in th
 
 * What happens if I ask for `git status`? Git can see that there is a file in the working area that is not in the index. This yellow file here. So it says this file is new, I don't know about it, **it's untracked** (menu.md). And also Git can see another file that is in the index, but not in the working area, this orange file here(menu.txt). So it says this file is in the index. It's not in the working area. 
 
-* You deleted it, right? Well no, not quite. How can I tell Git look this is actually the same file, only with a different name. Well the good news is I don't need to do that. I can just copy all the changes from the working area to the index. First, let me add new file. There, it's been added. And now, let's take care of the orange file by adding that one as well. I will admit that this looks strange, admitting something from the working area to the index, but that something is not in the working area in the first place. Well remember what add actually means. It means copy this data from the working area to the index. So if that data is nothing, as in this case, then Git will just override the data into index with nothing, which means it will remove that piece of data from the index. So now we have the same data in the working area and the index. All of our changes have staged. And if we ask for the status, surprise, look at this, Git already understood what's happening. It compared the content of the file in the working area and the index with content of the files in the repository and it noticed that the orange file and the yellow file have the same content, so they must be the same file with a different name. That's pretty smart and it works both for renaming and for moving. It gets even better. Actually, Git is smarter than that. In most cases, it understands that you are naming or moving a file even if you change the content of the file at the same time. It just says these two files here look quite similar. It must be the same file. Now, of course, you can confuse Git if you try really hard, for example, if you move a file and you also change most of its content at the same time, but I would argue that if you get to that point, then maybe you are doing too much stuff at once. Maybe consider moving and changing the file into separate commits. For simple changes, together with moves, it just works. Oh, by the way, I didn't commit my changes yet. Let's do that. Now the file has been renamed in the repository and we are in the clean status again. I just told you that Git tracks your moving or renaming automatically, so technically, you don't need the move operation, right? Still, there is such an operation, but it's just a convenience command. It basically just does the same things that we did. It moves the file in the working area and updates the index, only does it in a single shot. See I do need to rename the file first and that boosts the old and renamed file to the index later. I did all with a single git mv. Frankly, I personally don't even use git mv that much. I prefer to go through the steps manually and let git figure out what happened. Okay, just before leaving this module, let me commit what we have to revert the effect of the previous commit and leave everything in the clean status again. There.
+* How can I tell Git, look this is actually the same file, only with a different name. Well the good news is I don't need to do that. I can just copy all the changes from the working area to the index. First, let me add new file. 
+```shell
+$ git add menu.md
+```
+There, it's been added. And now, let's take care of the orange file by adding that one as well. I will admit that this looks strange, admitting something from the working area to the index, but that something is not in the working area in the first place. 
+```shell
+$ git add menu.txt
+```
+
+* **Well remember what add actually means. It means copy this data from the working area to the index. So if that data is nothing, as in this case, then Git will just override the data into index with nothing, which means it will remove that piece of data from the index**.   
 
 ![image 10](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_1_10.png)
 
+* So now we have the same data in the working area and the index. All of our changes have staged. And if we ask for the `git status`, It compared the content of the file in the working area and the index with content of the files in the repository and it noticed that the orange file and the yellow file have the same content, so they must be the same file with a different name. 
+
+* In most cases, it understands that you are naming or moving a file even if you change the content of the file at the same time. It just says these two files here look quite similar. It must be the same file. 
+
+* Now, of course, you can confuse Git if you try really hard, for example, if you move a file and you also change most of its content at the same time, but I would argue that if you get to that point, then maybe you are doing too much stuff at once. Maybe consider moving and changing the file into separate commits. For simple changes, together with moves, it just works. 
+
+* We have built-in command `git mv`, it basically just does the same things that we did. It moves the file in the working area and updates the index, only does it in a single shot. See I do need to rename the file first and that boosts the old and renamed file to the index later. I did all with a single `git mv`. 
+```shell
+$ git mv menu.txt menu.md
+```
+
 <h1 align="center">Summary</h1>
 
-Let's summarize what we've seen in this module quickly. Here are how the basic commands impact the three main areas in Git. Add copies data from the working area to the index and doesn't take back repository. Commit copies data from the index to the repository and it also creates additional objects in the repository, particularly a new commit, and it moves the references in the repository. Checkout copies data from the repository to the working area and the index and it moves the head reference in the repository. Remove deletes files from both the working area and the index. It doesn't touch the repository though. And mv, the move operation, moves the file in the working area and also updates the index. It doesn't touch the repository and you can actually ignore it and do the same things that it does with the other basic commands. There, we covered all the basics. Now let's move forward and deeper into advanced territory.
+* `git add` copies data from the working area to the index and doesn't take back repository. 
+
+* `git commit` copies data from the index to the repository and it also creates additional objects in the repository, particularly a new commit, and it moves the references in the repository. 
+
+* `git checkout` copies data from the repository to the working area and the index and it moves the head reference in the repository. 
+
+* Remove (`git rm`) deletes files from both the working area and the index. It doesn't touch the repository though. 
+
+* `git mv`, the move operation, moves the file in the working area and also updates the index. It doesn't touch the repository and you can actually ignore it and do the same things that it does with the other basic commands. 
 
 ![image 11](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_1_11.png)
