@@ -1,8 +1,8 @@
 ### Topics Covered
-####[The Stash]()
-####[Solving Conflicts]()
-####[Working with Paths]()
-####[Git Is a Toolbox]()
+#### [The Stash]()
+#### [Solving Conflicts]()
+#### [Working with Paths]()
+#### [Git Is a Toolbox]()
 
 <h1 align="center">The Stash</h1>
 
