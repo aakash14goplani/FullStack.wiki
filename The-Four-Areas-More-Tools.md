@@ -6,7 +6,68 @@
 
 <h1 align="center">The Stash</h1>
 
-Hello again from Paolo. In this last module about the four areas, we're going to take a look at a few tools that didn't find space in the previous modules. We're going to make a few comments about merge conflicts to working with individual files and the general philosophy of Git. But first, we're finally going to talk about the fourth area, the stash. At the beginning of this training, I told you that there are four areas where Git stores your data, but I only focused on three of them. I ignored the stash altogether. That's because the commands we've seen so far have some kind of effect on the working area, the index, and the repository, but none of them has any effect on the stash. Indeed, there is only one command that affects the stash and it's, you name it, git stash. So if you want something to happen in the stash, you have to be very explicit about it and this is actually the selling point of the stash, it's all yours, even more than the working area is. The data in the stash doesn't change unless you really want it to. Let's see how you can use the stash. I will start from the clear status, as usual, and for now, I will only draw the menu.txt file here. Now let's create a new recipe in the recipe's directory, guacamole. This file is supposed to contain the recipe or at least a list of ingredients, but I will think about that later. For now, I'm leaving it empty and stage it. In this project, whenever I add a recipe, I must also add it to the menu file. Let me do that. (Typing) There. So now we have an updated menu in the working area and a new file in the working area and the index. Now imagine that while I'm working on this new recipe, I get interrupted for whatever reason. I need to do some work on another branch, for example. I want to focus on this other work, but I don't want my half-baked guacamole recipe to get in the way, so this is a good time to use the stash. I can store all my changes in the stash and they will stay there safely until I decide to get back to the guacamole recipe. I store the current status with git stash save or just git stash. I usually use the abbreviated form. And I also use this option, --include-untracked. It means also stash files that are still untracked. It doesn't make a difference, in this case, we don't have any untracked files, but by default, git stash just ignores untracked files. I personally don't like the default much, so I use this option without even thinking about it usually. And here is what happens. Git takes all the data from the working area and the index that is not in the current commit in the repository and it copies all of that data to the stash. And then, it also checks out the current commit. So now we are aligned with the current commit. We're in the clean status again. Our files are gone from both the working area and the index. They're not really gone, of course, they are still in the stash. I can read the content of the stash with stash list and there it is. All my half-done work neatly packaged in a single stash, all of it. Now we can see the point of the stash. The stash is like a clipboard for your project. It's the place where you store stuff that you need to set aside for some time and it's a multiple clipboard that you can have as elements as you want. Each element gets labeled with information about the latest commit to make it easier to identify and it also gets a serial ID. Right now, we only have one element, so it's called the stash@ 0. The next one would be stash@ 1. Now that my stuff is stashed, I could switch to the other branch and do stuff in it, create new commits, whatever, anything. My half done work on guacamole stays in the stash. And after doing all this work, I can retrieve the stuff I stashed. You use stash apply to move data from the stash to the working area and the index and you can give it the name of a stash element. I will not give it a name, so it applies to the most recent element by default, which is stash@ 0. And there we are, all our data in the working area and the index is back where it was when I stashed it. I can finish the job, I can stage the menu file, add a few ingredients to the guacamole recipe here, good vegetarian stuff. Mm, I'm getting hungry. And let's stage this update as well and commit the whole thing. There. Now that our data is safe in the repository, I don't need that data in the stash anymore. Let's clear the entire stash. And there you are, that was the basic stash relating workflow. There is more to know about the stash if you want to dig deeper, but you've just seen is the gist of it. A clipboard for your project.
+* We're finally going to talk about the fourth area, the stash. There is only one command that affects the stash and it's, `git stash`. 
+
+* So if you want something to happen in the stash, you have to be very explicit about it and this is actually the selling point of the stash, it's all yours, even more than the working area is. The data in the stash doesn't change unless you really want it to. Let's see how you can use the stash. 
+
+* Now let's create a new recipe in the recipe's directory, `guacamole.txt`. This file is supposed to contain the recipe or at least a list of ingredients. For now, I'm leaving it empty and stage it. In this project, whenever I add a recipe, I must also add it to the `menu.txt` file. So now we have an updated menu in the working area and a new file in the working area and the index.   
+
+![image 1](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_4_1.png)   
+![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_4_2.png)
+
+* Now imagine that while I'm working on this new recipe, I get interrupted for whatever reason. I need to do some work on another branch, for example. I want to focus on this other work, but I don't want my half-baked guacamole recipe to get in the way, so this is a good time to use the stash. 
+
+* I can store all my changes in the stash and they will stay there safely until I decide to get back to the guacamole recipe. I store the current status with 
+```shell
+$ git stash save
+``` 
+or just 
+```shell
+$ git stash
+```
+I usually use the abbreviated form. And I also use this option, `--include-untracked`. It means also stash files that are still untracked. It doesn't make a difference, in this case, we don't have any untracked files, but by default, `git stash` just ignores untracked files. 
+```shell
+$ git stash --include-untracked
+Saved working directory and index state WIP on master: fbe5356 Well, I changed my mind about that renaming
+HEAD is now at fbe5356 Well, I changed my mind about that renaming
+```
+
+![image 3](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_4_3.png)
+
+* Git takes all the data from the working area and the index that is not in the current commit in the repository and it copies all of that data to the stash. And then, it also checks out the current commit. So now we are aligned with the current commit. We're in the clean status again. Our files are gone from both the working area and the index. They're not really gone, of course, they are still in the stash. 
+
+* I can read the content of the stash with stash list and there it is.
+```shell
+$ git stash list
+stasg@{0}: WIP on master: fbe5356 Well, I changed my mind about that renaming
+```
+Now we can see the point of the stash. 
+
+* The stash is like a clipboard for your project. It's the place where you store stuff that you need to set aside for some time and it's a multiple clipboard that you can have as elements as you want. Each element gets labeled with information about the latest commit to make it easier to identify and it also gets a serial ID. Right now, we only have one element, so it's called the stash@ 0. The next one would be stash@ 1. 
+
+* Now that my stuff is stashed, I could switch to the other branch and do stuff in it, create new commits, whatever, anything. My half done work on guacamole stays in the stash. And after doing all this work, I can retrieve the stuff I stashed. You use 
+```shell
+$ git stash apply
+```
+to move data from the stash to the working area and the index and you can give it the name of a stash element. I will not give it a name, so it applies to the most recent element by default, which is stash@ 0.   
+
+![image 4](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_4_4.png)   
+![image 5](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_4_5.png)
+
+* And there we are, all our data in the working area and the index is back where it was when I stashed it. I can finish the job, I can stage the menu file, add a few ingredients to the guacamole recipe here. And let's stage this update as well and commit the whole thing. 
+```shell
+$ git add guacamole.txt
+$ git commit -m "ingredients added"
+$ git push
+```
+
+* Now that our data is safe in the repository, I don't need that data in the stash anymore. 
+
+* Let's clear the entire stash. 
+```shell
+$ git stash clear
+```
+![image 6](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_4_6.png)
 
 <h1 align="center">Solving Conflicts</h1>
 
