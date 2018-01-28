@@ -45,7 +45,7 @@
 
 <h1 align="center">A Reset Example</h1>
 
-* Here is the snapshot of the repository. Here is the current commit, the current branch master, which is pointing on the current commit and finally, here is the head reference pointing at the current branch.   
+* The use case is that **I want to revert the whole project to the state it was in a previous commit**. Here is the snapshot of the repository. Here is the current commit, the current branch master, which is pointing on the current commit and finally, here is the head reference pointing at the current branch.   
 
 ![image 5](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_3_5.png)   
 
@@ -72,4 +72,28 @@ $ git reset --hard fbe535
 
 <h1 align="center">More Reset Examples</h1>
 
-So we have just seen one way to use a reset to move a branch, one specific use case. The use case was I want to revert the whole project to the state it was in a previous commit. We did that with a hard reset, but that is not by any means the only reason to use a reset. If I had to give you examples for all the reasons I can think of, then I'd have to talk about reset for an entire module and I'm also certain that there are a few more reasons that I cannot think of, so I keep it short. I will just give you a few very quick examples. So starting for a clean status, so let's focus on the menu file. Suppose that I've been experimenting with this file, for example, I edit it and I add the new line for a BBQ recipe. I will stage this edit, there we are, and change file in the working area and this also staged in the index. Now what if I change my mind right now and I want to clean the stage file. Maybe I want to commit something else first then get back to these changes later. In other words, I want to keep the changes in my working area, but I want to remove all changes from the index. In the index, I want the same version of the files that is in the repository. How do I do that? Earlier on, we've seen one way to do that using the rm --cached command. That works, but it's not the only way to do it. In fact, if you read Git's messages carefully, when I asked for the status, Git itself suggested a different command to our stage file. It suggested to using a reset. How exactly? Well the idea is to have what I call a head reset. This means that we're moving the current branch to the commit pointed at by head, but the current branch is already pointing at that commit by definition, so in this case, the reset does move the branch _____. If you wish, it moves it to the same place where it already is, so it doesn't move it. This is like skipping the first step in a reset altogether, the step where it moves the branch. What happens after that. Remember the second step of reset. Git moves data from the repository to the working area in the index. In this case, we didn't specify the kind of reset we want, so git will go with the default, and the default is a mixed reset. I remember what a mixed reset does. It moves data from the current commit to the index, but not the working area. And the result is, it unstages all the changes. You can also unstage a single file by naming that file in the head reset. Now what if I decide to throw it all away? I don't want to commit this change at all anymore. After all, a BBQ is not for your recipe. I should have separate recipes for all the different stuff in a BBQ. So for now, I just want to delete my changes and go back to the clean status. I can do that with the --hard HEAD reset. The hard head reset doesn't move the branch because it's still a head reset, but it copies data from the repository to both the index and the working area. It overrides everything there. This is a popular command, but also a command that I use with some care because it's a destructive command. In fact, it's one of the easiest way to lose data in Git. You are saying explicitly I don't care about all the stuff in my working area. Please just reset it to the current commit, and if I set it, everything in the working area and the index gets overwritten. I could go on and on with examples of using a reset, soft or hard resets, head resets, but you got the message by now. There are many different flavors of reset that you can use in many different circumstances. What you need to remember is the two steps. First move a branch, possibly moving it in place, but in general, moving it to a specific commit. And second, copy data from the current commit to the index, the working area, both or neither, depending on which kind of reset you are doing. And since I don't want to rename this course Mastering Git Reset, I guess I better stop here frankly.
+* Suppose that I've been experimenting with `menu.txt` file, for example, I edit it and I add the new line for a BBQ recipe. I will stage this edit, `git add menu.txt`, there we are, and change file in the working area and this also staged in the index. 
+
+* Now what if I change my mind right now and I want to clean the stage file. Maybe I want to commit something else first then get back to these changes later. In other words, I want to keep the changes in my working area, but I want to remove all changes from the index. In the index, I want the same version of the files that is in the repository. How do I do that?
+
+* Earlier on, we've seen one way to do that using the `git rm --cached` command. That works, but it's not the only way to do it. In fact, if you read Git's messages carefully, when I asked for the `git status` (after doing a `git add`), Git itself suggested a different command to our stage file. It suggested to using a *reset*. How exactly? 
+
+* Well the idea is to have a **head reset**. This means that we're moving the current branch to the commit pointed at by head, but the current branch is already pointing at that commit by definition, so in this case, the reset does move the branch. If you wish, it moves it to the same place where it already is, so it doesn't move it. This is like skipping the first step in a reset altogether, the step where it moves the branch. 
+
+* What happens after that. Remember the second step of reset. Git moves data from the repository to the working area in the index. In this case, we didn't specify the kind of reset we want, so git will go with the default, and the default is a mixed reset. Mixed reset moves data from the current commit to the index, but not the working area. And the result is, it unstages all the changes. You can also unstage a single file by naming that file in the head reset.
+```shell
+$ git reset menu.txt
+``` 
+
+* Now what if I decide to throw it all away? I don't want to commit this change at all anymore. So for now, I just want to delete my changes and go back to the clean status. I can do that with the 
+```shell
+$ git reset --hard HEAD
+``` 
+
+* The hard head reset doesn't move the branch because it's still a head reset, but it copies data from the repository to both the index and the working area. It overrides everything there. 
+
+* This is a popular command, but also a command that should be used with some care because it's a destructive command. In fact, it's one of the easiest way to lose data in Git. You are saying explicitly I don't care about all the stuff in my working area. Please just reset it to the current commit, and if I set it, everything in the working area and the index gets overwritten. 
+
+* What you need to remember is the two steps.
+   + First move a branch, possibly moving it in place, but in general, moving it to a specific commit.
+   + Second, copy data from the current commit to the index, the working area, both or neither, depending on which kind of reset you are doing.
