@@ -24,6 +24,7 @@ Name | Usage | Example
 `git rm` | Removes the file from Index area and restricts it to Working area when used with `--cached` option. It permanently removes file from index as well as working area when used with `-f` option | `git rm --cached` OR `git rm -f`
 `git mv` | Moves/Rename files. Works like `move` | `git mv abc.txt abc.md`
 `git reset` | First, it moves the current branch, so it also changes the current commit, and second, optionally, it copies the files and directories from the new current commit to the working area and the index. * the `git reset --soft` option means don't touch any of the areas. Just move the branch and skip step two entirely   * the `git reset --mixed` option, reset copies data from the new current commit to the index, but leaves the working area alone. This is the default option, so if you don't give any option to reset, that will be a mixed reset   * the `git reset --hard` option, then reset copies data from the new current commit to both the working area and the index. | `git reset`
+`git stash` | The stash is like a clipboard for your project. It's the place where you store stuff that you need to set aside for some time and it's a multiple clipboard that you can have as elements as you want. Each element gets labeled with information about the latest commit to make it easier to identify and it also gets a serial ID e.g. stash@{0}, the next one would be stash@{1} | `git stash save`. important options: `git stash --include-untracked`, `git stash list`, `git stash list`, `git stash clear`
 
 **Windows Commands**
 
