@@ -71,7 +71,48 @@ $ git stash clear
 
 <h1 align="center">Solving Conflicts</h1>
 
-Another thing that I must mention in this training are merge conflicts. I always talk about merges as if nothing could possibly go wrong doing a merge, but in real life, you can have conflicts and even if I called them merge conflicts, they can happen during other operations as well like rebases. Now you probably know how to solve basic merge conflicts already, and in that case, you can skip this clip if you wish. But for completeness, I want to have a very quick example of a conflict here because this topic also has a few connections to the four areas. So let's edit the guacamole recipe from two separate branches and then try to merge them. First, I will create a new branch called tomato and check it out. And in this branch, I will add some tomato to the recipe. Guacamole is better with tomato as long as you don't overdo it. And last, commit it. There. Now let me switch back to the master branch and I will modify the recipe in there as well. In this branch, I will add onion. That's also a good way to make it tastier. And I commit. Okay, now let's try to merge the tomato branch into our current master branch. And as soon as we do that, we get a conflict. And in fact, if I ask for the status, it tells me that there is an unmerged path, a file where both sides of the merge have modified the file. Git is pretty good at solving these kind of problems, but in this case, both sides started the line right at the end of the file, so we have to change this in the exact same position. Git cannot possibly decide which of these changes come first or whether one of these changes must override the other. So it changed the file in the working area to give us enough information to solve the conflict ourselves. This is the first way in which a merge conflict impacts the four areas. It results in a modified file in the working area. Before looking at this file in more detail, just one question, how does the git status command know that we are in the middle of a merge and that there is a conflict on this file? Well it knows because the merge command created a few files in the .git directory here that signal that there is a merge operation occurring and they also contain information about what is being merged amongst other things. So for example, the merge_head files are reference just like head, only merge_head is a temporary reference. It only lasts as long as it's needed to complete the merge and it's pointing at the tip of the branch that we're merging, the tomato command. Normally, we don't even see this stuff because git completes the merge on its own, but now we're right in the middle of a merge and we can either abort the entire merge or fix the conflicts and move forward. Some conflicts can get pretty complicated, but this is not one of those. We have a messy situation here. If we added this file, we can see that Git is showing both sides of the merge. It marked them clearly for us so that we can identify them. The side mark this had is the current commit and the side mark this tomato is the tomato branch. Now we can manually edit this file and decide what the merged file must look like. Here I will keep both the tomato and the onion and put the tomato on top. Now that we have solved the conflict, we need to tell Git because it cannot know that we solved the conflict yet, and in fact, the status still sees a conflict here. And that's another connection to the four areas. I must use the index to tell Git that I solved the conflict. We know that the index does get which information goes into the next commit and that's still true here, but in this case, the meaning of the add command is a bit more specific. It means these files are ready to be committed because I edited it and I solved the conflicts it contained. So now we can finally go forward and complete the merge. All we have to do is tell Git to commit. And there we are. The merge is done. It's in the log and that's how you solve merged conflicts manually. Again, you probably knew all of this already, right, but is interesting in the context of the four areas because it shows that the same Git commands like add or commit means subtly different things depending on the context. Keep this point in mind because we're going to mention it again soon. But first, there's one last wrinkle that I want to mention.
+* Let's discuss merge conflicts. We have file `A.txt` with following contents:
+```
+A B C D
+```
+So let's edit the `A.txt` from two separate branches and then try to merge them. 
+
+* First, I will create a new branch called `dev` and check it out. And in this branch, I will add some characters to `A.txt` and commit it. 
+```
+A B C D F
+```
+* Now let me switch back to the master branch and I will modify the file in there as well. In this branch, I will add different character and I commit. 
+```
+A B C D E
+```
+* Okay, now let's try to merge the dev branch into our current master branch. 
+```shell
+$ git merge dev
+```
+
+* And as soon as we do that, we get a conflict. And in fact, if I ask for the `git status`, it tells me that there is an unmerged path, a file where both sides of the merge have modified the file. 
+
+* Git is pretty good at solving these kind of problems, but in this case, Git cannot possibly decide which of these changes come first or whether one of these changes must override the other. So it changed the file in the working area to give us enough information to solve the conflict ourselves. 
+```
+A B C D
+<<<<<<<HEAD
+E
+>>>>>>>dev
+F
+```
+This is the first way in which a merge conflict impacts the four areas. It results in a modified file in the working area. 
+
+* Before looking at this file in more detail, just one question, how does the `git status` command know that we are in the middle of a merge and that there is a conflict on this file? Well it knows because the merge command created a few files (`MERGE_HEAD`, `MERGE_MODE`, `MERGE_MSG`) in the `.git` directory here that signal that there is a merge operation occurring and they also contain information about what is being merged amongst other things. 
+
+* So for example, the `merge_head` files are reference just like head, only `merge_head` is a temporary reference. It only lasts as long as it's needed to complete the merge and it's pointing at the tip of the branch that we're merging, the dev command. 
+
+* Normally, we don't even see this stuff because git completes the merge on its own, but now we're right in the middle of a merge and we can either abort the entire merge or fix the conflicts and move forward. 
+
+* Now we can manually edit this file and decide what the merged file must look like. Here I will keep both the characters, D and the E. Now that we have solved the conflict, we need to tell Git because it cannot know that we solved the conflict yet, and in fact, the status still sees a conflict here. 
+
+* And that's another connection to the four areas. I must use the index to tell Git that I solved the conflict. We know that the index does get which information goes into the next commit and that's still true here, but in this case, the meaning of the `git add` command is a bit more specific. It means these files are ready to be committed because I edited it and I solved the conflicts it contained. 
+
+* So now we can finally go forward and complete the merge. All we have to do is tell Git to commit. And there we are. The merge is done. It's in the log and that's how you solve merged conflicts manually.
 
 <h1 align="center">Working with Paths</h1>
 
