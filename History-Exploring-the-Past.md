@@ -5,7 +5,62 @@
 
 <h1 align="center">A Commit by Any Other Name</h1>
 
-When I talk about exploring your project history, I'm mostly talking about commits. So we will be referring to commits a lot in these two modules and there are many ways to refer to a commit in Git. Let's take just a few minutes to talk about that. Here is our cookbook repository again. I will checkout one of the existing branches. This branch here called nogood. It's one of the branches from the previous training. It doesn't matter what it contains exactly, I'm just looking for any old bunch of commits here. I can use git log to look at the history, but the problem is the default in git log is not very useful when you're trying to make sense of a complex history because it squashes everything in a single list, so it's hard to make sense of branches and merges and understand what really happened. So I will use git log with a few options. The graph option gives me a nice graph-like structure where I can see how the commits and branch emerge and the decorate option shows the positional references like branches had. And finally, I will format the log so that each commit takes only one line. There, beautiful. We can see the structure of the repository now, all the references including path, branches, remote branches, the works. This command alone can almost replace a GUI tool for most of my needs. Now let me copy this information to a diagram here so that it stays visible as I keep working in the command line. Okay, let's say that I want to see information about the current commit. I want to know which changes were introduced by this commit, the date of the commit, and so on. I can use the git show command to do that. Of course, I need to tell it which commit I want to look at. How can I refer to this commit? The obvious way is to use its hash like we did in the past or better the first few characters of the hash like this. There it is, detailed information about this commit. However, using hashes is not always the easiest or most practical way to refer to a commit. Another way to do that is to give Git the name of a reference to this pointing at the commit. The nogood branch, for example, is pointing at this commit, so I can use the branch to refer to the commit. Also, head is pointing at the branch that is pointing at the commit. This is the current commit at the moment, so I can also refer to it through head. So far, so good, and nothing new, right. We've been doing all these things already in this training. But now, what if we want to reference this other commit, the second last one? There is no reference pointing at it, so it seems that our only option is to use its hash. However, there are other ways. I can start at head and add a caret like this. The caret means the parent commit, so now I'm asking for the parent commit of head. Bingo. And if I want to refer to this commit here, then I can use two carets. This means go to the parent of the parent of head. And I can also say the exact same thing by using a tilde sign followed by a number. You can read these as go to head and then go back to commits. This is useful, especially if you want to look at say the 10s commit before head and you don't want to tie 10 carets. You can just say ~10. This syntax is fine if each commit has exactly one part, but it breaks down as soon as you have commits with multiple parts like this merge commit here. What if I were to refer to this commit, for example. It's the second parent of the second commit before head. In this case, I can direct it with this syntax. Let's see. Start from head, then go back to commits, and then pick the second part, voila. There are other even more sophisticated ways to refer to commit. Some of they are surprisingly sophisticated, in fact. Just for a quick example, I just asked Git to show me where head was one month ago. That's cool, right. However, I won't go into any more details. We don't need them. When it comes to reference and commits, I think that we have enough information to get by. Let's move on.
+* Here is our cookbook repository. I will checkout one of the existing branches. This branch here called `nogood`. I'm just looking for any old bunch of commits here. I can use `git log` to look at the history, but the problem is the default in `git log` is not very useful when you're trying to make sense of a complex history because it squashes everything in a single list, so it's hard to make sense of branches and merges and understand what really happened. So I will use git log with a few options. 
+
+* The **graph option** gives me a nice graph-like structure where I can see how the commits and branch emerge and the decorate option shows the positional references like branches had. And finally, I will format the log so that each commit takes only one line. 
+```shell
+$ git log --graph --decorate --oneline
+```
+There, beautiful. We can see the structure of the repository now, all the references including path, branches, remote branches, the works. 
+![image 1](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_1.png)
+
+* Let's say that I want to see information about the current commit. I want to know which changes were introduced by this commit, the date of the commit, and so on. I can use the `git show` command to do that. Of course, I need to tell it which commit I want to look at. How can I refer to this commit? The obvious way is to use its hash like we did in the past or better the first few characters of the hash like this. 
+```shell
+$ git show 7160d61
+```
+![image 2](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_2.png)   
+  
+* However, using hashes is not always the easiest or most practical way to refer to a commit. Another way to do that is to give Git the name of a reference to this pointing at the commit. The `nogood` branch, for example, is pointing at this commit, so I can use the branch to refer to the commit. 
+better the first few characters of the hash like this. 
+```shell
+$ git show nogood
+```
+![image 3](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_3.png)   
+
+* Also, head is pointing at the branch that is pointing at the commit. This is the current commit at the moment, so I can also refer to it through head. 
+better the first few characters of the hash like this. 
+```shell
+$ git show HEAD
+```
+![image 4](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_4.png)   
+
+* What if we want to reference `a87f2cc` other commit, the second last one? There is no reference pointing at it, so it seems that our only option is to use its hash. However, there are other ways. I can start at head and add a caret (`^`). The caret means the parent commit, so now I'm asking for the parent commit of head. 
+```shell
+$ git show HEAD^
+```
+
+* And if I want to refer to `ecbebe` commit here, third commit, then I can use two carets. This means go to the parent of the parent of head. 
+```shell
+$ git show HEAD^^
+```
+
+* I can also say the exact same thing by using a tilde (`~`) sign followed by a number. You can read these as go to head and then go back to commits. This is useful, especially if you want to look at say the 10s commit before head and you don't want to tie 10 carets. You can just say `~10`. 
+```shell
+$ git show HEAD~2
+```
+![image 5](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_5.png)   
+
+* This syntax is fine if each commit has exactly one part, but it breaks down as soon as you have commits with multiple parts like this merge commit. What if I were to refer to `007ffe9` commit, for example. It's the second parent of the second commit before head. In this case, I can direct it with this syntax. Let's see. Start from head, then go back to commits, and then pick the second part. 
+```shell
+$ git show HEAD~2^2
+```
+![image 6](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_6.png)
+   
+* There are other even more sophisticated ways to refer to commit. I just asked Git to show me where head was one month ago.
+```shell
+$ git show HEAD@{"1 month ago"}
+```
+![image 7](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_7.png)
 
 <h1 align="center">History Forensics</h1>
 
