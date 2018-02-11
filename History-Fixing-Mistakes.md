@@ -1,4 +1,9 @@
 ### Topics Covered
+####[The Golden Rule](https://github.com/aakash14goplani/FullStack/wiki/History-Fixing-Mistakes#the-golden-rule)
+####[Changing the Latest Commit](https://github.com/aakash14goplani/FullStack/wiki/History-Fixing-Mistakes#changing-the-latest-commit)
+####[Interactive Rebases](https://github.com/aakash14goplani/FullStack/wiki/History-Fixing-Mistakes#interactive-rebases)
+####[The Reflog](https://github.com/aakash14goplani/FullStack/wiki/History-Fixing-Mistakes#the-reflog)
+####[Reverting Commits](https://github.com/aakash14goplani/FullStack/wiki/History-Fixing-Mistakes#reverting-commits)
 
 <h1 align="center">The Golden Rule</h1>
 
