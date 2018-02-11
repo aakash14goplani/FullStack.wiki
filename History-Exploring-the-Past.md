@@ -1,7 +1,7 @@
 ### Topics Covered
 #### [A Commit by Any Other Name](https://github.com/aakash14goplani/FullStack/wiki/History-Exploring-the-Past#a-commit-by-any-other-name)
-#### [History Forensics](https://github.com/aakash14goplani/FullStack/wiki/History-Exploring-the-Past#history-forensics)
-#### [Browsing the Log](https://github.com/aakash14goplani/FullStack/wiki/History-Exploring-the-Past#browsing-the-log)
+#### [History Forensics](https://github.com/aakash14goplani/FullStack/wiki/History-Exploring-the-Past#history-forensics-1)
+#### [Browsing the Log](https://github.com/aakash14goplani/FullStack/wiki/History-Exploring-the-Past#browsing-the-log-1)
 
 <h1 align="center">A Commit by Any Other Name</h1>
 
