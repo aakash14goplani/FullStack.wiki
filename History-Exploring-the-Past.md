@@ -64,7 +64,26 @@ $ git show HEAD@{"1 month ago"}
 
 <h1 align="center">History Forensics</h1>
 
-Now that you know how to refer to a commit, let's finally talk about how you can explore how these commits are connected, your history. There are a few useful commands for that, one is git blame. This shows you where the lines in the file are coming from. Let's see who changed the apple pie file and when. Here are all the lines in the file. For each line, you can see the latest commit where that line was changed. The caret here means that this is the first commit that added this line to the repository, so these lines they're in the file since the first time the file was added to the project and all the other lines were changed or added in some secret commits. And here I can see the date and the old source of these changes, knew there was always my file partly change my name in my Git configuration after creating the file. Another useful command is git diff. We already used git diff in this training to compare the content of two areas like the repository and the index, but you can also use it to compare other things. For example, to commit, let's see the differences between the current commit and two commits earlier. Okay, so this is the only file that changed between the two commits, one line was added and another line was modified. And of course, you can use branches to reference commits, so one common technique is using git diff to compare to branches. This shows all the changes between the two branches. This is very useful. Comparing branches is really useful, especially before merging stuff. We've seen git blame and git different, however, the most important command by far when you are exploring history is a command that you already know, git log.
+* Let's talk about commits are connected. There are a few useful commands for that, one is `git blame`. This shows you where the lines in the file are coming from. Let's see who changed the `menu.txt` file and when. Here are all the lines in the file.   
+```shell
+$ git blame menu.txt
+```
+![image 8](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_8.png)   
+
+* For each line, you can see the latest commit where that line was changed. 
+   + The caret here means that this is the first commit that added this line to the repository, so these lines they're in the file since the first time the file was added to the project and all the other lines were changed or added in some secret commits. 
+   + And here I can see the date and the old source of these changes, knew there was always my file partly change my name in my Git configuration after creating the file. 
+
+* Another useful command is `git diff`. We already used `git diff` to compare the content of two areas like the repository and the index, but you can also use it to compare other things. For example, to commit, let's see the differences between the current commit and two commits earlier. 
+```shell
+$ git diff HEAD HAED~2
+```
+![image 9](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_9.png)   
+
+* And of course, you can use branches to reference commits, so one common technique is using git diff to compare to branches. This shows all the changes between the two branches. This is very useful. Comparing branches is really useful, especially before merging stuff. 
+```shell
+$ git diff master spaghetti
+```
 
 <h1 align="center">Browsing the Log</h1>
 
