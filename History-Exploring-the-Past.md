@@ -87,4 +87,44 @@ $ git diff master spaghetti
 
 <h1 align="center">Browsing the Log</h1>
 
-Git log is the most useful command for exploring a project's history. We've already seen a few options for it, graph, decorate, and oneline, but there are many more options to git log, a huge amount of options, in fact. Git log is arguably the most complicated git command. It's super powerful. I will give you a few examples. So you are not supposed to memorize this example, so I'm just give you a quick demo of some things that git log can do. To begin with, you can get the detail diff for each commit in log like these, so you can see exactly which changes were introduced in the commit. It's also very colorful. One more option, you can filter the commits. For example, I only want to see the commits that contain the string apples in their message and there is only one of them. You can even ask for all the commits that added or removed the word apples for many file with -G uppercase. I would also use the patch option here to show which lines exactly were impacted by these changes. There, there are one, two, three commits that either added or deleted this word. And I can also see the specific changes, and in all cases, they include the string, apples. As an alternative, there is also a git grep command that is useful for this kind of history-wide text searches. Check it out if you wish. Git log can also visualize a specific range of commits. The easiest way to do this is to say, for example, git log -M, which means only show me the letters M commits in the log. You can also use two dots to express a range like this. This means shows me the commits from 5 commits before head to the parent of a head. I used to find this range syntax mildly confusing because you specify the oldest commit first here, but in the default git log output, the commits are reversed, so you see the oldest commit at bottom is that, but I did get used to it eventually. This commit arrange feature is particularly useful if you need to compare it to branches. This is a common scenario. This is not like a diff. It's a different kind of comparison. A diff can compare the files into branches, here we want to compare the histories of two branches. It's easier to understand with an example. For example, the current branch is the nogood branch. Let's say that I want to list the commits that are in the master branch, but not in the nogood branch. So you can read these as go from nogood to master and show me all the new commits that you see and here they are. If we make master right now, then these are the commits that we would get. This branch comparison is really useful. I do it all the time. Okay, I guess you've got the idea by now. Git log has a huge amount of options to show your history in a number of different ways to filter commits, to format them, and so on. Again, I definitely do not expect that you will remember these features just because I spent a few seconds introducing them, but still, I don't want to spend more time going through all these options. By the end of it, you would probably hate me. The point of this module is if you know that those features exist, then whenever you need them, they're just a quick Google search away. So let's recap. In this module, we've seen a few ways to refer to commits with special syntaxes, such as the caret and the tilde, and we've seen a few examples of commands that you can use to explore history, git diff, git blame, and git log. Here in this list, I show an example of some of the arguments we've been using. Oh, and let's not forget git show. And that was it. This module was quick, essentially warm up for the next module, which delivers the really cool stuff, how to change your history.
+* Git log is the most useful command for exploring a project's history. Let's discuss a few examples. 
+
+* To begin with, you can get the detail diff for each commit in log like these, so you can see exactly which changes were introduced in the commit. It's also very colorful.
+```shell
+$ git log --patch
+``` 
+![image 10](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_10.png)      
+
+* One more option, you can filter the commits. For example, I only want to see the commits that contain the string images in their message and there is only one of them. 
+```shell
+$ git log --grep images --oneline
+``` 
+![image 11](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_11.png)   
+
+* You can even ask for all the commits that added or removed the word git for many file with -G uppercase. 
+```shell
+$ git log --G git
+``` 
+![image 12](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_12.png)   
+
+* As an alternative, there is also a `git grep` command that is useful for this kind of history-wide text searches. Check it out if you wish. 
+
+* Git log can also visualize a specific range of commits. The easiest way to do this is to say, for example, git log -M, which means only show me the letters M commits in the log. 
+```shell
+$ git log --3 --oneline
+``` 
+![image 13](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_13.png)   
+
+* You can also use two dots to express a range like this. This means shows me the commits from 3 commits before head to the HEAD(parent of a head = HEAD^ i.e. one commit before HEAD, current commit = HEAD). I used to find this range syntax mildly confusing because you specify the oldest commit first here, but in the default git log output, the commits are reversed, so you see the oldest commit at bottom is that. 
+```shell
+$ git log HEAD~3..HEAD --oneline
+``` 
+![image 14](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_14.png)  
+
+* This commit arrange feature is particularly useful if you need to compare it to branches. This is a common scenario. This is not like a diff. It's a different kind of comparison. A diff can compare the files into branches, here we want to compare the histories of two branches. It's easier to understand with an example. For example, the current branch is the `nogood` branch. Let's say that I want to list the commits that are in the `master` branch, but not in the `nogood` branch. So you can read these as go from `nogood` to master and show me all the new commits that you see and here they are. If we make `master` right now, then these are the commits that we would get. 
+```shell
+$ git log nogood..master --oneline
+``` 
+![image 15](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/2.%20Mastering%20Git/MG_5_15.png)  
+
+* Git log has a huge amount of options to show your history in a number of different ways to filter commits, to format them, and so on.
