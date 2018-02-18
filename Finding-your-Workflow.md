@@ -1,11 +1,11 @@
 ### Topics Covered
 #### [Workflows and Pain](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#workflows-and-pain)
-#### [Distribution Models](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#distribution-models)
-#### [Branching Models](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#branching-models)
-#### [Constraints](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#constraints)
-#### [We Need to Talk About GitFlow](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#we-need-to-talk-about-gitflow)
-#### [Growing a Workflow](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#growing-a-workflow)
-#### [Thinking in Git](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#thinking-in-git)
+#### [Distribution Models](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#distribution-models-1)
+#### [Branching Models](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#branching-models-1)
+#### [Constraints](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#constraints-1)
+#### [We Need to Talk About GitFlow](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#we-need-to-talk-about-gitflow-1)
+#### [Growing a Workflow](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#growing-a-workflow-1)
+#### [Thinking in Git](https://github.com/aakash14goplani/FullStack/wiki/Finding-your-Workflow#thinking-in-git-1)
 
 <h1 align="center">Workflows and Pain</h1>
 
