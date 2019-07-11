@@ -10,3 +10,5 @@ npm uninstall -g angular-cli @angular/cli
 npm cache clean 
 npm install -g @angular/cli
 ```
+
+[stack overflow thread](https://stackoverflow.com/a/39602646)
