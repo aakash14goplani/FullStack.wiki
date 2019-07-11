@@ -1,0 +1,9 @@
+### What is Angular
+
+Angular is a JavaScript framework that helps in creating reactive Single Page Application (SPAs).   
+It renders in browser by updating the already loaded DOM in runtime. It is way better to update DOM on client browser than to sent request to server each time.   
+
+### Angular CLI
+
+The Angular CLI is a command-line interface tool that you use to initialize, develop, scaffold, and maintain Angular applications.   
+**Installing Angular CLI** - `npm install -g @angular/cli`
