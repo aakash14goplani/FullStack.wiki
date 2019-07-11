@@ -23,7 +23,7 @@ npm cache clean
 npm install -g @angular/cli
 ```
 
-#### Here are some common issues & solutions:
+### Here are some common issues & solutions:
 
 1. Creation of a new project takes forever (longer than 3 minutes)
    * That happens on Windows from time to time => Try running the command line as administrator
@@ -34,3 +34,5 @@ npm install -g @angular/cli
 3. My changes are not reflected in the browser (App is not compiling)
    * Check if the window running `ng serve` displays an error. If that's not the case, make sure you're using the latest CLI version and try restarting your CLI
 
+4. `npm WARN npm npm does not support Node.js v9.1.0`
+   * It turns out that the current installed npm is not compatible with the new node and has a hard time updating. The solution is to uninstall npm: `npm uninstall -g npm`
