@@ -6,4 +6,12 @@ It renders in browser by updating the already loaded DOM in runtime. It is way b
 ### Angular CLI
 
 The Angular CLI is a command-line interface tool that you use to initialize, develop, scaffold, and maintain Angular applications.   
-**Installing Angular CLI** - `npm install -g @angular/cli`
+**Installing Angular CLI** - `npm install -g @angular/cli`   
+npm - Node Package Manager
+
+### Running Project
+
+1. `npm install -g @angular/cli`
+2. `ng new <app-name>`
+3. cd `<app-name>`
+4. `ng serve`
