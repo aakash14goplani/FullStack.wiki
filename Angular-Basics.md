@@ -18,6 +18,13 @@ npm - Node Package Manager
 
 ### Folder & File Structure
 
-1. `package.json` - holds all the dependencies used by app.
-   * `dependencies`: holds 3rd party package names
-   * `devDependencies`: holds names of components used in app 
+1. `package.json`   
+   holds all the dependencies used by app.   
+
+   The CLI command `ng new` creates a `package.json` file when it creates the new workspace. This `package.json` is used by all projects in the workspace, including the initial app project that is created by the CLI when it creates the workspace.   
+
+   Initially, this `package.json` includes a starter set of packages, some of which are required by Angular and others that support common application scenarios. You add packages to `package.json` as your application evolves.   
+
+   The package.json is organized into two groups of packages:
+   * `dependencies`: contains libraries and frameworks your app is built on, such as Vue, React, Angular, Express, JQuery etc. Required during development as well as in runtime. `ng add <dependency>`   
+   * `devDependencies`: contains packages which are used during development or which are used to build your bundle e.g., Nodemon, Babel, ESLint etc. These packages are necessary only while you are developing your project. Required only during development. `npm install --dev <package-name>`, here `-dev` is important.
