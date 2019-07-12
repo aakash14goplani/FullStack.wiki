@@ -1,6 +1,6 @@
 A lot of problems are solved by making sure you're using the latest version of NodeJS, npm and the CLI itself.
 
-**Updating NodeJS**: Go to `nodejs.org` and download the latest version - uninstall (all) installed versions on your machine first.   
+**Updating NodeJS**: `wget https://nodejs.org/download/release/latest/win-x64/node.exe -OutFile 'C:\Program Files (x86)\nodejs\node.exe'`. Make sure `wget.exe` is placed under `C:\Windows\System32` folder   
 
 **Updating npm**: `npm install -g npm`   
 
