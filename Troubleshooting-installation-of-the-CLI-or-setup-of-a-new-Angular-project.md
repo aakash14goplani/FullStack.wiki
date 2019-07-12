@@ -11,4 +11,7 @@ npm cache clean
 npm install -g @angular/cli
 ```
 
+#### Installing dependencies
+bootstrap - `npm install --save bootstrap@3`
+
 [stack overflow thread](https://stackoverflow.com/a/39602646)
