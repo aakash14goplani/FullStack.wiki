@@ -15,3 +15,9 @@ npm - Node Package Manager
 2. `ng new <app-name>`
 3. cd `<app-name>`
 4. `ng serve`
+
+### Folder & File Structure
+
+1. `package.json` - holds all the dependencies used by app.
+   * `dependencies`: holds 3rd party package names
+   * `devDependencies`: holds names of components used in app 
