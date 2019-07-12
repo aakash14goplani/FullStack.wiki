@@ -10,6 +10,7 @@
 ### [Authentication](Angular-Basics)
 ### [Optimizations and NgModules](Angular-Basics)
 ### [Deployment](Angular-Basics)
+### [Animations and Testing](Angular-Basics)
 
 ***
 
