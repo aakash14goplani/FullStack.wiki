@@ -17,6 +17,7 @@ npm - Node Package Manager
 4. `ng serve`
 
 ### Folder & File Structure
+[reference](https://angular.io/guide/file-structure)
 
 1. `package.json`   
    holds all the dependencies used by app.   
