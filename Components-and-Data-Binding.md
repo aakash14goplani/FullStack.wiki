@@ -1,7 +1,7 @@
 ### What are Components
 
 Components are the most basic building block of an UI in an Angular application. An Angular application is a tree of Angular components. Components always have a template and only one component can be instantiated per an element in a template. It has three main `properties` / `meta-data`: 
-1. `selector`: A CSS selector that tells Angular to create and insert an instance of this component wherever it finds the corresponding tag in template HTML. For example, if an app's HTML contains <app-hero-list></app-hero-list>, then Angular inserts an instance of the HeroListComponent view between those tags.
+1. `selector`: A CSS selector that tells Angular to create and insert an instance of this component wherever it finds the corresponding tag in template HTML. For example, if an app's HTML contains <app-hero-list></app-hero-list>, then Angular inserts an instance of the HeroListComponent view between those tags. **It should always be unique**.
 2. `templateUrl`: The module-relative address of this component's HTML template. Alternatively, you can provide the HTML template inline, as the value of the template property. This template defines the component's host view
 3. `styleUrls`: All styles related to the component template should be defined inside the file specified in the component decorator.   
 
@@ -11,6 +11,19 @@ The metadata for a component tells Angular where to get the major building block
 
 In addition to containing or pointing to the template, the @Component metadata configures, for example, how the component can be referenced in HTML and what services it requires.   
 
+**A Component simply is just a class, a TypeScript class, so that Angular is able to instantiate. So always export this class so that it can be used outside of the file too.**
+
+it to create objects based on the blueprint we set up here you could say.
+
 ### What are Decorators
 
-Decorators, also called annotations, is a function that modifies a class or property definition. Angular defines decorators that attach metadata to classes or properties so that it knows what those classes or properties mean and how they should work.
+Decorators, also called annotations, is a function that modifies a class or property definition. Angular defines decorators that attach metadata to classes or properties so that it knows what those classes or properties mean and how they should work.   
+
+**Decorators are always attached by adding an `@` sign in front of them.**
+
+### Some conventions while creating Components
+
+1. Components for individual entity or use-case should be created inside a new sub-folder under `app/` folder.
+2. Folder name should be same as component name and each component should have its own folder.
+3. Naming convention: `<name_of_component>.component.ts`
+
