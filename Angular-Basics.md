@@ -3,11 +3,18 @@
 Angular is a JavaScript framework that helps in creating reactive Single Page Application (SPAs).   
 It renders in browser by updating the already loaded DOM in runtime. It is way better to update DOM on client browser than to sent request to server each time.   
 
+### What is `npm`
+
+`npm` i.e. Node Package Manager is the world's largest Software Registry. The registry contains over 800,000 code packages. You can download all `npm` public software packages without any registration or logon. The name `npm` (Node Package Manager) stems from when `npm` first was created as a package manager for Node.js. All `npm` packages are defined in files called `package.json`.  
+
+`npm` includes a CLI (Command Line Client) that can be used to download and install software:
+`npm install <package>`
+
+
 ### Angular CLI
 
 The Angular CLI is a command-line interface tool that you use to initialize, develop, scaffold, and maintain Angular applications.   
 **Installing Angular CLI** - `npm install -g @angular/cli`   
-npm - Node Package Manager
 
 ### Running Project
 
