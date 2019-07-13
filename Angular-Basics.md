@@ -23,7 +23,6 @@ The Angular CLI is a command-line interface tool that you use to initialize, dev
 4. `ng serve`
 
 ### Folder & File Structure
-[reference](https://angular.io/guide/file-structure)
 
 File Structure | File Name
 --- | ---
@@ -34,6 +33,8 @@ File Structure | File Name
 [End-to-end test files](https://angular.io/guide/file-structure#end-to-end-test-files) | `e2e/`
 [Library project files](https://angular.io/guide/file-structure#library-project-files) | `src/lib`, `src/test.ts`, `src/public-api.ts`, `karma.conf.js`, `ng-package.json`, `package.json`, `tsconfig.lib.json`, `tsconfig.spec.json` and `tslint.json`
 
+### `npm` Dependencies
+[reference](https://angular.io/guide/npm-packages)
 1. `package.json`   
    holds all the dependencies used by app.   
 
