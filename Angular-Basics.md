@@ -26,6 +26,15 @@ The Angular CLI is a command-line interface tool that you use to initialize, dev
 ### Folder & File Structure
 [reference](https://angular.io/guide/file-structure)
 
+File Structure | File Name
+--- | ---
+[Workspace configuration files](https://angular.io/guide/file-structure#workspace-configuration-files) | `.editorconfig`, `.gitignore`, `README.md`, `angular.json`, `package.json`, `package-lock.json`, `src/`, `node_modules/`, `tsconfig.json` and `tslint.json`
+[Application project files](https://angular.io/guide/file-structure#application-project-files) | 
+[Application source files](https://angular.io/guide/file-structure#application-source-files) | 
+[Application configuration files](https://angular.io/guide/file-structure#application-configuration-files) | 
+[End-to-end test files](https://angular.io/guide/file-structure#end-to-end-test-files) | 
+[Library project files](https://angular.io/guide/file-structure#library-project-files) | 
+
 1. `package.json`   
    holds all the dependencies used by app.   
 
