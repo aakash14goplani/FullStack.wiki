@@ -1,4 +1,5 @@
 ### [Basics](Angular-Basics)
+### [Loading/Starting Angular App](Loading-Angular-App)
 ### [Components and Data Binding](Angular-Basics)
 ### [Directives](Angular-Basics)
 ### [Services and Dependency Injection](Angular-Basics)
