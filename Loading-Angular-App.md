@@ -18,3 +18,5 @@
 5. The template of the component is `./app.component.html`, so, Angular includes this part into the body of the index.html file.
 
 ![how angular works](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/how_angular_works.png)
+
+[Reference](https://www.c-sharpcorner.com/article/how-an-angular-5-application-get-started-or-loaded/)
