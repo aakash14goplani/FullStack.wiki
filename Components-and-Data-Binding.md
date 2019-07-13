@@ -21,6 +21,10 @@ Decorators, also called annotations, is a function that modifies a class or prop
 
 **Decorators are always attached by adding an `@` sign in front of them.**
 
+### What are Modules
+
+In Angular, a module is a mechanism to group components, directives, pipes and services that are related, in such a way that can be combined with other modules to create an application. An Angular application can be thought of as a puzzle where each piece (or each module) is needed to be able to see the full picture.
+
 ### Some conventions while creating Components
 
 1. Components for individual entity or use-case should be created inside a new sub-folder under `app/` folder.
