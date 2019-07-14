@@ -31,6 +31,17 @@ In Angular, a module is a mechanism to group components, directives, pipes and s
 2. Folder name should be same as component name and each component should have its own folder.
 3. Naming convention: `<name_of_component>.component.ts`
 
+### Ways to create `selector`
+
+1. Normal Way (recommended)   
+   `selector: 'app-root'` => `<app-root></app-root>`
+
+2. Selector as Attribute   
+   `selector: '[app-root]'` => `<div app-root></div>`
+
+3. Selector as Class   
+   `selector: '.app-root'` => `<div class="app-root"></div>`
+
 ### Notes
 
 * If `templateUrl` and `template` both are mentioned as meta-data of component, `templateUrl` gets the preference
