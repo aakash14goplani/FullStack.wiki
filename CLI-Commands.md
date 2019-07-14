@@ -1,0 +1,5 @@
+1. `ng g c <component_name>` or `ng generate component <component_name>`: Generates a component in new folder with `.ts`, `.html`, `.css` and `.spec` file
+
+2. `ng serve`: Builds and serves your app, rebuilding on file changes
+
+[Reference](https://angular.io/cli#cli-command-language-syntax)
