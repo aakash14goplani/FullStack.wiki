@@ -35,6 +35,6 @@ In Angular, a module is a mechanism to group components, directives, pipes and s
 
 * If `templateUrl` and `template` both are mentioned as meta-data of component, `templateUrl` gets the preference
 * To write multi-line HTML/CSS inine use back-ticks "`". e.g.   
-      Single line 'hello'   
-      Multi line: `<abc>.......</abc>`
+      + Single line 'hello'   
+      + Multi line: `<abc>.......</abc>`
 * If `styleUrls[]` and `styles[]` both are mentioned as meta-data of component, `styleUrls[]` gets the preference
