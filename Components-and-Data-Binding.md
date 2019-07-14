@@ -31,3 +31,6 @@ In Angular, a module is a mechanism to group components, directives, pipes and s
 2. Folder name should be same as component name and each component should have its own folder.
 3. Naming convention: `<name_of_component>.component.ts`
 
+### Notes
+
+* If `templateUrl` and `template` both are mentioned as meta-data of component, `templateUrl` gets the preference
