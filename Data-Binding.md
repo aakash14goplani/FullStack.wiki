@@ -12,7 +12,7 @@
 
    Correct way | Incorrect Way
    --- | ---
-   **`.ts` file**<br>`name: string = 'Hello World'`<br>**`.html` file**<br>`<p>Output: {{ name }} </p>` | **`.ts` file**<br>`flag: boolean = false`<br>**`.html` file**<br>`<p>Output: {{ flag }} </p>`
+   **`.ts` file**<br>`name: string = 'Hello World'`<br>**`.html` file**<br>`<p>Output: {{ name }} </p>` |  **`.ts` file**<br>`flag: boolean = false`<br>**`.html` file**<br>`<p>Output: {{ flag }} </p>`
 
 
 * You can also use a method call, but that should always return a string
@@ -20,8 +20,7 @@
 
    Correct way | Incorrect Way
    --- | ---
-   **`.ts` file**<br>`name: string = 'Hello World'`<br>`getName() { return this.name; }`<br>`id: number = ['online', 'offline']; /* number can easily be converted to string in runtime */`<br>**`.html` file**<br>`<p>{{ 'Name' }} is <strong>{{ getName() }}</strong></p>`<br>`<p>Status: {{ (id%2 == 0) ? "online" : (id%2 == 1) ? "offline" : "" }}</p>` | **`.ts` file**<br>
-`name: string = 'Hello World'`<br>`getName() { return this.name; }`<br>`id: number = ['online', 'offline']; /* number can easily be converted to string in runtime */`<br>**`.html` file**<br>`<p>{{ 'Name' }} is <strong>{{ while(someCondition) { getName() } }}</strong></p>`<br>`<p>Status: {{ if(someCondition) { ... } else{ ... } }}</p>`
+   **`.ts` file**<br>`name: string = 'Hello World'`<br>`getName() { return this.name; }`<br>`id: number = ['online', 'offline']; /* number can easily be converted to string in runtime */`<br>**`.html` file**<br>`<p>{{ 'Name' }} is <strong>{{ getName() }}</strong></p>`<br>`<p>Status: {{ (id%2 == 0) ? "online" : (id%2 == 1) ? "offline" : "" }}</p>` | **`.ts` file**<br>`name: string = 'Hello World'`<br>`getName() { return this.name; }`<br>`id: number = ['online', 'offline']; /* number can easily be converted to string in runtime */`<br>**`.html` file**<br>`<p>{{ 'Name' }} is <strong>{{ while(someCondition) { getName() } }}</strong></p>`<br>`<p>Status: {{ if(someCondition) { ... } else{ ... } }}</p>`
 
 #### Property Binding
 
