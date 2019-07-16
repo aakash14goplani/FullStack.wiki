@@ -24,7 +24,7 @@
 
 #### Property Binding
 
-* Bind DOM property with value from TypeScript. E.g.
+* Bind DOM property with value from TypeScript. E.g.   
 **`.ts` file**
 ```javascript
 imageURL: string = 'https://www.google.com/someImage.png';
