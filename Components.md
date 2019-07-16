@@ -44,8 +44,9 @@
 
 * If `templateUrl` and `template` both are mentioned as meta-data of component, `templateUrl` gets the preference
 * To write multi-line HTML/CSS inine use back-ticks e.g. <edit and see for more clearity>   
-      + Single line 'hello'   
-      + Multi line: `<abc>.......</abc>`
+   + Single line 'hello'   
+   + Multi line HTML: `<abc>.......</abc>`
+   + Multi line CSS: [`p{}, a{},... `] (use back-ticks, edit & look)
 * If `styleUrls[]` and `styles[]` both are mentioned as meta-data of component, `styleUrls[]` gets the preference
 
 ***
