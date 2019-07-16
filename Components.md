@@ -37,7 +37,8 @@
    `selector: '[app-root]'` => `<div app-root></div>`
 
 3. Selector as Class   
-   `selector: '.app-root'` => `<div class="app-root"></div>`
+   `selector: '.app-root'` => `<div class="app-root"></div>`   
+   You cannot associate it with `id`
 
 #### Notes
 
