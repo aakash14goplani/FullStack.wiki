@@ -1,2 +1,2 @@
-[Components](Components)
-[Data Binding](Data-Binding)
+### [Components](Components)
+### [Data Binding](Data-Binding)
