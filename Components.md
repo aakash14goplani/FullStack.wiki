@@ -1,19 +1,26 @@
 ### What are Components
 
-Components are the most basic building block of an UI in an Angular application. An Angular application is a tree of Angular components. Components always have a template and only one component can be instantiated per an element in a template. It has three main `properties` / `meta-data`: 
-1. `selector`: A CSS selector that tells Angular to create and insert an instance of this component wherever it finds the corresponding tag in template HTML. For example, if an app's HTML contains <app-hero-list></app-hero-list>, then Angular inserts an instance of the HeroListComponent view between those tags. **It should always be unique**.
-2. `templateUrl`: The module-relative address of this component's HTML template. Alternatively, you can provide the HTML template inline, as the value of the template property. This template defines the component's host view
-3. `styleUrls`: All styles related to the component template should be defined inside the file specified in the component decorator.   
+* Components are the most basic building block of an UI in an Angular application. An Angular application is a tree of Angular components. Components always have a template and only one component can be instantiated per an element in a template. It has three main `properties` / `meta-data`: 
 
-The `@Component` decorator identifies the class immediately below it as a component class, and specifies its metadata.   
+   1. `selector`: A CSS selector that tells Angular to create and insert an instance of this component wherever it finds the corresponding tag in template HTML. For example, if an app's HTML contains <app-hero-list></app-hero-list>, then Angular inserts an instance of the HeroListComponent view between those tags. **It should always be unique**.   
 
-The metadata for a component tells Angular where to get the major building blocks that it needs to create and present the component and its view. In particular, it associates a template with the component, either directly with inline code, or by reference. Together, the component and its template describe a view.   
+   2. `templateUrl`: The module-relative address of this component's HTML template. Alternatively, you can provide the HTML template inline, as the value of the template property. This template defines the component's host view.   
+    
+      * You can also use `template` property to define HTML inline. e.g. `template: '<p>Hello</p>'`
 
-In addition to containing or pointing to the template, the @Component metadata configures, for example, how the component can be referenced in HTML and what services it requires.   
+   3. `styleUrls[]`: All styles related to the component template should be defined inside the file specified in the component decorator.   
 
-**A Component simply is just a class, a TypeScript class, so that Angular is able to instantiate. So always export this class so that it can be used outside of the file too.**
+      * You can also use `styles[]` property to define CSS inline. e.g. `styles: ['p { color: red; }']`
 
-it to create objects based on the blueprint we set up here you could say.
+* The `@Component` decorator identifies the class immediately below it as a component class, and specifies its metadata.   
+
+* The metadata for a component tells Angular where to get the major building blocks that it needs to create and present the component and its view. In particular, it associates a template with the component, either directly with inline code, or by reference. Together, the component and its template describe a view.   
+
+* In addition to containing or pointing to the template, the `@Component` metadata configures, for example, how the component can be referenced in HTML and what services it requires.   
+
+* **A Component simply is just a class, a TypeScript class, so that Angular is able to instantiate. So always export this class so that it can be used outside of the file too.**
+
+* It to create objects based on the blueprint we set up here you could say.
 
 ### What are Decorators
 
