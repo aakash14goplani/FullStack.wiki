@@ -22,23 +22,13 @@
 
 * It to create objects based on the blueprint we set up here you could say.
 
-### What are Decorators
-
-Decorators, also called annotations, is a function that modifies a class or property definition. Angular defines decorators that attach metadata to classes or properties so that it knows what those classes or properties mean and how they should work.   
-
-**Decorators are always attached by adding an `@` sign in front of them.**
-
-### What are Modules
-
-In Angular, a module is a mechanism to group components, directives, pipes and services that are related, in such a way that can be combined with other modules to create an application. An Angular application can be thought of as a puzzle where each piece (or each module) is needed to be able to see the full picture.
-
-### Some conventions while creating Components
+#### Some conventions while creating Components
 
 1. Components for individual entity or use-case should be created inside a new sub-folder under `app/` folder.
 2. Folder name should be same as component name and each component should have its own folder.
 3. Naming convention: `<name_of_component>.component.ts`
 
-### Ways to create `selector`
+#### Ways to create `selector`
 
 1. Normal Way (recommended)   
    `selector: 'app-root'` => `<app-root></app-root>`
@@ -49,10 +39,24 @@ In Angular, a module is a mechanism to group components, directives, pipes and s
 3. Selector as Class   
    `selector: '.app-root'` => `<div class="app-root"></div>`
 
-### Notes
+#### Notes
 
 * If `templateUrl` and `template` both are mentioned as meta-data of component, `templateUrl` gets the preference
 * To write multi-line HTML/CSS inine use back-ticks e.g. <edit and see for more clearity>   
       + Single line 'hello'   
       + Multi line: `<abc>.......</abc>`
 * If `styleUrls[]` and `styles[]` both are mentioned as meta-data of component, `styleUrls[]` gets the preference
+
+***
+
+### What are Decorators
+
+* Decorators, also called annotations, is a function that modifies a class or property definition. Angular defines decorators that attach metadata to classes or properties so that it knows what those classes or properties mean and how they should work.   
+
+* **Decorators are always attached by adding an `@` sign in front of them.**
+
+***
+
+### What are Modules
+
+* In Angular, a module is a mechanism to group components, directives, pipes and services that are related, in such a way that can be combined with other modules to create an application. An Angular application can be thought of as a puzzle where each piece (or each module) is needed to be able to see the full picture.
