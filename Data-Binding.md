@@ -25,16 +25,17 @@
 #### Property Binding
 
 * Bind DOM property with value from TypeScript. E.g.   
-**`.ts` file**
-```javascript
-imageURL: string = 'https://www.google.com/someImage.png';
-width: number = 230;
-height: number = 230;
-```
-**`.html` file**
-```html
-<img [src]="imageURL" [width]="width" [height]="height" />
-```
+
+   **`.ts` file**
+   ```javascript
+      imageURL: string = 'https://www.google.com/someImage.png';
+      width: number = 230;
+      height: number = 230;
+   ```
+   **`.html` file**
+   ```html
+      <img [src]="imageURL" [width]="width" [height]="height" />
+   ```
 
 #### String Interpolation v/s Property Binding
 
