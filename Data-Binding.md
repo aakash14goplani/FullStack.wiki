@@ -108,10 +108,10 @@ printData(event: Event) {
 
 * All standard DOM event objects have a target property, a reference to the element that raised the event. In this case, target refers to the `<input>` element and `event.target.value` returns the current contents of that element.
 
-* Here typescript doesn't allows to use  `value` on `event.target` and therefore we need to cast it with `HTMLInputElement`
+* Not all elements have a value property so it casts target to an input element. Here typescript doesn't allows to use  `value` on `event.target` and therefore we need to cast it with `HTMLInputElement`
 
 ***
 
 ### What is Two Way Data Binding
 
-* Two Way Data Binding is the process of to-and-fro communication between your HTML and the Component. It is combination of Data Binding and Event Binding.
+* Two Way Data Binding is the process of to-and-fro communication between your View and the Component. It is combination of Data Binding and Event Binding.
