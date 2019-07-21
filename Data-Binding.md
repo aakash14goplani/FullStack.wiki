@@ -137,3 +137,4 @@ username: string = '';
 * Creating Custom Two-Way Data Bindings
    * [1](https://blog.thoughtram.io/angular/2016/10/13/two-way-data-binding-in-angular-2.html#creating-custom-two-way-data-bindings)
    * [2](https://medium.com/@preethi.s/angular-custom-two-way-data-binding-3e618309d6c7)
+   * [3](https://blog.angulartraining.com/tutorial-create-your-own-two-way-data-binding-in-angular-46487650ea82)
