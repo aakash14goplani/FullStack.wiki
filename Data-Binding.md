@@ -133,3 +133,5 @@ username: string = '';
 ```
 
 * [Understanding how `ngModel` works](https://blog.thoughtram.io/angular/2016/10/13/two-way-data-binding-in-angular-2.html#understanding-ngmodel)
+
+* [Creating Custom Two-Way Data Bindings](https://blog.thoughtram.io/angular/2016/10/13/two-way-data-binding-in-angular-2.html#creating-custom-two-way-data-bindings)
