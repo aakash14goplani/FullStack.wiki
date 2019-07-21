@@ -131,3 +131,5 @@ imports: [ FormsModule ]
 /* component.ts */
 username: string = '';
 ```
+
+* [Understanding how `ngModel` works](https://blog.thoughtram.io/angular/2016/10/13/two-way-data-binding-in-angular-2.html#understanding-ngmodel)
