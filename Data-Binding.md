@@ -1,8 +1,8 @@
 ### What is Data Binding
 
-* Data Binding is the process of communication between your Component and the HTML. It is the process of transfer of data from Component to HTML.
+* Data Binding is the process of communication between your Component and the View. It is the process of transfer of data from Component to View.
 
-* There are two types of Data Binding: **String Interpolation** and **Property Binding**.
+* There are three types of Data Binding: **String Interpolation**, **Property Binding** and adding **`bind-`** before the element property.
 
 #### String Interpolation
 
