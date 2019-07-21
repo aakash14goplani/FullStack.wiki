@@ -114,7 +114,7 @@ printData(event: Event) {
 
 ### What is Two Way Data Binding
 
-* Two Way Data Binding is the process of to-and-fro communication between your View and the Component. It is combination of Data Binding and Event Binding.
+* Two Way Data Binding is the process of to-and-fro communication between your View and the Component. It combines the input and output binding into a single notation using the `ngModel` directive.
 
 * You need to enable the `ngModel` directive. This is done by adding the `FormsModule` to the `imports[]` array in the `AppModule`. You then also need to add the import from `@angular/forms` in the `app.module.ts` file: `import { FormsModule } from '@angular/forms';`
 
