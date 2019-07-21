@@ -71,7 +71,44 @@
 
 ### What is Event Binding
 
-* Data Binding is the process of communication between your HTML and the Component. It is the process of triggering of event from HTML to Component in order to perform a specific action.
+* Event Binding is the process of communication between your View and the Component. It is the process of triggering of event from View to Component in order to perform a specific action.
+
+* The target inside the `()` is an event we want to listen for, we are listening for the click event. The text to the right of `=` is some javascript which will be called every time a click event occurs.
+```html
+<button class="btn btn-secondary" (click)="onClickChangeAlignment()">Changing text</button><br>
+{{align}}
+```
+```js
+align: string = 'left';
+onClickChangeAlignment() {
+    const align: string[] = ['top', 'middle', 'bottom', 'left', 'right'];
+    const index: number = Math.floor(Math.random() * 4);
+    return this.align = align[index];
+}
+```
+
+* The `(click)` to the left of the equals sign identifies the button's click event as the target of the binding. The text in quotes to the right of the equals sign is the template statement, which responds to the click event by calling the component's onClickChangeAlignment method.
+
+* Note that you remove `on` from `onclick`, `onkeypress` etc
+
+#### Get user input from the `$event` object
+
+* DOM events carry a payload of information that may be useful to the component.
+
+* When a user inputs the data, the input event occurs, and Angular provides a corresponding DOM event object in the `$event` variable which this code passes as a parameter to the component's printData() method.
+```html
+<input type="text" class="form-control" (input)="printData($event)" /><br>
+```
+```js
+someString: string = '';
+printData(event: Event) {
+    return this.someString = (event.target as HTMLInputElement).value;
+}
+```
+
+* All standard DOM event objects have a target property, a reference to the element that raised the event. In this case, target refers to the `<input>` element and `event.target.value` returns the current contents of that element.
+
+* Here typescript doesn't allows to use  `value` on `event.target` and therefore we need to cast it with `HTMLInputElement`
 
 ***
 
