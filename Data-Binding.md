@@ -119,7 +119,8 @@ printData(event: Event) {
 * You need to enable the `ngModel` directive. This is done by adding the `FormsModule` to the `imports[]` array in the `AppModule`. You then also need to add the import from `@angular/forms` in the `app.module.ts` file: `import { FormsModule } from '@angular/forms';`
 
 ```html
-<label>Enter username:</label> <input type="text" class="form-control" [(ngModel)]="username" /> <br>
+<label>Enter username:</label>   
+<input type="text" class="form-control" [(ngModel)]="username" /> <br>
 <p>username entered is: {{username}}</p>
 ```
 ```js
