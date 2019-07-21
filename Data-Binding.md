@@ -1,3 +1,7 @@
+[Data Binding](#what-is-data-binding)   
+[Event Binding](#what-is-event-binding)   
+[Two-way Binding](#what-is-two-way-data-binding)   
+
 ### What is Data Binding
 
 * Data Binding is the process of communication between your Component and the View. It is the process of transfer of data from Component to View.
