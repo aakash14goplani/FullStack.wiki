@@ -6,7 +6,7 @@
 
 * Data Binding is the process of communication between your Component and the View. It is the process of transfer of data from Component to View.
 
-* There are three types of Data Binding: **String Interpolation**, **Property Binding** and adding **`bind-`** before the element property.
+* There are three types of Data Binding: **String Interpolation**, **Property Binding** and **Canonical Form** i.e. adding  `bind-` before the element property.
 
 1. #### String Interpolation
 
@@ -27,7 +27,9 @@
 
 2. #### Property Binding
 
-   * Bind DOM property with value from TypeScript i.e. by wrapping brackets around an element property and binding it to a component property. E.g.   
+   * Bind DOM property with value from TypeScript i.e. by wrapping brackets around an element property and binding it to a component property. 
+
+   * To set an element property to a non-string data value, you must use property binding. E.g.   
 
    **`.ts` file**
    ```javascript
@@ -40,7 +42,7 @@
       <img [src]="imageURL" [width]="width" [height]="height" />
    ```
 
-3. #### `bind-`
+3. #### Canonical Form usinh `bind-`
 
    * Adding `bind-` before the element property also achieves the same thing as property binding. E.g.
 ```js
@@ -54,6 +56,16 @@
 
 #### String Interpolation v/s Property Binding
 
+1. Data Type
+   * Angular evaluates all expressions in double curly braces, converts the expression results to strings, and concatenates them with neighboring literal strings. Finally, it assigns this composite interpolated result to an element or directive/component property.
+   * Property binding does not convert the expression result to a string.
+   *So if you need to bind something other than a string to your directive/component property, you must use property binding.
+
+2. Example
+   * We are disabling a button by binding to the Boolean property `isDisabled`.
+`<button [disabled]='isDisabled'>Try Me</button>`
+   * Interpolation instead of property binding, the button will always be disabled irrespective of `isDisabled` class property value is true of false. Because final value assigned would always be a string instead of a required boolean value.
+`<button disabled='{{isDisabled}}'>Try Me</button>`
 
 ***
 
