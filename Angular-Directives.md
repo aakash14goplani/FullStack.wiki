@@ -89,3 +89,31 @@
 * [More reading](https://angular.io/guide/template-syntax#template-reference-variables-var)
 
 #### Understanding `<ng-template>`
+
+* The `ng-template` directive represents an Angular template: this means that the content of this tag will contain part of a template, that can be then be composed together with other templates in order to form the final component template. E.g.
+```js
+@Component({
+  selector: 'app-root',
+  template: `      
+   <ng-template>
+       <button class="tab-button" (click)="login()">{{loginText}}</button>
+       <button class="tab-button" (click)="signUp()">{{signUpText}}</button>
+   </ng-template>
+`})
+```
+* If you try the example above, you might be surprised to find out that this example does not render anything to the screen! This is normal and it's the expected behavior. This is because with the ng-template tag we are simply defining a template, but we are not using it yet.
+
+* `ng-template` is used with structural directives: `ngIf`, `ngFor` and `ngSwitch`
+```html
+<div class="lessons-list" *ngIf="lessons else loading">
+  ... 
+</div>
+
+<ng-template #loading>
+    <div>Loading...</div>
+</ng-template>
+
+```
+* This is a very common use of the ngIf/else functionality: we display an alternative loading template while waiting for the data to arrive from the backend. As we can see, the else clause is pointing to a template, which has the name loading. The name was assigned to it via a template reference, using the #loading syntax.
+
+* [More reading](https://blog.angular-university.io/angular-ng-template-ng-container-ngtemplateoutlet/)
