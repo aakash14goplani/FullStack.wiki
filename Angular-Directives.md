@@ -46,6 +46,19 @@
    * When working with large index list - use [`*ngFor trackBy`](https://angular.io/guide/template-syntax#ngfor-with-trackby)
 
 3. **`*ngSwitch`**
+   * `NgSwitch` is like the JavaScript switch statement. It displays one element from among several possible elements, based on a switch condition. Angular puts only the selected element into the DOM.
+
+   * `NgSwitch` is actually a set of three, cooperating directives: `NgSwitch`, `NgSwitchCase`, and `NgSwitchDefault` as in the following example.
+   ```js
+   <div [ngSwitch]="hero?.emotion">
+     <app-happy-hero *ngSwitchCase="'happy'" [hero]="hero"></app-happy-hero>
+     ...
+      <app-unknown-hero *ngSwitchDefault [hero]="hero"></app-unknown-hero>
+   </div>
+   ```
+   * NgSwitch is the controller directive. Bind it to an expression that returns the switch value, such as feature. It is a attribute directive. 
+   * NgSwitchCase adds its element to the DOM when its bound value equals the switch value and removes its bound value when it doesn't equal the switch value. It is a structural directive.
+   * NgSwitchDefault adds its element to the DOM when there is no selected NgSwitchCase. It is a structural directive.
 
 #### Attribute directives
 
