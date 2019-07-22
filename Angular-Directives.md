@@ -1,10 +1,10 @@
 ### What are Directives
 
 * Directives are set of instructions for DOM. There are 4 types of Directives
-   1. Components directives
-   2. Structural directives
-   3. Attribute directives
-   4. Custom Directive
+   1. [Components directives](Angular-Directives#components-directives)
+   2. [Structural directives](Angular-Directives#structural-directives)
+   3. [Attribute directives](Angular-Directives#attribute-directives)
+   4. [Custom Directive](Angular-Directives#custom-directive)
 
 #### Components directives
 
