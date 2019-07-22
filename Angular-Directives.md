@@ -6,6 +6,8 @@
    3. [Attribute directives](Angular-Directives#attribute-directives)
    4. [Custom Directive](Angular-Directives#custom-directive)
 
+* **The difference between a component and a directive in Angular 2 is that a component is a directive with a view whereas a directive is a decorator with no view.**
+
 #### Components directives
 
 * The component directive is used to specify the template/HTML for the Dom Layout.
