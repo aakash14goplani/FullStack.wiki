@@ -1,12 +1,14 @@
 ### What are Directives
 
-* Directives are set of instructions for DOM. There are 4 types of Directives
+* Directives are set of instructions for DOM. Whenever Angular renders a directive, it changes the DOM according to the instructions given by the directive. Directive appears within an element tag similar to attributes.
+
+* There are 4 types of Directives
    1. [Components directives](Angular-Directives#components-directives)
    2. [Structural directives](Angular-Directives#structural-directives)
    3. [Attribute directives](Angular-Directives#attribute-directives)
    4. [Custom Directive](Angular-Directives#custom-directive)
 
-* **The difference between a component and a directive in Angular 2 is that a component is a directive with a view whereas a directive is a decorator with no view.**
+* **The difference between a component and a directive in Angular 2 is that a component is a directive with a view whereas a directive is a decorator with no view.** A component is also a **directive-with-a-template**. A `@Component` decorator is actually a `@Directive` decorator extended with template-oriented features.
 
 #### Components directives
 
