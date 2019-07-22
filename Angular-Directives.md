@@ -73,3 +73,19 @@
 #### Custom Directive 
 
 * We can create custom attribute directives and custom structural directives using a `@Directive` decorator
+
+<hr>
+
+### Miscellaneous Section
+
+#### Understanding Template Reference Variable
+
+* A template reference variable is often a reference to a DOM element within a template. It can also refer to a directive (which contains a component), an element, TemplateRef, or a web component
+
+* Use the hash symbol `#` to declare a reference variable. The following reference variable, #phone, declares a phone variable on an `<input>` element. `<input #phone placeholder="phone number" />`
+
+* You can refer to a template reference variable anywhere in the component's template. Here, a `<button>` further down the template refers to the phone variable. `<button (click)="callPhone(phone.value)">Call</button>`
+
+* [More reading](https://angular.io/guide/template-syntax#template-reference-variables-var)
+
+#### Understanding `<ng-template>`
