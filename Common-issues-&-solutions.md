@@ -9,3 +9,6 @@
 
 4. `npm WARN npm npm does not support Node.js v9.1.0`
    * It turns out that the current installed npm is not compatible with the new node and has a hard time updating. The solution is to uninstall npm: `npm uninstall -g npm`
+
+5. `Template parse errors: Can't bind to 'colspan' since it isn't a known native property`
+   * As the message says, the `<td>` element does not have a `colspan` property. This is true because `colspan` is an attribute and `colSpan`, with a capital S, is the corresponding property. **Interpolation and property binding can set only properties, not attributes**.
