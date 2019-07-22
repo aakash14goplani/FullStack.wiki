@@ -1,1 +1,47 @@
-### placeholder
+### What are Directives
+
+* Directives are set of instructions for DOM. There are 4 types of Directives
+   1. Components directives
+   2. Structural directives
+   3. Attribute directives
+   4. Custom Directive
+
+#### Components directives
+
+* The component directive is used to specify the template/HTML for the Dom Layout.
+* It is decorated with the `@component` decorator. E.g. 
+```js
+@Component({
+    selector: 'app-component',
+    templateUrl: './app.component.html',
+    styles: ['./app.component.css']
+})
+```
+
+#### Structural directives
+
+* The structural directive is used to add or remove the HTML Element in the Dom Layout, typically by adding, removing, or manipulating elements.
+
+* Structural directives are always appended with an asterisk (*) so that Angular recognizes that it may expect a change in structure of DOM.
+
+* Its built-in types are `*ngIf`, `*ngFor`, `*ngSwitch`.
+
+1. **`*ngIf`**
+
+2. **`*ngFor`**
+
+3. **`*ngSwitch`**
+
+#### Attribute directives
+
+* Attribute directive is used to change/modify the behavior of the HTML element in the Dom Layout. It is used to change the attributes of the existing HTML element. 
+
+* `ngClass`, `ngStyle` are the most used attribute directives.
+
+1. **`ngClass`**
+
+2. **`ngStyle`**
+
+#### Custom Directive 
+
+* We can create custom attribute directives and custom structural directives using a `@Directive` decorator
