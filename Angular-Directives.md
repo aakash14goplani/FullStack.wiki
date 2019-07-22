@@ -38,6 +38,12 @@
    * Syntax: `<div *ngIf="movie" >{{movie.name}}</div>`
 
 2. **`*ngFor`**
+   * NgFor is a repeater directive - a way to present a list of items. You define a block of HTML that defines how a single item should be displayed and then you tell Angular to use that block as a template for rendering each item in the list.
+   * `<div *ngFor="let item of items">{{item.name}}</div>`
+   * The string assigned to `*ngFor` is not a [template expression](https://angular.io/guide/template-syntax#template-expressions). Rather, it's a [microsyntax](https://angular.io/guide/structural-directives#microsyntax) - a little language of its own that Angular interprets. The string "let item of items" means: _Take each item in the items array, store it in the local item looping variable, and make it available to the templated HTML for each iteration_.
+   * ***ngFor with index**: The index property of the NgFor directive context returns the zero-based index of the item in each iteration. You can capture the index in a template input variable and use it in the template.
+   * `<div *ngFor="let item of items; let i=index">{{i + 1}} - {{item.name}}</div>`
+   * When working with large index list - use [`*ngFor trackBy`](https://angular.io/guide/template-syntax#ngfor-with-trackby)
 
 3. **`*ngSwitch`**
 
