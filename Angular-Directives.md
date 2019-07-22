@@ -67,6 +67,18 @@
 * `ngClass`, `ngStyle` are the most used attribute directives.
 
 1. **`ngClass`**
+   * Add or remove several CSS classes simultaneously with ngClass.
+   ```html
+      <div [ngClass]="isSpecial ? 'special' : ''">This div is special</div>
+   ```
+   * You can also add a JS object within `ngClass` while using in-build properties e.g. 
+   ```html
+      <div [ngClass]="{backgroundColor: someMethod()}">This div is special</div>
+   ```
+   * Here we have used key-value pair properties. if your key is multi word, e.g., `my-class`, wrap this under single quotations, e.g., 
+   ```html
+      <div [ngClass]="{'my-class': someMethod()}">This div is special</div>
+   ```
 
 2. **`ngStyle`**
 
