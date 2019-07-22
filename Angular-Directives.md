@@ -10,7 +10,7 @@
 
 #### Components directives
 
-* The component directive is used to specify the template/HTML for the Dom Layout.
+* These form the main class having details of how the component should be processed, instantiated and used at runtime.
 * It is decorated with the `@component` decorator. E.g. 
 ```js
 @Component({
@@ -22,7 +22,7 @@
 
 #### Structural directives
 
-* The structural directive is used to add or remove the HTML Element in the Dom Layout, typically by adding, removing, or manipulating elements.
+* The structural directive is used in manipulating the Dom Layout, typically by adding, removing elements.
 
 * Structural directives are always appended with an asterisk (*) so that Angular recognizes that it may expect a change in structure of DOM.
 
@@ -36,7 +36,7 @@
 
 #### Attribute directives
 
-* Attribute directive is used to change/modify the behavior of the HTML element in the Dom Layout. It is used to change the attributes of the existing HTML element. 
+* Attribute Directives deal with changing the look and behavior of the dom element. 
 
 * `ngClass`, `ngStyle` are the most used attribute directives.
 
