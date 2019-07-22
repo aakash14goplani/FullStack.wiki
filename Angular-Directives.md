@@ -81,6 +81,15 @@
    ```
 
 2. **`ngStyle`**
+   * Use NgStyle to set many inline styles simultaneously and dynamically, based on the state of the component
+   * Without NgStyle
+   ```html
+      <div [style.font-size]="isSpecial ? 'x-large' : 'smaller'">This div is x-large or smaller.</div>
+   ```
+   * However, to set many inline styles at the same time, use the NgStyle directive
+   ```html
+   <div [ngStyle]="currentStyles">This div is initially italic, normal weight, and extra large (24px).</div>
+   ```
 
 #### Custom Directive 
 
