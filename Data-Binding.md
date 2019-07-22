@@ -55,7 +55,9 @@
    * Usually, setting an element property with a property binding is preferable to setting the attribute with a string. However, sometimes there is no element property to bind, so attribute binding is the solution.
    * Consider the `ARIA` and `SVG`. They are purely attributes, don't correspond to element properties, and don't set element properties. In these cases, there are no property targets to bind to.
    * Attribute binding syntax resembles property binding, but instead of an element property between brackets, start with the prefix `attr`, followed by a dot `.`, and the name of the attribute. You then set the attribute value, using an expression that resolves to a string, or remove the attribute when the expression resolves to `null`.
-   * `<button [attr.aria-label]="actionName">{{actionName}} with Aria</button>`
+   ```html
+   <button [attr.aria-label]="actionName">{{actionName}} with Aria</button>
+   ```
 
 5. #### Class binding
 
@@ -75,8 +77,9 @@
    ```html
       <button [style.color]="isSpecial ? 'red': 'green'">Red</button>
       <button [style.background-color]="canSave ? 'cyan': 'grey'" >Save</button>
-
-      <!--Some style binding styles have a unit extension. The following example conditionally sets the font size in `em` and `%` units-->
+   ```
+   * Some style binding styles have a unit extension. The following example conditionally sets the font size in `em` and `%` units
+   ```html
       <button [style.font-size.em]="isSpecial ? 3 : 1" >Big</button>
       <button [style.font-size.%]="!isSpecial ? 150 : 50" >Small</button>
    ```
