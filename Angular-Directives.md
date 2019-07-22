@@ -2,6 +2,8 @@
 
 * Directives are set of instructions for DOM. Whenever Angular renders a directive, it changes the DOM according to the instructions given by the directive. Directive appears within an element tag similar to attributes.
 
+* The Directives can be written in both UpperCamelCase and lowerCamelCase. This is because `NgIf` refers to the directive class & `ngIf` refers to the directive’s attribute name. When we talk about its properties and what the directive does, we will refer to the directive class. Whereas we will refer to the attribute name when describing how you apply the directive to an element in the HTML template.
+
 * There are 4 types of Directives
    1. [Components directives](Angular-Directives#components-directives)
    2. [Structural directives](Angular-Directives#structural-directives)
@@ -26,11 +28,14 @@
 
 * The structural directive is used in manipulating the Dom Layout, typically by adding, removing elements.
 
-* Structural directives are always appended with an asterisk (*) so that Angular recognizes that it may expect a change in structure of DOM.
+* Structural directives are always appended with an asterisk (*) so that Angular recognizes that it may expect a change in structure of DOM. [Internal working](https://angular.io/guide/structural-directives#asterisk) of (*).
 
 * Its built-in types are `*ngIf`, `*ngFor`, `*ngSwitch`.
 
-1. **`*ngIf`**
+1. **`*ngIf`**: 
+   * It takes a boolean expression and makes an entire chunk of the DOM appear or disappear. You can assume it similar as if statement in a programming language
+   * The `ngIf` directive doesn’t hide elements. It adds and removes them physically from the DOM. You can confirm it by using browser developer tools to inspect the DOM. When the condition is false, `NgIf` removes its host element from the DOM, detaches the component from Angular change detection, and destroys it.
+   * Syntax: `<div *ngIf="movie" >{{movie.name}}</div>`
 
 2. **`*ngFor`**
 
