@@ -28,7 +28,7 @@
 
 * The structural directive is used in manipulating the Dom Layout, typically by adding, removing elements.
 
-* Structural directives are always appended with an asterisk (*) so that Angular recognizes that it may expect a change in structure of DOM. [Internal working](https://angular.io/guide/structural-directives#asterisk) of (*).
+* Structural directives are always appended with an asterisk `*` so that Angular recognizes that it may expect a change in structure of DOM. [Internal working](https://angular.io/guide/structural-directives#asterisk) of `*`.
 
 * Its built-in types are `*ngIf`, `*ngFor`, `*ngSwitch`.
 
