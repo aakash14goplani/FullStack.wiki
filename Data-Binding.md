@@ -6,7 +6,7 @@
 
 * Data Binding is the process of communication between your Component and the View. It is the process of transfer of data from Component to View.
 
-* There are three types of Data Binding: **String Interpolation**, **Property Binding** and **Canonical Form** i.e. adding  `bind-` before the element property.
+* Following are different types of Data Binding:
 
 1. #### String Interpolation
 
@@ -48,6 +48,38 @@
 ```js
 <img bind-src="imageURL" bind-width="width" bind-height="height" />
 ```
+
+4. #### Attribute Binding
+
+   * Set the value of an attribute directly with an attribute binding.
+   * Usually, setting an element property with a property binding is preferable to setting the attribute with a string. However, sometimes there is no element property to bind, so attribute binding is the solution.
+   * Consider the `ARIA` and `SVG`. They are purely attributes, don't correspond to element properties, and don't set element properties. In these cases, there are no property targets to bind to.
+   * Attribute binding syntax resembles property binding, but instead of an element property between brackets, start with the prefix `attr`, followed by a dot `.`, and the name of the attribute. You then set the attribute value, using an expression that resolves to a string, or remove the attribute when the expression resolves to `null`.
+   * `<button [attr.aria-label]="actionName">{{actionName}} with Aria</button>`
+
+5. #### Class binding
+
+   * Add and remove CSS class names from an element's class attribute with a class binding.
+   * Class binding syntax resembles property binding, but instead of an element property between brackets, start with the prefix `class`, optionally followed by a dot `.` and the name of a CSS class: `[class.class-name]`.
+   ```html
+      <div [attr.class]="resetClasses">Reset all classes at once</div>
+      <div [class.item-clearance]="itemClearance">Add another class</div>
+      <div bind-class.special="isSpecial">This class binding is special too.</div>
+   ```
+
+6. #### Style Binding
+
+   * You can set inline styles with a style binding.
+   * Style binding syntax resembles property binding. Instead of an element property between brackets, start with the prefix `style`, followed by a dot `.` and the name of a CSS style property: `[style.style-property]`.
+   * This technique is suitable for setting a single style, but consider the `NgStyle` directive when setting several inline styles at the same time.
+   ```html
+      <button [style.color]="isSpecial ? 'red': 'green'">Red</button>
+      <button [style.background-color]="canSave ? 'cyan': 'grey'" >Save</button>
+
+      <!--Some style binding styles have a unit extension. The following example conditionally sets the font size in `em` and `%` units-->
+      <button [style.font-size.em]="isSpecial ? 3 : 1" >Big</button>
+      <button [style.font-size.%]="!isSpecial ? 150 : 50" >Small</button>
+   ```
 
 ##### Angular Escape HTML
 * Angular automatically escapes data if you use `ng-bind` or the `{{ curly brace syntax }}` when it encounters HTML, it will display them as string literals rather than interpreting them as HTML.
