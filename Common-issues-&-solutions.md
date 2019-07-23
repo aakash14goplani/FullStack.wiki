@@ -1,5 +1,6 @@
 1. Creation of a new project takes forever (longer than 3 minutes)
    * That happens on Windows from time to time => Try running the command line as administrator
+   * Or follow these [steps](https://stackoverflow.com/a/40253805)
 
 2. You get an EADDR error (Address already in use)
    * You might already have another `ng` serve process running - make sure to quit that or use `ng serve --port ANOTHERPORT` to serve your project on a new port
