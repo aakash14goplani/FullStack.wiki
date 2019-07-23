@@ -32,4 +32,5 @@
 ```
 
 7. Adding `.json` files in `.gitignore`
-   * <>
+   * Don't forget to add `package.json`, `package-lock.json` and `angular.json` to `.gitignore` file. These are package and system dependent files. Every system may have different versions installed, so making a pull/push request will result into merge conflict.
+   * If you have shared these files and want to remove them from git, follow these [steps](https://stackoverflow.com/a/21477287). Run them in Git bash with admin rights.   
