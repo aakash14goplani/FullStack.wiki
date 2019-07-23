@@ -15,22 +15,25 @@
    * As the message says, the `<td>` element does not have a `colspan` property. This is true because `colspan` is an attribute and `colSpan`, with a capital S, is the corresponding property. **Interpolation and property binding can set only properties, not attributes**.
 
 6. `Error: ExpressionChangedAfterItHasBeenCheckedError`
-   * <>
-```js
-/* Error */
-  getServerStatus() {
-    return this.serverStatus; // one time initialization in constructor to avoid error below
-    return Math.random() > 0.5 ? 'Online' : 'Offline'; // Error: ExpressionChangedAfterItHasBeenCheckedError
-  }
-
-/* Correct */
-  constructor() {
-    this.serverStatus = Math.random() > 0.5 ? 'Online' : 'Offline';
-  }
-  getServerStatus() {
-    return this.serverStatus; // one time initialization in constructor to avoid error below
-  }
-```
+   * Usually this is caused by some life cycle callbacks like `ngOnInit` or `ngOnChanges` to modify the model (some life cycle callbacks allow modify the model others don't). 
+   * Don't bind to methods or functions in the view, instead bind to fields and update the fields in event handlers. 
+   * If you must bind to methods, ensure that they always return the same value instance as long as there wasn't actually a change. Change detection will call these methods a lot.
+   ```js
+   /* Error */
+   getServerStatus() {
+      return this.serverStatus =  Math.random() > 0.5 ? 'Online' : 'Offline'; 
+      // Error: ExpressionChangedAfterItHasBeenCheckedError
+   }
+   
+   /* Correct */
+   constructor() {
+      this.serverStatus = Math.random() > 0.5 ? 'Online' : 'Offline';
+   }
+   getServerStatus() {
+      return this.serverStatus; // one time initialization in constructor to avoid error
+   }
+   ```
+   * [More reading](https://stackoverflow.com/a/48216423), [blog](https://blog.angular-university.io/angular-debugging/), [medium blog](https://medium.com/better-programming/expressionchangedafterithasbeencheckederror-in-angular-what-why-and-how-to-fix-it-c6bdc0b22787)
 
 7. Adding `.json` files in `.gitignore`
    * Don't forget to add `package.json`, `package-lock.json` and `angular.json` to `.gitignore` file. These are package and system dependent files. Every system may have different versions installed, so making a pull/push request will result into merge conflict.
