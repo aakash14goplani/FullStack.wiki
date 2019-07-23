@@ -126,6 +126,8 @@ onClickChangeAlignment() {
 
 * Note that you remove `on` from `onclick`, `onkeypress` etc
 
+* Miscellaneous: [Event Bubble](https://javascript.info/bubbling-and-capturing)
+
 #### Get user input from the `$event` object
 
 * DOM events carry a payload of information that may be useful to the component.
