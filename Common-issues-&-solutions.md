@@ -15,6 +15,21 @@
 
 6. `Error: ExpressionChangedAfterItHasBeenCheckedError`
    * <>
+```js
+/* Error */
+  getServerStatus() {
+    return this.serverStatus; // one time initialization in constructor to avoid error below
+    return Math.random() > 0.5 ? 'Online' : 'Offline'; // Error: ExpressionChangedAfterItHasBeenCheckedError
+  }
+
+/* Correct */
+  constructor() {
+    this.serverStatus = Math.random() > 0.5 ? 'Online' : 'Offline';
+  }
+  getServerStatus() {
+    return this.serverStatus; // one time initialization in constructor to avoid error below
+  }
+```
 
 7. Adding `.json` files in `.gitignore`
    * <>
