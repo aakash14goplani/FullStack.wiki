@@ -39,7 +39,12 @@
 
 2. **`*ngFor`**
    * NgFor is a repeater directive - a way to present a list of items. You define a block of HTML that defines how a single item should be displayed and then you tell Angular to use that block as a template for rendering each item in the list.
-   * `<div *ngFor="let item of items">{{item.name}}</div>`
+   ```html
+      <tr *ngFor="let serverInstance of serversCollection">
+         <td>{{serverInstance.id}}</td>
+         <td>{{serverInstance.name}}</td>
+      </tr>
+   ```
    * The string assigned to `*ngFor` is not a [template expression](https://angular.io/guide/template-syntax#template-expressions). Rather, it's a [microsyntax](https://angular.io/guide/structural-directives#microsyntax) - a little language of its own that Angular interprets. The string "let item of items" means: _Take each item in the items array, store it in the local item looping variable, and make it available to the templated HTML for each iteration_.
    * ***ngFor with index**: The index property of the NgFor directive context returns the zero-based index of the item in each iteration. You can capture the index in a template input variable and use it in the template.
    * `<div *ngFor="let item of items; let i=index">{{i + 1}} - {{item.name}}</div>`
@@ -50,11 +55,11 @@
 
    * `NgSwitch` is actually a set of three, cooperating directives: `NgSwitch`, `NgSwitchCase`, and `NgSwitchDefault` as in the following example.
    ```js
-   <div [ngSwitch]="hero?.emotion">
-     <app-happy-hero *ngSwitchCase="'happy'" [hero]="hero"></app-happy-hero>
-     ...
-      <app-unknown-hero *ngSwitchDefault [hero]="hero"></app-unknown-hero>
-   </div>
+   <ol [ngSwitch]="serverStatus">
+      <li *ngSwitchCase="'Online'">Online</li>
+      <li *ngSwitchCase="'Offline'">Offline</li>
+      <li *ngSwitchDefault>Unknown</li>
+   </ol>
    ```
    * NgSwitch is the controller directive. Bind it to an expression that returns the switch value, such as feature. It is a attribute directive. 
    * NgSwitchCase adds its element to the DOM when its bound value equals the switch value and removes its bound value when it doesn't equal the switch value. It is a structural directive.
@@ -82,6 +87,7 @@
    <!--Passing an Object:-->
    <button [ngClass]="{ btn:true, 'btn-primary':true }">Button</button>
    ```
+   * **Note**: if more than one word property is used, e.g. `btn-primary`, we wrap it using quotations.
 
 2. **`ngStyle`**
    * Use NgStyle to set many inline styles simultaneously and dynamically, based on the state of the component
@@ -95,8 +101,17 @@
    ```
    * You can also add a JS object within `ngStyle` while using in-build css properties in camel-case e.g. 
    ```html
-      <div [ngStyle]="{backgroundColor: someMethod()}">This div is special</div>
+      <div [ngStyle]="{color: 'red'}">This div is special</div>
+      <div [ngStyle]="{'background-color': person.country === 'IN' ? 'green' : 'red'}">This div is special</div>
    ```
+   * **Note**: if more than one word property is used, e.g. `btn-primary`, we wrap it using quotations.
+
+#### ngClass vs ngStyle
+
+1. If the element requires multiple styles within a class, using `ngClass` expressions is a good idea. Only for situations where we have a dynamically calculated embedded style should we use `ngStyle`.
+2. `ngStyle` is used to interpolate JavaScript object into style attribute, not css class. Following directive will be translated to `style="color:red"` `nStyle="{color: 'red'}"`
+   * And ngClass directive translates your object into class attribute. Following will be translated to `class="deleted"` when `isDeleted` variable is `true`. `ngClass="{'deleted': isDeleted}"`
+3. Must read: [1](https://blog.angular-university.io/angular-ngclass-ngstyle/) and [2](https://blog.angulartraining.com/whats-the-difference-between-style-and-ngstyle-in-angular-68a3301c2ae6)
 
 #### Custom Directive 
 
