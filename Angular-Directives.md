@@ -68,16 +68,19 @@
 
 1. **`ngClass`**
    * Add or remove several CSS classes simultaneously with ngClass.
+   * The expression passed on to ngClass can be:
    ```html
-      <div [ngClass]="isSpecial ? 'special' : ''">This div is special</div>
-   ```
-   * You can also add a JS object within `ngClass` while using in-build properties e.g. 
-   ```html
-      <div [ngClass]="{backgroundColor: someMethod()}">This div is special</div>
-   ```
-   * Here we have used key-value pair properties. if your key is multi word, e.g., `my-class`, wrap this under single quotations, e.g., 
-   ```html
-      <div [ngClass]="{'my-class': someMethod()}">This div is special</div>
+   <!--Original Button Styling that can be replace by ngClass :-->
+   <button class="btn btn-primary">Button</button>
+
+   <!--Passing an Array of classes:-->
+   <button [ngClass]="['btn', 'btn-primary']">Button</button> 
+
+   <!--Passing a String:-->
+   <button [ngClass]="'btn btn-primary'">Button</button>
+
+   <!--Passing an Object:-->
+   <button [ngClass]="{ btn:true, 'btn-primary':true }">Button</button>
    ```
 
 2. **`ngStyle`**
@@ -89,6 +92,10 @@
    * However, to set many inline styles at the same time, use the NgStyle directive
    ```html
    <div [ngStyle]="currentStyles">This div is initially italic, normal weight, and extra large (24px).</div>
+   ```
+   * You can also add a JS object within `ngStyle` while using in-build css properties in camel-case e.g. 
+   ```html
+      <div [ngStyle]="{backgroundColor: someMethod()}">This div is special</div>
    ```
 
 #### Custom Directive 
