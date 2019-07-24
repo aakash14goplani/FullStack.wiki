@@ -1,4 +1,5 @@
 1. `ng g c <component_name>` or `ng generate component <component_name>`: Generates a component in new folder with `.ts`, `.html`, `.css` and `.spec` file
+   `ng g c <component_name> --spec=false`: generates a component in a new folder without spec files
 
 2. `ng serve`: Builds and serves your app, rebuilding on file changes
 
