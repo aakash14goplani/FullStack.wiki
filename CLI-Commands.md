@@ -2,4 +2,6 @@
 
 2. `ng serve`: Builds and serves your app, rebuilding on file changes
 
+3. `npm install --save-dev bootstrap@3`: install package in DEV only
+
 [Reference](https://angular.io/cli#cli-command-language-syntax)
