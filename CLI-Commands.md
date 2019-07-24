@@ -4,4 +4,6 @@
 
 3. `npm install --save-dev bootstrap@3`: install package in DEV only
 
+4. `ng new <project_name>`: creates new angular project
+
 [Reference](https://angular.io/cli#cli-command-language-syntax)
