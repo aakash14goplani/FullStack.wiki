@@ -4,6 +4,8 @@ A lot of problems are solved by making sure you're using the latest version of N
 
 **Updating npm**: `npm install -g npm`   
 
+**Installing Typescript** `npm install -g typescript`   
+
 **Updating the CLI**: 
 ```
 npm uninstall -g angular-cli @angular/cli 
