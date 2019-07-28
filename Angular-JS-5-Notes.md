@@ -3,6 +3,7 @@
 ### [Components](Components)
 ### [Data Binding](Data-Binding)
 ### [Directives](Angular-Directives)
+### [User Input](User-Input)
 ### [Services and Dependency Injection]()
 ### [Routing]()
 ### [Observables]()
