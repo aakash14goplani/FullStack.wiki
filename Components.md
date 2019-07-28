@@ -5,7 +5,7 @@
 * [What are Decorators]()
 * [What are Modules]()
 * [Component Communication]()
-   * [Using `@Input()` and `@Output()` selector]()
+   * [Using `@Input()` and `@Output()` selector](#using-input-and-output-selector)
    * [Using `ViewChild()`]()
 
 ### What are Components
@@ -90,7 +90,7 @@ import { Component, OnInit, Input } from '@angular/core';
   template: '{{childExample}}'
 })
 export class ChildComponent implements OnInit {
-  childExample: string = '';
+  @Input() childExample: string = '';
 ```
 * This gives the option to add an attribute to the selector (`<app-child>`)of the child, highlighted in the example below;
 ```js
@@ -103,3 +103,16 @@ export class ParentComponent implements OnInit {
   parentExample: string = 'Hello Angular 8';
 ```
 * In the parent, we declare a variable named: `parentExample`. We gave it a value to `[childExample]`. The result is that you display the text **Hello Angular 8** in the child component.
+* You can also use **alias property** of `Input` decorator, e.g.
+```js
+@Input(`childComponent`) childExample: string = '';
+```
+   and make following changes in parent component
+   ```js
+   <app-child [childComponent]="parentExample"></app-child>
+   ```
+* You can call Child component using newly assigned name 'childComponent'. Now the initial property name 'childExample' is suppressed and is no longer accessible, Calling child component now with 'childExample' will result in error
+
+2. `Outut()`
+
+* [Reference](https://levelup.gitconnected.com/angular-7-share-component-data-with-other-components-1b91d6f0b93f)
