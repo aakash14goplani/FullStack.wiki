@@ -1,8 +1,7 @@
 ### Topics Covered
 
 [Taking input from user](#taking-input-from-user)   
-[Shadow DOM](#shadow-dom)   
-[View Encapsulation](#view-encapsulation)   
+[View Encapsulation & Shadow DOM](#view-encapsulation)   
 [`ng-content`](#ng-content)   
 
 #### Taking input from user
@@ -74,14 +73,29 @@
 
 ***
 
-#### Shadow DOM
+#### View Encapsulation & Shadow DOM
 
+* The shadow DOM is a technology not supported by all browsers where each element has its kind of own shadow DOM behind it, where you then could assign styles to each element. Shadow DOM allows hidden DOM trees to be attached to elements in the regular DOM tree
+* [More Reading](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM)
+* Whenever we create a component, Angular puts it’s template into a shadowRoot, which is the Shadow DOM of that particular component. Doing that, we get DOM tree and style encapsulation.
+* Angular doesn’t use native Shadow DOM by default, it uses an emulation. To be technically correct, it also doesn’t create a shadowRoot for our components in case no native Shadow DOM is used. The main reason for that is that most browsers simply don’t support Shadow DOM yet, but we should still be able to use the framework. 
 
+* Angular comes with **view encapsulation** built in, which enables us to use Shadow DOM or even emulate it. There are three view encapsulation types:
 
+   * **ViewEncapsulation.None** - 
+      + No Shadow DOM at all. Therefore, also no style encapsulation. Angular doesn’t use Shadow DOM at all. Styles applied to our component are written to the document head
 
-#### View Encapsulation
+   * **ViewEncapsulation.Emulated** - 
+      + No Shadow DOM but style encapsulation emulation. Default. It emulates style encapsulation, even if no Shadow DOM is available. 
+      + This is a very powerful feature in case you want to use a third-party component that comes with styles that might affect your application. 
+      + Instead of the simple `.zippy` selector that we used, Angular creates a `.zippy[_ngcontent-1]` selector
+      + Angular adds some attributes to our component's template as well! We see the _ngcontent-1 attribute which is also used in our rewritten CSS
+      + We want scoped styles without Shadow DOM right? And that’s exactly what happens. Since there’s no Shadow DOM, Angular has to write the styles to the head of the document. 
+      +  Angular has to make sure that the component’s style selectors only match this particlar component and nothing else on the page. That’s why it extends the CSS selectors, so they have a higher specificity and don’t collide with other selectors defined before at the same.
 
+   * **ViewEncapsulation.ShadowDOM** - (previously Native) Native Shadow DOM with all it’s goodness. It basically just makes Angular using native Shadow DOM
 
+* [More Reading](https://blog.thoughtram.io/angular/2015/06/29/shadow-dom-strategies-in-angular2.html), [2](https://ultimatecourses.com/blog/emulated-native-shadow-dom-angular-2-view-encapsulation)
 
 #### `ng-content`
 
