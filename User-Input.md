@@ -1,7 +1,7 @@
 ### Topics Covered
 
 [Taking input from user](#taking-input-from-user)   
-[View Encapsulation & Shadow DOM](#view-encapsulation)   
+[View Encapsulation & Shadow DOM](##view-encapsulation--shadow-dom)   
 [`ng-content`](#ng-content)   
 
 #### Taking input from user
@@ -99,5 +99,16 @@
 
 #### `ng-content`
 
-
-
+* Content projection (with `<ng-content>`) allows you to pass data from a parent component to a template of a child component. Example:
+```html
+<!--parent-->
+<app-inner-component *ngFor="let element of serverDetailsArray" [customElement]="element">
+   <strong *ngIf="element.type === 'server'" style="color: red">{{ element.serverContent }}</strong>
+   <em *ngIf="element.type === 'blueprint'" style="color: blue">{{ element.serverContent }}</em>
+</app-inner-component>
+<!--child-->
+<div class="panel-body">
+   <p><ng-content></ng-content></p>
+</div>
+```
+* [Must Read](https://www.freecodecamp.org/news/everything-you-need-to-know-about-ng-template-ng-content-ng-container-and-ngtemplateoutlet-4b7b51223691/)
