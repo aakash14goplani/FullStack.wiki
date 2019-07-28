@@ -1,6 +1,6 @@
 ### Topics Covered
 
-[Taking input from user]()   
+[Taking input from user](#taking-input-from-user)   
 [Shadow DOM]()   
 [View Encapsulation]()   
 [`ng-content`]()   
@@ -20,6 +20,7 @@
       this.playerName = playerName.value;
    }
    ```
+   [More on template Reference](#template-reference-variables-var)
 
 2. **Event Binding**
 ```html
