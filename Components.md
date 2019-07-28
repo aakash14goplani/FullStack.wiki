@@ -81,38 +81,66 @@
 
 1. `@Input()`
 
-* If you want to pass data from the parent component to the child component, then you need to use two things: `@Input` and property binding.
-* In this example, we set in the child component an variable named `childExample` which is a string. In front of the variable we set Angular's: `@Input` decorator.
-```js
-import { Component, OnInit, Input } from '@angular/core';
-@Component({
-  selector: 'app-child',
-  template: '{{childExample}}'
-})
-export class ChildComponent implements OnInit {
-  @Input() childExample: string = '';
-```
-* This gives the option to add an attribute to the selector (`<app-child>`)of the child, highlighted in the example below;
-```js
-import { Component, OnInit} from '@angular/core';
-@Component({
-  selector: 'app-parent',
-  template: '<app-child [childExample]="parentExample"></app-child>'
-})
-export class ParentComponent implements OnInit {
-  parentExample: string = 'Hello Angular 8';
-```
-* In the parent, we declare a variable named: `parentExample`. We gave it a value to `[childExample]`. The result is that you display the text **Hello Angular 8** in the child component.
-* You can also use **alias property** of `Input` decorator, e.g.
-```js
-@Input(`childComponent`) childExample: string = '';
-```
+   * If you want to pass data from the parent component to the child component, then you need to use two things: `@Input` and property binding.
+   * In this example, we set in the child component an variable named `childExample` which is a string. In front of the variable we set Angular's: `@Input` decorator.
+   ```js
+   import { Component, OnInit, Input } from '@angular/core';
+   @Component({
+     selector: 'app-child',
+     template: '{{childExample}}'
+   })
+   export class ChildComponent implements OnInit {
+     @Input() childExample: string = '';
+   }
+   ```
+   * This gives the option to add an attribute to the selector (`<app-child>`)of the child, highlighted in the example below;
+   ```js
+   import { Component, OnInit} from '@angular/core';
+   @Component({
+     selector: 'app-parent',
+     template: '<app-child [childExample]="parentExample"></app-child>'
+   })
+   export class ParentComponent implements OnInit {
+     parentExample: string = 'Hello Angular 8';
+   }
+   ```
+   * In the parent, we declare a variable named: `parentExample`. We gave it a value to `[childExample]`. The result is that you display the text **Hello Angular 8** in the child component.
+   * You can also use **alias property** of `Input` decorator, e.g.
+   ```js
+   @Input(`childComponent`) childExample: string = '';
+   ```
    and make following changes in parent component
    ```js
    <app-child [childComponent]="parentExample"></app-child>
    ```
-* You can call Child component using newly assigned name 'childComponent'. Now the initial property name 'childExample' is suppressed and is no longer accessible, Calling child component now with 'childExample' will result in error
+   * You can call Child component using newly assigned name 'childComponent'. Now the initial property name 'childExample' is suppressed and is no longer accessible, Calling child component now with 'childExample' will result in error
 
-2. `Outut()`
+2. `Outut() & EventEmitter`
+
+   * With `@Output` and `EventEmitter`, you can pass data back from the child to the parent component. 
+   * In the child, we declare a variable with the `@Output` decorator and a new `EventEmitter` and then we `emit` an event to the parent component by `emit()`. What we are doing here is that on every button click in the child component we are passing the `exampleOutput` to a parent component. 
+   ```js
+   import { Component, OnInit, EventEmitter, Output } from '@angular/core';
+   ...
+   template: '<button (click)="exampleOutput ">Example Output from Child</button>'
+   ...
+   @Output() exampleOutput = new EventEmitter<{type: string, name: string, content: string}>();
+   exampleMethod() {
+      this.exampleOutput.emit({type: this.type, name: this.name, content: this.content});
+   }
+   ```
+   * In our parent component we can now set an event to the child selector (`<app-child>`). We use the `exampleOutput` from the child, which has as value a method called `exampleMethodParent` with parameter `$event`
+   ```js
+   @Component({
+     selector: 'app-parent',
+     template: '<app-child *ngFor="let element of someArray" (exampleOutput)="exampleMethodParent($event)"></app-child>'
+   })
+   export class ParentComponent implements OnInit {
+     import { Component, OnInit } from '@angular/core';
+     someArray: = [];
+     exampleMethodParent(contentDataFromEvent: {type: string, name: string, content: string}) {
+       this.someArray.push({type: contentDataFromEvent.type, serverName: contentDataFromEvent.name, serverContent: ontentDataFromEvent.content});
+   }
+   ``` 
 
 * [Reference](https://levelup.gitconnected.com/angular-7-share-component-data-with-other-components-1b91d6f0b93f)
