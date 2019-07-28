@@ -153,4 +153,4 @@
    ```
    * You can call Child component using newly assigned name 'childComponent'. Now the initial property name 'exampleOutput' is suppressed and is no longer accessible, Calling child component now with 'exampleOutput' will result in error
 
-* [Reference](https://levelup.gitconnected.com/angular-7-share-component-data-with-other-components-1b91d6f0b93f)
+* [Reference](https://levelup.gitconnected.com/angular-7-share-component-data-with-other-components-1b91d6f0b93f), [2](https://angular.io/guide/component-interaction), [3](https://www.pluralsight.com/guides/angular-communication-between-components-input-output-properties), [4](https://dzone.com/articles/understanding-output-and-eventemitter-in-angular)
