@@ -118,11 +118,12 @@
 2. `Outut() & EventEmitter`
 
    * With `@Output` and `EventEmitter`, you can pass data back from the child to the parent component. 
-   * In the child, we declare a variable with the `@Output` decorator and a new `EventEmitter` and then we `emit` an event to the parent component by `emit()`. What we are doing here is that on every button click in the child component we are passing the `exampleOutput` to a parent component. 
+   * In the child, we declare a variable with the `@Output` decorator and a new `EventEmitter` and then we `emit` an event to the parent component by `emit()`. What we are doing here is that on every button click in the child component we are passing the `exampleOutput` to a parent component and storing those values in an array. 
    ```js
    import { Component, OnInit, EventEmitter, Output } from '@angular/core';
    ...
-   template: '<button (click)="exampleOutput ">Example Output from Child</button>'
+   template: '<!--collect name, type, content from input type field-->
+           <button (click)="exampleOutput ">Example Output from Child</button>'
    ...
    @Output() exampleOutput = new EventEmitter<{type: string, name: string, content: string}>();
    exampleMethod() {
@@ -141,6 +142,15 @@
      exampleMethodParent(contentDataFromEvent: {type: string, name: string, content: string}) {
        this.someArray.push({type: contentDataFromEvent.type, serverName: contentDataFromEvent.name, serverContent: ontentDataFromEvent.content});
    }
-   ``` 
+   ```
+   * You can also use **alias property** of `Output` decorator, e.g.
+   ```js
+   @Output(`childComponent`) exampleOutput : {} = {};
+   ```
+   and make following changes in parent component
+   ```js
+   <app-child *ngFor="let element of someArray" (childComponent)="exampleMethodParent($event)"></app-child>
+   ```
+   * You can call Child component using newly assigned name 'childComponent'. Now the initial property name 'exampleOutput' is suppressed and is no longer accessible, Calling child component now with 'exampleOutput' will result in error
 
 * [Reference](https://levelup.gitconnected.com/angular-7-share-component-data-with-other-components-1b91d6f0b93f)
