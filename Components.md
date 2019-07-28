@@ -1,3 +1,13 @@
+* [What are Components]()
+   * [Some conventions while creating Components]()   
+   * [Ways to create `selector`]()
+   * [Notes]()
+* [What are Decorators]()
+* [What are Modules]()
+* [Component Communication]()
+   * [Using `@Input()` and `@Output()` selector]()
+   * [Using `ViewChild()`]()
+
 ### What are Components
 
 * Components are the most basic building block of an UI in an Angular application. An Angular application is a tree of Angular components. Components always have a template and only one component can be instantiated per an element in a template. It has three main `properties` / `meta-data`: 
@@ -62,3 +72,34 @@
 ### What are Modules
 
 * In Angular, a module is a mechanism to group components, directives, pipes and services that are related, in such a way that can be combined with other modules to create an application. An Angular application can be thought of as a puzzle where each piece (or each module) is needed to be able to see the full picture.
+
+***
+
+### Component Communication
+
+#### Using `@Input()` and `@Output()` selector
+
+1. `@Input()`
+
+* If you want to pass data from the parent component to the child component, then you need to use two things: `@Input` and property binding.
+* In this example, we set in the child component an variable named `childExample` which is a string. In front of the variable we set Angular's: `@Input` decorator.
+```js
+import { Component, OnInit, Input } from '@angular/core';
+@Component({
+  selector: 'app-child',
+  template: '{{childExample}}'
+})
+export class ChildComponent implements OnInit {
+  childExample: string = '';
+```
+* This gives the option to add an attribute to the selector (`<app-child>`)of the child, highlighted in the example below;
+```js
+import { Component, OnInit} from '@angular/core';
+@Component({
+  selector: 'app-parent',
+  template: '<app-child [childExample]="parentExample"></app-child>'
+})
+export class ParentComponent implements OnInit {
+  parentExample: string = 'Hello Angular 8';
+```
+* In the parent, we declare a variable named: `parentExample`. We gave it a value to `[childExample]`. The result is that you display the text **Hello Angular 8** in the child component.
