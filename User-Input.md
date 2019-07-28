@@ -1,9 +1,9 @@
 ### Topics Covered
 
 [Taking input from user](#taking-input-from-user)   
-[Shadow DOM]()   
-[View Encapsulation]()   
-[`ng-content`]()   
+[Shadow DOM](#shadow-dom)   
+[View Encapsulation](#view-encapsulation)   
+[`ng-content`](#ng-content)   
 
 #### Taking input from user
 
@@ -29,7 +29,7 @@
    * With `ViewChild()` decorator, we can reference template reference variable variable inside your component without passing it via method as a parameter.
    ```js
    import {ViewChild, ElementRef} from '@angular/core';
-   @ViewChild('viewChild', {static: true}) viewChildReferenceValue: ElementRef; 
+   @ViewChild('viewChild', {static: false}) viewChildReferenceValue: ElementRef; 
    /* here viewChild is template reference variable */
    viewChildReference() {
     console.log(this.viewChildReferenceValue.nativeElement.value);
@@ -39,7 +39,7 @@
    <input type="text" class="form-control" #viewChild/><br>
    <button class="btn btn-primary" (click)="viewChildReference()">View Child Reference</button>
    ```
-   * In Angular 8, the `@ViewChild()` syntax add { static: true } as a second argument. It needs to be applied to ALL usages of `@ViewChild()` (and also `@ContentChild()`) IF you plan on accessing the selected element inside of `ngOnInit()`. If you DON'T access the selected element in `ngOnInit` (but anywhere else in your component), set `static: false` instead! This is a temporary adjustment which will NOT be required anymore once Angular 9 is released!
+   * In Angular 8, the `@ViewChild()` syntax add { static: true } as a second argument. It needs to be applied to ALL usages of `@ViewChild()` (and also `@ContentChild()`) If you plan on accessing the selected element inside of `ngOnInit()`. If you DON'T access the selected element in `ngOnInit()` (but anywhere else in your component), set `static: false` instead! This is a temporary adjustment which will NOT be required anymore once Angular 9 is released!
 
 3. **Event Binding**
 
@@ -62,13 +62,13 @@
    onKey(event) {const inputValue = event.target.value;}
    ```
 
-4. use `ngModel` i.e 2-way data binding
-```html
-<input type="text" [(ngModel)]="someString">
-```
-```js
-someString: string = '';
-```
+4. **Use `ngModel` i.e 2-way data binding**
+   ```html
+   <input type="text" [(ngModel)]="someString">
+   ```
+   ```js
+   someString: string = '';
+   ```
 
 5. [Must read article](https://codippa.com/how-to-get-value-of-input-box-in-angular/)
 
