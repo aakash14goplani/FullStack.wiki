@@ -41,3 +41,13 @@ We can hook into these phases by implementing some methods Angular will call if 
 * **ngOnDestroy** - 
    * Called once the component is about to be destroyed
    * If you destroy a component, for example if you placed `ngIf` on it and this gets then set to `false` and therefore it removes it from the DOM, `ngOnDestroy` is called and here's a great place to do some clean up work because this is called right before the object itself will be destroyed by Angular.
+
+***
+
+### ContentChild
+
+* Elements which are used between the opening and closing tags of the host element of a given component are called content children
+
+* In Angular 8, the `@ContentChild('contentParagraph', {static: true})paragraph: ElementRef;` syntax requires `{ static: true}` as a second argument, if you use the selected element inside of `ngOnInit`. If you DON'T use the selected element in `ngOnInit`, set static: false instead.
+
+* [More details here](https://jaxenter.com/simplifying-viewchild-contentchild-angular-142894.html)
