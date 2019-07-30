@@ -40,6 +40,10 @@
    ```
    * In Angular 8, the `@ViewChild()` syntax add { static: true } as a second argument. It needs to be applied to ALL usages of `@ViewChild()` (and also `@ContentChild()`) If you plan on accessing the selected element inside of `ngOnInit()`. If you DON'T access the selected element in `ngOnInit()` (but anywhere else in your component), set `static: false` instead! This is a temporary adjustment which will NOT be required anymore once Angular 9 is released!
 
+   * **NOTE**
+      + `@ViewChild(<templteRefVar>) varName: ElementRef` - access DOM element within same component
+      + `@ViewChild(<childComponentName>) varName: childComponentName` - access child Component within parent component. [see](https://jaxenter.com/simplifying-viewchild-contentchild-angular-142894.html)
+
 3. **Event Binding**
 
    * **With Form**
