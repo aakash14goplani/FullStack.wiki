@@ -111,4 +111,4 @@
    <p><ng-content></ng-content></p>
 </div>
 ```
-* [Must Read](https://www.freecodecamp.org/news/everything-you-need-to-know-about-ng-template-ng-content-ng-container-and-ngtemplateoutlet-4b7b51223691/)
+* [Must Read](https://www.freecodecamp.org/news/everything-you-need-to-know-about-ng-template-ng-content-ng-container-and-ngtemplateoutlet-4b7b51223691/), [2](https://www.infragistics.com/community/blogs/b/infragistics/posts/simplifying-content-projection-in-angular)
