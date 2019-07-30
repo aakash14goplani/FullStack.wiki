@@ -15,7 +15,7 @@
    * As the message says, the `<td>` element does not have a `colspan` property. This is true because `colspan` is an attribute and `colSpan`, with a capital S, is the corresponding property. **Interpolation and property binding can set only properties, not attributes**.
 
 6. `Error: ExpressionChangedAfterItHasBeenCheckedError`
-   * Usually this is caused by some life cycle callbacks like `ngOnInit` or `ngOnChanges` to modify the model (some life cycle callbacks allow modify the model others don't). 
+   * Usually this is caused by some life cycle callbacks like `ngOnInit` or `ngOnChanges` to modify the model (some life cycle callbacks allow modify the model others don't). [Nice article: see view child section to rectify this error](https://jaxenter.com/simplifying-viewchild-contentchild-angular-142894.html)
    * Don't bind to methods or functions in the view, instead bind to fields and update the fields in event handlers. 
    * If you must bind to methods, ensure that they always return the same value instance as long as there wasn't actually a change. Change detection will call these methods a lot.
    ```js
