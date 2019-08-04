@@ -118,11 +118,11 @@
 * We can create custom attribute directives and custom structural directives using a `@Directive` decorator
 
 * Example: I want to build a directive which simply highlights an element. Now to configure a directive follow these steps:
-      * The one thing our directive absolutely needs is a selector because remember, we do place directives in our template to attach them to elements, so we need to have some way to give Angular that instruction and that is the selector. Here that should also be a unique selector e.g. `appBasicHighlight`. Now I want to have this attribute style, so I'm going to wrap this in square brackets e.g. `[appBasicHighlight]` without square brackets to an element.  this we need       
-      * Now we need to get access to the element the directive sits on and Angular gives us this access. We can inject the element the directive sits on into this directive. We do inject by adding the constructor. We list a couple of arguments we want to get whenever an instance of this class here is created.
-      * We need is a reference to the element the directive was placed on. So we have an variable of the type `ElementRef`.
-      * So what we're doing here is we're getting access to the element the directive was placed on, getting access to that exact element and then we're overriding the style of this element.
-      * Importantly, we don't use square brackets because as the directive name is just a selector we set up here and the square brackets here are not part of that name, it's part of this selector style telling Angular please select it as an attribute on an element and that's just how we add it here, like an attribute of the paragraph.
+      + The one thing our directive absolutely needs is a selector because remember, we do place directives in our template to attach them to elements, so we need to have some way to give Angular that instruction and that is the selector. Here that should also be a unique selector e.g. `appBasicHighlight`. Now I want to have this attribute style, so I'm going to wrap this in square brackets e.g. `[appBasicHighlight]` without square brackets to an element.  this we need       
+      + Now we need to get access to the element the directive sits on and Angular gives us this access. We can inject the element the directive sits on into this directive. We do inject by adding the constructor. We list a couple of arguments we want to get whenever an instance of this class here is created.
+      + We need is a reference to the element the directive was placed on. So we have an variable of the type `ElementRef`.
+      + So what we're doing here is we're getting access to the element the directive was placed on, getting access to that exact element and then we're overriding the style of this element.
+      + Importantly, we don't use square brackets because as the directive name is just a selector we set up here and the square brackets here are not part of that name, it's part of this selector style telling Angular please select it as an attribute on an element and that's just how we add it here, like an attribute of the paragraph.
 ```js
 import { Directive, OnInit, ElementRef } from '@angular/core';
 @Directive({
