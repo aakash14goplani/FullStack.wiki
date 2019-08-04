@@ -115,6 +115,8 @@
 
 #### Custom Directive 
 
+##### Attribute Custom Directives
+
 We can create custom attribute directives and custom structural directives using a `@Directive` decorator. Example: I want to build a directive which simply highlights an element. Now to configure a directive follow these steps:   
 
    * The one thing our directive absolutely needs is a selector because remember, we do place directives in our template to attach them to elements, so we need to have some way to give Angular that instruction and that is the selector. Here that should also be a unique selector e.g. `appBasicHighlight`. Now I want to have this attribute style, so I'm going to wrap this in square brackets e.g. `[appBasicHighlight]` without square brackets to an element.   
@@ -143,6 +145,30 @@ export class BasicHighlightDirective implements OnInit {
 ```html
 <p appBasicHighlight>Directive Test</p>
 ```
+
+**Alternate approach using `Renderer2`**
+
+* To render your templates without a DOM (i.e. environments where you might not have access to the DOM) and then these properties might not be available. It could do this when using service workers, so basically some advanced use cases but nonetheless, it's not a good practice to directly access your elements. To avoid this you can inject dependency via **Renderer2**
+
+```js
+import { Directive, Renderer2, ElementRef, OnInit } from '@angular/core';
+@Directive({
+  selector: '[appBatterHighlight]'
+})
+export class BatterHighlightDirective implements OnInit {
+  constructor(private renderer: Renderer2, private elementRef: ElementRef) { }
+  ngOnInit(): void {
+    this.renderer.setStyle(this.elementRef.nativeElement, 'background-color', 'black');
+    this.renderer.setStyle(this.elementRef.nativeElement, 'color', 'white');
+    this.renderer.setStyle(this.elementRef.nativeElement, 'text-align', 'center');
+  }
+}
+```
+```html
+<p appBatterHighlight>Rendered2 Directive Test</p>
+```
+
+#### Structural Custom Directive
 
 ***
 
