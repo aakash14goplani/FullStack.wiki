@@ -115,9 +115,7 @@
 
 #### Custom Directive 
 
-* We can create custom attribute directives and custom structural directives using a `@Directive` decorator
-
-* Example: I want to build a directive which simply highlights an element. Now to configure a directive follow these steps:
+* We can create custom attribute directives and custom structural directives using a `@Directive` decorator. Example: I want to build a directive which simply highlights an element. Now to configure a directive follow these steps:      
       + The one thing our directive absolutely needs is a selector because remember, we do place directives in our template to attach them to elements, so we need to have some way to give Angular that instruction and that is the selector. Here that should also be a unique selector e.g. `appBasicHighlight`. Now I want to have this attribute style, so I'm going to wrap this in square brackets e.g. `[appBasicHighlight]` without square brackets to an element.  this we need       
       + Now we need to get access to the element the directive sits on and Angular gives us this access. We can inject the element the directive sits on into this directive. We do inject by adding the constructor. We list a couple of arguments we want to get whenever an instance of this class here is created.
       + We need is a reference to the element the directive was placed on. So we have an variable of the type `ElementRef`.
