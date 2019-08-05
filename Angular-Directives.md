@@ -10,8 +10,8 @@ This wiki covers following sections:
 * [Built-in Directives](#built-in-directives)   
 * [Custom Directives](#custom-directives)   
 * [Miscellaneous](#miscellaneous)   
-   + [Understanding Template Reference Variable](#Understanding-Template-Reference-Variable)   
-   + [Understanding `ng-template`](Understanding-ng-template)   
+   + [Understanding Template Reference Variable](#understanding-template-reference-variable)   
+   + [Understanding `ng-template`](#understanding-ng-template)   
 
 ***
 
@@ -136,7 +136,7 @@ We can create custom attribute directives and custom structural directives using
 * [Dynamic Property Binding]()
 * [Creating Custom Structural Directives]()
 
-#### Attribute Custom Directives
+#### Custom Attribute Directives
 
 We can create custom attribute directives and custom structural directives using a `@Directive` decorator. Example: I want to build a directive which simply highlights an element. Now to configure a directive follow these steps:   
 
@@ -198,7 +198,7 @@ export class BatterHighlightDirective implements OnInit {
 #### Dynamic Property Binding
 
 
-#### Structural Custom Directive
+#### Custom Structural Directive
 
 ***
 
