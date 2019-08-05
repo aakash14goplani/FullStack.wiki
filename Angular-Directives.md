@@ -125,7 +125,7 @@ This wiki covers following sections:
 
 ***
 
-### Custom Directive 
+### Custom Directives 
 
 We can create custom attribute directives and custom structural directives using a `@Directive` decorator. This section describes
 
