@@ -7,11 +7,11 @@
 * **The difference between a component and a directive in Angular 2 is that a component is a directive with a view whereas a directive is a decorator with no view.** A component is also a **directive-with-a-template**. A `@Component` decorator is actually a `@Directive` decorator extended with template-oriented features.
 
 This wiki covers following sections:
-* [Built-in Directives]()   
-* [Custom Directives]()   
-* [Miscellaneous]()   
-   + [Understanding Template Reference Variable]()   
-   + [Understanding `ng-template`]()   
+* [Built-in Directives](#built-in-directives)   
+* [Custom Directives](#custom-directives)   
+* [Miscellaneous](#miscellaneous)   
+   + [Understanding Template Reference Variable](#Understanding-Template-Reference-Variable)   
+   + [Understanding `ng-template`](Understanding-ng-template)   
 
 ***
 
