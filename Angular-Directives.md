@@ -129,12 +129,12 @@ This wiki covers following sections:
 
 We can create custom attribute directives and custom structural directives using a `@Directive` decorator. This section describes
 
-* [Creating Custom Attribute Directives]()
-   + [Alternate approach using `Renderer2`]()
-* [Host Listener]()
-* [Host Binder]()
-* [Dynamic Property Binding]()
-* [Creating Custom Structural Directives]()
+* [Creating Custom Attribute Directives](#custom-attribute-directives)
+   + [Alternate approach using `Renderer2`](#alternate-approach-using-renderer2)
+* [Host Listener](#host-listener)
+* [Host Binder](#host-binder)
+* [Dynamic Property Binding](#dynamic-property-binding)
+* [Creating Custom Structural Directives](#custom-structural-directive)
 
 #### Custom Attribute Directives
 
@@ -191,14 +191,57 @@ export class BatterHighlightDirective implements OnInit {
 
 #### Host Listener
 
+* To react to some events occurring on the element the directive sits on is to simply add a new decorator `@HostListener()`
+
+* Now this can be triggered whenever some event occurs and that event is specified here as an argument, as a string. `@HostListener(eventName)` here takes the argument name as an input and that would be `mouseenter` and `mouseleave` events
+
+* You can also listen to custom events here and retrieve that data e.g. `(event: Event)`
+
+```js
+@HostListener('mouseenter') mouseover(event: Event) {
+    this.renderer.setStyle(this.elementRef.nativeElement, 'background-color', 'black');
+    this.renderer.setStyle(this.elementRef.nativeElement, 'color', 'white');
+    this.renderer.setStyle(this.elementRef.nativeElement, 'text-align', 'center');
+  }
+  @HostListener('mouseleave') mouseleave(event: Event) {
+    this.renderer.setStyle(this.elementRef.nativeElement, 'background-color', 'inherit');
+    this.renderer.setStyle(this.elementRef.nativeElement, 'color', 'inherit');
+    this.renderer.setStyle(this.elementRef.nativeElement, 'text-align', 'inherit');
+  }
+```
 
 #### Host Binder
 
+* `@HostBinding()` allows us to listen to events without using the renderer. There is nothing wrong with using the renderer but we get another way of simply changing the behavior in the directive.
+
+* In `@HostBinding(property)`, we can pass a string defining to which property of the hosting element we want to bind. Now properties of the hosting element, that is simply what we also access here in the directive e.g. style would be such a property
+
+* Therefore we can simply say style and camel case backgroundColor and that's all. Camel case is important here because we're accessing the DOM property which doesn't know dashes. 
+
+```js
+  @HostBinding('style.backgroundColor') backgroundColor: string = 'inherit';
+  @HostBinding('style.color') color: string = 'inherit';
+  @HostBinding('style.textAlign') textAlign: string = 'inherit';
+
+  @HostListener('mouseenter') mouseover(event: Event) {
+    this.backgroundColor = 'black';
+    this.color = 'white';
+    this.textAlign = 'center';
+  }
+  @HostListener('mouseleave') mouseleave(event: Event) {
+    this.backgroundColor = 'inherit';
+    this.color = 'inherit';
+    this.textAlign = 'inherit';
+  }
+```
 
 #### Dynamic Property Binding
 
 
+
 #### Custom Structural Directive
+
+
 
 ***
 
