@@ -237,7 +237,46 @@ export class BatterHighlightDirective implements OnInit {
 
 #### Dynamic Property Binding
 
+* You can make directives listening to user-input by property binding, e.g.
+```html
+<p appBatterHighlight [defaultHighlightColor]="'white'" 
+                                  [defaultColor]="'black'" 
+                                  [defaultTextAlign]="'left'"
+                                  [onHoverHighlightColor]="'black'" 
+                                  [onHoverColor]="'white'" 
+                                  [onHoverTextAlign]="'center'">Rendered2 Directive Test</p>
+```
+* Take note of input `"''"`, directives need string value, so you need to pass single-quotations within double-quotations.  And in corresponding TS file, make following changes 
+```js
+  @Input() defaultColor: string = 'inherit';
+  @Input() defaultHighlightColor: string = 'inherit';
+  @Input() defaultTextAlign: string = 'inherit';
+  @Input() onHoverColor: string = 'white';
+  @Input() onHoverHighlightColor: string = 'black';
+  @Input() onHoverTextAlign: string = 'center';
 
+  @HostBinding('style.backgroundColor') backgroundColor: string;
+  @HostBinding('style.color') color: string;
+  @HostBinding('style.textAlign') textAlign: string;
+
+  ngOnInit(): void {
+    this.backgroundColor = this.defaultHighlightColor;
+    this.color = this.defaultColor;
+    this.textAlign = this.defaultTextAlign;
+  }
+
+  @HostListener('mouseenter') mouseover(event: Event) {
+    this.backgroundColor = this.onHoverHighlightColor;
+    this.color = this.onHoverColor;
+    this.textAlign = this.onHoverTextAlign;
+  }
+  @HostListener('mouseleave') mouseleave(event: Event) {
+    this.backgroundColor = this.defaultHighlightColor;
+    this.color = this.defaultColor;
+    this.textAlign = this.defaultTextAlign;
+  }
+```  
+* Make sure default initialization is is in `ngOnInit()` else default styling will not set
 
 #### Custom Structural Directive
 
