@@ -4,13 +4,23 @@
 
 * The Directives can be written in both UpperCamelCase and lowerCamelCase. This is because `NgIf` refers to the directive class & `ngIf` refers to the directive’s attribute name. When we talk about its properties and what the directive does, we will refer to the directive class. Whereas we will refer to the attribute name when describing how you apply the directive to an element in the HTML template.
 
-* There are 4 types of Directives
+* **The difference between a component and a directive in Angular 2 is that a component is a directive with a view whereas a directive is a decorator with no view.** A component is also a **directive-with-a-template**. A `@Component` decorator is actually a `@Directive` decorator extended with template-oriented features.
+
+This wiki covers following sections:
+* [Built-in Directives]()   
+* [Custom Directives]()   
+* [Miscellaneous]()   
+   + [Understanding Template Reference Variable]()   
+   + [Understanding `ng-template`]()   
+
+***
+
+### Built-in Directives
+
+* There are 3 types of build-in Directives
    1. [Components directives](Angular-Directives#components-directives)
    2. [Structural directives](Angular-Directives#structural-directives)
    3. [Attribute directives](Angular-Directives#attribute-directives)
-   4. [Custom Directive](Angular-Directives#custom-directive)
-
-* **The difference between a component and a directive in Angular 2 is that a component is a directive with a view whereas a directive is a decorator with no view.** A component is also a **directive-with-a-template**. A `@Component` decorator is actually a `@Directive` decorator extended with template-oriented features.
 
 #### Components directives
 
@@ -113,9 +123,20 @@
    * And ngClass directive translates your object into class attribute. Following will be translated to `class="deleted"` when `isDeleted` variable is `true`. `ngClass="{'deleted': isDeleted}"`
 3. Must read: [1](https://blog.angular-university.io/angular-ngclass-ngstyle/) and [2](https://blog.angulartraining.com/whats-the-difference-between-style-and-ngstyle-in-angular-68a3301c2ae6)
 
-#### Custom Directive 
+***
 
-##### Attribute Custom Directives
+### Custom Directive 
+
+We can create custom attribute directives and custom structural directives using a `@Directive` decorator. This section describes
+
+* [Creating Custom Attribute Directives]()
+   + [Alternate approach using `Renderer2`]()
+* [Host Listener]()
+* [Host Binder]()
+* [Dynamic Property Binding]()
+* [Creating Custom Structural Directives]()
+
+#### Attribute Custom Directives
 
 We can create custom attribute directives and custom structural directives using a `@Directive` decorator. Example: I want to build a directive which simply highlights an element. Now to configure a directive follow these steps:   
 
@@ -146,7 +167,7 @@ export class BasicHighlightDirective implements OnInit {
 <p appBasicHighlight>Directive Test</p>
 ```
 
-**Alternate approach using `Renderer2`**
+#### Alternate approach using `Renderer2`
 
 * To render your templates without a DOM (i.e. environments where you might not have access to the DOM) and then these properties might not be available. It could do this when using service workers, so basically some advanced use cases but nonetheless, it's not a good practice to directly access your elements. To avoid this you can inject dependency via **Renderer2**
 
@@ -167,6 +188,15 @@ export class BatterHighlightDirective implements OnInit {
 ```html
 <p appBatterHighlight>Rendered2 Directive Test</p>
 ```
+
+#### Host Listener
+
+
+#### Host Binder
+
+
+#### Dynamic Property Binding
+
 
 #### Structural Custom Directive
 
