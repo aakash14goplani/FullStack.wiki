@@ -248,6 +248,8 @@ export class BatterHighlightDirective implements OnInit {
     }
 ```
 
+* [Must Read](https://stackoverflow.com/a/46795398)
+
 #### Dynamic Property Binding
 
 * You can make directives listening to user-input by property binding, e.g.
