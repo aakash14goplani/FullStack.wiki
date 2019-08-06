@@ -136,6 +136,8 @@ We can create custom attribute directives and custom structural directives using
 * [Dynamic Property Binding](#dynamic-property-binding)
 * [Creating Custom Structural Directives](#custom-structural-directive)
 
+* [Must Read](https://codecraft.tv/courses/angular/custom-directives/creating-a-custom-directive/)
+
 #### Custom Attribute Directives
 
 We can create custom attribute directives and custom structural directives using a `@Directive` decorator. Example: I want to build a directive which simply highlights an element. Now to configure a directive follow these steps:   
@@ -295,7 +297,68 @@ export class BatterHighlightDirective implements OnInit {
 
 #### Custom Structural Directive
 
+* l'll create a directive named **unless**, it basically performs functions that are opposite of the ngIf directive! i.e. this directive here will attach something only if the condition is false, ngIf does it if the condition is true.
 
+* Now here, I need to get the condition as an input, so I'll add `@Input()` and then here, I want to bind to a property named `appUnless`, which kind of simply is the condition we get but whenever this condition changes, so whenever some input parameter here changes, I want to execute a method and therefore, I can implement a setter with the `set` keyword.
+   ```js
+   @Input() set appUnless(condition: boolean) {}
+   ```
+* This now turns this into a method, though technically and that's important to understand, this still is a property, it's just a setter of the property which is a method which gets executed whenever the property changes and it of course changes whenever it changes outside of this directive, so whenever the condition we pass changes or some parameter of this condition. 
+
+* Unless therefore needs to receive the value, the property we would normally get as an input and we know that this will be a boolean because it will be our condition in the end, so we could also name this condition. 
+
+* Then we can check if the condition is not true, which is the case in which I want to display something because unless is the opposite of ngIf and if the condition is true, well then I want to display nothing. So that is how we get the condition.
+   ```js
+   @Input() set appUnless(condition: boolean) {
+     if (!condition) {
+       //do something
+     } else {
+       //do nothing
+     }
+   }   
+   ```
+* Keep in mind that our unless directive here in the end will sit on such an `ng-template` component because that is what it gets transformed to by Angular if we use the `*` {[reference](https://angular.io/guide/structural-directives#asterisk)}. So we can get access to this template and we also need to get access to the place in the document where we want to render it, both can be injected.
+
+* The template can be injected by adding template reference which is of type `TemplateRef`, so just like `ElementRef` gave us access to the element the directive was on, `TemplateRef` does the same for a template and this is a generic type, you can simply pass `any` here and we need to import `TemplateRef` from `@angular/core`. 
+
+* The second information piece we need is the `ViewContainer`, so where should we render it? The template is the what, now the question is where.
+
+* I'll create a variable `vcRef` for view container reference and the type is `ViewContainer` which is also imported from `@angular/core`. That marks the place where we placed this directive in the document. Angular marks this place and you can see this if you inspect it in the developer tools actually.
+   ```js
+   constructor(private templateRef: TemplateRef<any>, private vcRef: ViewContainerRef) { }
+   ```
+* So with these two tools available, we can use the `vcRef` whenever the condition changes, to call the `createEmbeddedView` method which creates a view in this `ViewContainer` and the view simply is our `TemplateRef` when the condition is `false`.
+   ```js
+   this.vcRef.createEmbeddedView(this.templateRef);
+   ```
+* Well and if the condition is `true` in this case, then we will simply call the clear method to remove everything from this place in the DOM.
+   ```js
+   this.vcRef.clear();
+   ```
+* Our final `.ts` file that holds directive logic will be like
+   ```js
+   import { Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
+   @Directive({
+     selector: '[appUnless]'
+   })
+   export class UnlessDirective {
+      @Input() set appUnless(condition: boolean) {
+         if (!condition) {
+           this.vcRef.createEmbeddedView(this.templateRef);
+         } else {
+           this.vcRef.clear();
+         }
+      }
+      constructor(private templateRef: TemplateRef<any>, private vcRef: ViewContainerRef) { }
+   }
+   ```
+* We can use this directive as
+   ```html
+   <div *appUnless="onlyOdd">
+   ...
+   </div>
+   ```
+* Now keep in mind, the `*` automatically transforms this in this `<ng-template>` syntax where we then try to property bind to the directive name which is `appUnless`. So we have to make sure that our property here shares the name of the directive, appUnless, exactly the same, the same as the selector.
 
 ***
 
