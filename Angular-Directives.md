@@ -212,7 +212,9 @@ export class BatterHighlightDirective implements OnInit {
 
 #### Host Binder
 
-* `@HostBinding()` allows us to listen to events without using the renderer. There is nothing wrong with using the renderer but we get another way of simply changing the behavior in the directive.
+* The `@HostBinding()` function decorator allows you to set the properties of the host element from the directive class. Let's say you want to change the style properties such as height, width, color, margin, border, etc., or any other internal properties of the host element in the directive class. Here, you'd need to use the `@HostBinding()` decorator function to access these properties on the host element and assign a value to it in directive class.
+
+* `@HostBinding()` also allows us to listen to events without using the renderer. There is nothing wrong with using the renderer but we get another way of simply changing the behavior in the directive.
 
 * In `@HostBinding(property)`, we can pass a string defining to which property of the hosting element we want to bind. Now properties of the hosting element, that is simply what we also access here in the directive e.g. style would be such a property
 
@@ -233,6 +235,15 @@ export class BatterHighlightDirective implements OnInit {
     this.color = 'inherit';
     this.textAlign = 'inherit';
   }
+```
+
+* You can also bind a property when it is true. Let's say you want to add a class 'open' when user clicks the button and then remove this newly added class when user clicks on button second time i.e. you want to toggle 'open' class
+```js
+    @HostBinding('class.open') isOpen: boolean = false;
+
+    @HostListener('click') toggleOpen() {
+        this.isOpen = !this.isOpen;
+    }
 ```
 
 #### Dynamic Property Binding
