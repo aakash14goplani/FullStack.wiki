@@ -1,6 +1,2 @@
 ### [Introduction](Introduction-to-HTML-5)
 ### [Finding Parts of the Page](Finding-Parts-of-the-Page)
-### [Working with User Input](Working-with-User-Input)
-### [Music & Video (without Plugins)](Music-&-Video)
-### [Drawing Shapes, Charts, and More](Drawing-Shapes,-Charts,-and-More)
-### [Drag and Drop](Drag-and-Drop)
