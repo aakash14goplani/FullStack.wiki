@@ -210,6 +210,8 @@ export class BatterHighlightDirective implements OnInit {
   }
 ```
 
+* [Must Read](https://medium.com/claritydesignsystem/four-ways-of-listening-to-dom-events-in-angular-part-2-hostlistener-1b66d45b3e3d)
+
 #### Host Binder
 
 * The `@HostBinding()` function decorator allows you to set the properties of the host element from the directive class. Let's say you want to change the style properties such as height, width, color, margin, border, etc., or any other internal properties of the host element in the directive class. Here, you'd need to use the `@HostBinding()` decorator function to access these properties on the host element and assign a value to it in directive class.
