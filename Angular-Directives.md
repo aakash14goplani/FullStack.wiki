@@ -191,7 +191,7 @@ export class BatterHighlightDirective implements OnInit {
 
 #### Host Listener
 
-* To react to some events occurring on the element the directive sits on is to simply add a new decorator `@HostListener()`
+* `@HostListener()` is the Decorator that declares a DOM event to listen for, and provides a handler method to run when that event occurs.
 
 * Now this can be triggered whenever some event occurs and that event is specified here as an argument, as a string. `@HostListener(eventName)` here takes the argument name as an input and that would be `mouseenter` and `mouseleave` events
 
