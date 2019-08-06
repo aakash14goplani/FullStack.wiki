@@ -240,11 +240,11 @@ export class BatterHighlightDirective implements OnInit {
 * You can make directives listening to user-input by property binding, e.g.
 ```html
 <p appBatterHighlight [defaultHighlightColor]="'white'" 
-                                  [defaultColor]="'black'" 
-                                  [defaultTextAlign]="'left'"
-                                  [onHoverHighlightColor]="'black'" 
-                                  [onHoverColor]="'white'" 
-                                  [onHoverTextAlign]="'center'">Rendered2 Directive Test</p>
+                      [defaultColor]="'black'" 
+                      [defaultTextAlign]="'left'"
+                      [onHoverHighlightColor]="'black'" 
+                      [onHoverColor]="'white'" 
+                      [onHoverTextAlign]="'center'">Rendered2 Directive Test</p>
 ```
 * Take note of input `"''"`, directives need string value, so you need to pass single-quotations within double-quotations.  And in corresponding TS file, make following changes 
 ```js
