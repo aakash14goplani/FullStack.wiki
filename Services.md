@@ -1,3 +1,15 @@
+### Topics Covered
+
+[What is Service]()   
+[What is a Dependency Injector?]()   
+[Injecting dependency into a service]()   
+[Creating Data Service]()   
+[Hierarchical Injector]()   
+[Injecting Service into Service]()   
+[Component Communication using Services]()   
+
+***
+
 ### What is Service
 
 * A service is basically just another class you can add which acts as a central repository, something where you can store, where you can centralize your code in. Services in Angular is used to avoid:
@@ -6,9 +18,13 @@
    2. **Data Storage**
       * It provides central storage system to store data. This is useful when multiple components want to access centralized data.
 
+***
+
 ### What is a Dependency Injector?
 
 * Dependency is something a class of ours will depend on, for example the component depends on the logging-service because we want to call a method in that service and the dependency injector simply injects this dependency, injects an instance of this class into our component automatically.
+
+***
 
 ### Injecting dependency into a service
 
@@ -61,3 +77,19 @@
       }
    }
 ```
+
+***
+
+### Creating Data Service
+
+***
+
+### Hierarchical Injector 
+
+***
+
+### Injecting Service into Service
+
+***
+
+### Component Communication using Services
