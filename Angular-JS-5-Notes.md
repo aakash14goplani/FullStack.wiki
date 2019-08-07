@@ -5,7 +5,7 @@
 ### [Directives](Angular-Directives)
 ### [User Input](User-Input)
 ### [Life Cycle Hooks](Angular-Life-Cycle)
-### [Services and Dependency Injection](Services)
+### [Services and Dependency Injection](Services-and-Dependency-Injection)
 ### [Routing]()
 ### [Observables]()
 ### [Forms]()
