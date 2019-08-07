@@ -76,7 +76,7 @@
         this.loggingService.loggingStatusChange('Server status: ' + status);
       }
    }
-```
+   ```
 
 ***
 
