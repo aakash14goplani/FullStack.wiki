@@ -57,7 +57,7 @@
    export class AccountComponent {
       constructor(private loggingService: LoggingService) { }
       onSetTo(status: string) {
-        this.loggingService.loggingStatusChange('A server status changed, new status: ' + status);
+        this.loggingService.loggingStatusChange('Server status: ' + status);
       }
    }
 ```
