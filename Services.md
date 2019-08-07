@@ -10,7 +10,7 @@
 
 * Dependency is something a class of ours will depend on, for example the component depends on the logging-service because we want to call a method in that service and the dependency injector simply injects this dependency, injects an instance of this class into our component automatically.
 
-#### Injecting dependency into a service
+### Injecting dependency into a service
 
 * I have a LoogingService which needs to be injected within other components
    ```js
