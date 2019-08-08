@@ -95,6 +95,16 @@
 
 ### Creating Data Service
 
+To understand Data service, consider following scenario where we have three components
+   1. **Service Component**: Parent Component. Calls other two Child components to display all Account details
+   2. **Account Component**: Child component. Updates Account status.
+   3. **New Account Component**: Child component. Create new Account.
+   4. **Accounts Service**: Central repository to hold Account data. It has three properties:   
+      1. _accounts_ array: to hold all account data
+      2. _addAccount()_ : to add new Account
+      3. _updateAccount()_: to update existing account   
+Our aim is to access these properties within all 3 components
+
 ***
 
 ### Injecting Service into Service
