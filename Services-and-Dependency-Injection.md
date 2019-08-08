@@ -235,6 +235,28 @@ export class AccountComponent {
 
 ### Injecting Service into Service
 
+Lets say we want to inject one service into another, e.g. inject [LoggingService](#injecting-dependency-into-a-service) into [AccountsService](#creating-data-service), to achieve this, follow below steps:
+1. Add LoggingService to `providers` of AppComponent because we want to access this across the application now
+   ```js
+   providers: [LoggingService]
+   ``` 
+2. Inject LoggingService dependency in constructor of AccountsService
+   ```js
+   constructor(private loggingService: LoggingService) {}
+   ```
+3. Add `Injectable()` decorator to AccountsService
+   ```js
+   @Injectable()
+   export class AccountsService { ... }
+   ```
+4. You can now access LoggingService in AccountsService
+   ```js
+   addAccount(name: string, status: string) {
+        this.accounts.push({name: name, status: status});
+        this.loggingService.loggingStatusChange('Server "' + name + '" status changed to: ' + status);
+    }
+   ```
+
 ***
 
 ### Component Communication using Services
