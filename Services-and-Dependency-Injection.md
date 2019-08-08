@@ -260,3 +260,20 @@ Lets say we want to inject one service into another, e.g. inject [LoggingService
 ***
 
 ### Component Communication using Services
+
+Services can be used to communicate between two components, e.g. here we want to communicate Account component and NewAccount component. To achieve this follow the steps below:
+
+1. Emit an event in service i.e. AccountsService
+   ```js
+   statusUpdated = new EventEmitter<string>();
+   ```
+2. Make Account component to `emit()` the property
+   ```js
+   this.accountsService.statusUpdated.emit(this.status);
+   ```
+3. Subscribe this in NewAccount component
+   ```js
+   constructor(private loggingService: LoggingService, private accountsService: AccountsService) {
+    this.accountsService.statusUpdated.subscribe((status) => console.log('Communication successful! ' + status));
+   }
+   ```
