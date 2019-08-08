@@ -3,8 +3,8 @@
 [What is Service](#what-is-service)   
 [What is a Dependency Injector?](#what-is-a-dependency-injector)   
 [Injecting dependency into a service](#injecting-dependency-into-a-service)   
-[Creating Data Service](#creating-data-service)   
 [Hierarchical Injector](#hierarchical-injector)   
+[Creating Data Service](#creating-data-service)   
 [Injecting Service into Service](#injecting-service-into-service)   
 [Component Communication using Services](#component-communication-using-services)   
 
@@ -80,11 +80,20 @@
 
 ***
 
-### Creating Data Service
+### Hierarchical Injector 
+
+* The Angular dependency injector actually is a hierarchical injector, that means that if we provide a service in some place of our app, let's say on one component, the Angular framework knows how to create an instance of that service for this component and important, all its child components and the child components of the child components will receive the same instance of the service.
+
+* There are other places where we can provide a service too:
+   1. **AppModule**: The highest possible level is the `AppModule`. If we provide a service there, the same instance of the service is available in our whole app, in all components, in all directives, in all other services where we maybe inject the service.
+   2. **AppComponent**: The next level for example would be the `AppComponent`, the `AppComponent` and all its child components do have the same instance of the service 
+   3. **Other Components**: This is true for any component, so even if we have a child of the app component, if we provide it on that child, all the children of this child will have the same instance and the child itself but not the app component.
+
+* **The instances don't propagate up** - they only go down that tree of components. The lowest level therefore is a single component with no child components. If we provide a service there, this component will have its own instance of this service and well it doesn't have any child components, so this instance will only be available for this component and this will actually even overwrite if we were to provide the same service on a higher level
 
 ***
 
-### Hierarchical Injector 
+### Creating Data Service
 
 ***
 
