@@ -259,7 +259,7 @@ Lets say we want to inject one service into another, e.g. inject [LoggingService
 
 **NOTE**
 
-* If you're using Angular 6+, you can provide application-wide services in a different way.
+* If you're using Angular 6+ (check your _package.json_ to find out), you can provide application-wide services in a different way.
 
 * Instead of adding a service class to the `providers[]` array in `AppModule`, you can set the following config in `@Injectable()`:
    ```js
