@@ -38,3 +38,29 @@
 7. Adding `.json` files in `.gitignore`
    * Don't forget to add `package.json`, `package-lock.json` and `angular.json` to `.gitignore` file. These are package and system dependent files. Every system may have different versions installed, so making a pull/push request will result into merge conflict.
    * If you have shared these files and want to remove them from git, follow these [steps](https://stackoverflow.com/a/21477287). Run them in Git bash with admin rights.   
+
+8. Sending data via service using _pass by value_ v/s _pass by reference_
+   * Javascript is always pass by value, but when a variable refers to an object (including arrays), the "value" is a reference to the object.
+   * Consider a scenario wherein a service has an array and corresponding getters & setters method
+   ```js
+   private ingredientsModelArray: Ingredients[] = [
+        new Ingredients('paneer', 4),
+        new Ingredients('paratha', 1),
+        new Ingredients('mix-veggies', 4),
+        new Ingredients('spices', 3)
+    ];
+
+    ingredientsChanged = new EventEmitter<Ingredients[]>();
+
+    getIngredients(): Ingredients[] {
+        return this.ingredientsModelArray.slice();
+    }
+
+    addIngredient(newIngredient: Ingredients) {
+        this.ingredientsModelArray.push(newIngredient);
+        this.ingredientsChanged.emit(this.ingredientsModelArray.slice());
+    }
+   ```
+   * If a component makes a call to `getIngredients()`, it will receive all array contents as the data is passed here by reference.
+   * If a component tries to add a particular ingredient to array and then prints contents of array, it won't reflect the newly added element. To output new element, the component needs to be informed that something has changed and to do that best possible solution is to emit an event soon after pushing element to array.
+
