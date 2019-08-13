@@ -43,7 +43,7 @@
    * Javascript is always pass by value, but when a variable refers to an object (including arrays), the "value" is a reference to the object.
    * Consider a scenario wherein a service has an array and corresponding getters & setters method
    ```js
-   private ingredientsModelArray: Ingredients[] = [
+    private ingredientsModelArray: Ingredients[] = [
         new Ingredients('paneer', 4),
         new Ingredients('paratha', 1),
         new Ingredients('mix-veggies', 4),
@@ -63,4 +63,13 @@
    ```
    * If a component makes a call to `getIngredients()`, it will receive all array contents as the data is passed here by reference.
    * If a component tries to add a particular ingredient to array and then prints contents of array, it won't reflect the newly added element. To output new element, the component needs to be informed that something has changed and to do that best possible solution is to emit an event soon after pushing element to array.
+   * Modify call to fetch ingredients and add subscribe to catch the data that was emitted by service
+   ```js
+   this.ingredientsModelArray = this.shoppingListService.getIngredients();
+    this.shoppingListService.ingredientsChanged.subscribe(
+      (ingredient: Ingredients[]) => {
+        this.ingredientsModelArray = ingredient;
+      }
+    );
+   ```
 
