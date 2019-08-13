@@ -62,10 +62,13 @@
     }
    ```
    * If a component makes a call to `getIngredients()`, it will receive all array contents as the data is passed here by reference.
-   * If a component tries to add a particular ingredient to array and then prints contents of array, it won't reflect the newly added element. To output new element, the component needs to be informed that something has changed and to do that best possible solution is to emit an event soon after pushing element to array.
-   * Modify call to fetch ingredients and add subscribe to catch the data that was emitted by service
+   * If a component tries to add a particular ingredient to array and then prints contents of array, it won't reflect the newly added element.
+   * The reason for this is that when we call `getIngredients()`, we only get a slice of the ingredients array, so we get a copy. Therefore once we add a new ingredient which we of course don't add to the copy but to the original array, that is not reflected in our components where we only have that copy to work with.
+   * Now there are a couple of ways of solving this, for the easiest solution, you could remove `slice()` and that's not necessarily bad, you would then simply return the original array and if you're sure you don't accidentally edit it somewhere, this might not be wrong.
+   * **We basically have to inform our component that new data is available**. So I will simply add a new event emitter here. This event emitter now can emit our ingredient array and now here whenever we change this array, we simply call this ingredients changed and emit a new event.
+   * Modify call to fetch ingredients and add subscribe to catch the data that was emitted by service along with data received initially:
    ```js
-   this.ingredientsModelArray = this.shoppingListService.getIngredients();
+    this.ingredientsModelArray = this.shoppingListService.getIngredients();
     this.shoppingListService.ingredientsChanged.subscribe(
       (ingredient: Ingredients[]) => {
         this.ingredientsModelArray = ingredient;
