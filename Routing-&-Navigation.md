@@ -3,7 +3,7 @@
 [Basics](#basics)   
 [Configuration](#configuration)   
 [Pass Navigation Programmatically](#pass-navigation-programmatically)   
-[]()   
+[Pass Parameters to Router](#pass-parameters-to-router)   
 []()   
 []()   
 []()   
@@ -149,3 +149,17 @@ The Angular Router enables navigation from one view to the next as users perform
    ```
 
 * So here, we are telling it now our currently active routes is this `ActivatedRoute`, so relative to this route you should navigate and then it will simply resolve all the relative paths you might have here relative to this route.
+
+***
+
+### Pass parameters to Router
+
+***
+
+### Sample application using Routing
+
+[1](Pass parameters to Router)   
+[2](https://www.techiediaries.com/angular-router/)   
+[3](https://www.smashingmagazine.com/2018/11/a-complete-guide-to-routing-in-angular/)   
+[4](https://codecraft.tv/courses/angular/routing/route-configuration/)   
+[5](https://blog.angularindepth.com/the-three-pillars-of-angular-routing-angular-router-series-introduction-fb34e4e8758e)
