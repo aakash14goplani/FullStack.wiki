@@ -2,7 +2,7 @@
 
 [Basics](#basics)   
 [Configuration](#configuration)   
-[]()   
+[Pass Navigation Programmatically](#pass-navigation-programmatically)   
 []()   
 []()   
 []()   
@@ -91,3 +91,39 @@ The Angular Router enables navigation from one view to the next as users perform
    * On each anchor tag, you see a property binding to the `RouterLinkActive` directive that look like `routerLinkActive="..."`.
    * The template expression to the right of the equals (=) contains a space-delimited string of CSS classes that the Router will add when this link is active (and remove when the link is inactive). You set the `RouterLinkActive` directive to a string of classes such as `[routerLinkActive]="'active fluffy'"` or bind it to a component property that returns such a string.
    * Active route links cascade down through each level of the route tree, so parent and child router links can be active at the same time. To override this behavior, you can bind to the `[routerLinkActiveOptions]` input binding with the `{ exact: true }` expression. By using `{ exact: true }`, a given `RouterLink` will only be active if its URL is an exact match to the current URL.
+
+7. ActivatedRouting
+   * The route path and parameters are available through an injected router service called the ActivatedRoute. It provides access to information about a route associated with a component that is loaded in an outlet.
+   * This comes in very handy when we want to pass navigation programmatically. Example Within a component clicking on a button should redirect to different component.
+   * [More Reading](https://angular.io/guide/router#activated-route)
+
+***
+
+### Pass navigation programmatically
+
+* We can load a route programmatically i.e. we don't have a link the user can click but we've finished some operation or the user clicked some button and then we want to trigger the navigation from our TypeScript code.
+
+* I add a new button to it and on this button, I simply want to load the server component. So here, now we could try adding `routerLink` but let's say I want to have a click listener and execute some method because we do something else than just navigating there.
+   ```html
+   <button class="btn btn-primary" (click)="onLoadServer()">Servers</button>
+   ```
+
+* I simply want to navigate to the servers component. So we could use a `routerLink` but let's say here, we have some complex calculation or we reach out to our back-end, we store something on the server and once we are done, now we want to navigate away. 
+
+* To do so, we somehow need to get access to our router, this Angular router because we need to tell it hey please navigate somewhere else. We can inject this router.
+   ```js
+   constructor(private router: Router) { }
+   ```
+
+* With this injected, we can use this router here, we get a couple of methods there, one of the most important ones being `navigate`.
+
+* `navigate` takes an argument which allows us to navigate to a new route and here, a route is defined as an array of the single or the different elements of this new path. So if let's say we want to go to `/servers` here, we could add `/servers` here.
+   ```js  
+   onLoadServer() {
+      this.router.navigate(['/servers']);
+   }
+   ```
+
+* This is now programmatically routing to a different page, still it doesn't reload our page, it does the same as if we clicked a `routerLink`, but with this router navigate method, we are able to trigger this programmatically, so trigger this in our code.
+
+* Above functionality made use of absolute path. You could have a relative one but here, you have to control to what this should be relative to!
