@@ -82,7 +82,8 @@ The Angular Router enables navigation from one view to the next as users perform
    </div>
    ```
 5. Router Link
-   * Regular anchor tags have attribute "href" which holds the target action once the link is clicked. Default behavious is that page is always re-load once you click that anchor tag. This is not the behavior we desire with Angular. In Angular, applications are designed to be Single Page and they should not reload entire HTML once again.  
+   * Regular anchor tags have attribute "href" which holds the target action once the link is clicked. Default behaviors is that page is always re-load once you click that anchor tag. This is not the behavior we desire with Angular. In Angular, applications are designed to be Single Page and they should not reload entire HTML once again.  
+   * Technically it still reloads the page but keep in mind, it never sends a request so this reload icon will never spin but Angular simply determined that we are on this page, so no further action is needed.
    * To prevent this from happening we can use `RouterLink` directives on the anchor tags give the router control over those elements.
    * We can use `RouterLink` in three different ways as shown above in example
 
@@ -127,3 +128,24 @@ The Angular Router enables navigation from one view to the next as users perform
 * This is now programmatically routing to a different page, still it doesn't reload our page, it does the same as if we clicked a `routerLink`, but with this router navigate method, we are able to trigger this programmatically, so trigger this in our code.
 
 * Above functionality made use of absolute path. You could have a relative one but here, you have to control to what this should be relative to!
+
+* Now let's say we remove the slash at the beginning, so we turn this into a relative path, `servers` and we still are on the servers component,
+
+* To use relative path, we have to pass a second argument to the navigate method which is a JavaScript object and here we can configure this navigation action using `relativeTo` property.
+
+* Here we define relative to which route this link should be loaded and by default, this is always the root domain, here we have to give a route though, so we don't pass a string here, instead the route is something we can inject here too.
+
+* We can get the currently active route by injecting route which is of type `ActivatedRoute`
+   ```js
+   constructor(private router: Router, private route: ActivatedRoute) { }
+   ```
+* Now `ActivatedRoute` like the name implies simply injects the currently active routes, so for the component you loaded, this will be the route which loaded this component and the route simply is kind of a complex Javascript object which keeps a lot of meta information about the currently active route.
+
+* Now we can set this as a value, so this route, this injected route for the `relativeTo` property and now with that extra piece of information, Angular knows what our currently active route is.
+   ```js  
+   onLoadServer() {
+      this.router.navigate(['servers'], {relativeTo: this.route});
+   }
+   ```
+
+* So here, we are telling it now our currently active routes is this `ActivatedRoute`, so relative to this route you should navigate and then it will simply resolve all the relative paths you might have here relative to this route.
