@@ -26,4 +26,22 @@ The Angular Router enables navigation from one view to the next as users perform
 2. Imports
    * The Angular Router is an optional service that presents a particular component view for a given URL. It is not part of the Angular core. It is in its own library package, `@angular/router`. Import what you need from it as you would from any other Angular package: `import { RouterModule, Routes } from '@angular/router';`
 
-3. 
+3. `RouterModule.forRoot()`
+   * A routed Angular application has one singleton instance of the Router service. When the browser's URL changes, that router looks for a corresponding Route from which it can determine the component to display.
+   * A router has no routes until you configure it. The following example creates different route definitions, configures the router via the `RouterModule.forRoot()` method, and adds the result to the `AppModule's` imports array.
+   ```js
+   const appRoutes: Routes = [
+      { path: 'crisis-center', component: CrisisListComponent },
+      { path: 'hero/:id',      component: HeroDetailComponent },
+      { path: 'heroes',        component: HeroListComponent, data: { title: 'Heroes List' } },
+      { path: '',              redirectTo: '/heroes', pathMatch: 'full'},
+      { path: '**',            component: PageNotFoundComponent }
+   ];
+
+   @NgModule({
+     imports: [ RouterModule.forRoot(appRoutes)],
+     ...
+   })
+
+   export class AppModule { }
+   ```
