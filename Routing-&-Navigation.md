@@ -4,7 +4,7 @@
 [Configuration](#configuration)   
 [Pass Navigation Programmatically](#pass-navigation-programmatically)   
 [Pass Parameters to Router](#pass-parameters-to-router)   
-[]()   
+[Fetch Parameters to Router](#fetch-parameters-to-router)   
 []()   
 []()   
 []()   
@@ -153,6 +153,16 @@ The Angular Router enables navigation from one view to the next as users perform
 ***
 
 ### Pass parameters to Router
+
+
+
+
+***
+
+### Fetch Parameters to Router
+
+
+
 
 ***
 
