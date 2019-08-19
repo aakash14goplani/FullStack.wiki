@@ -168,7 +168,7 @@ The Angular Router enables navigation from one view to the next as users perform
 
 ### Sample application using Routing
 
-[1](Pass parameters to Router)   
+[1](https://angular.io/guide/router#the-sample-application)   
 [2](https://www.techiediaries.com/angular-router/)   
 [3](https://www.smashingmagazine.com/2018/11/a-complete-guide-to-routing-in-angular/)   
 [4](https://codecraft.tv/courses/angular/routing/route-configuration/)   
