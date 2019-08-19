@@ -46,3 +46,44 @@ The Angular Router enables navigation from one view to the next as users perform
    export class AppModule { }
    ```
    * Here `path` is the URL after your domain and `component` represents the action to be performed on reaching that path
+   * The `appRoutes` array of routes describes how to navigate. Pass it to the `RouterModule.forRoot()` method in the module imports to configure the router.
+   * Each Route maps a URL path to a component. There are no leading slashes in the path. The router parses and builds the final URL for you, allowing you to use both relative and absolute paths when navigating between application views.
+   * The `:id` in the second route is a token for a route parameter. In a URL such as `/hero/42`, "42" is the value of the id parameter. The corresponding HeroDetailComponent will use that value to find and present the hero whose id is 42.
+   * The data property in the third route is a place to store arbitrary data associated with this specific route. The data property is accessible within each activated route. Use it to store items such as page titles, breadcrumb text, and other read-only, static data.
+   * The **empty path** in the fourth route represents the default path for the application, the place to go when the path in the URL is empty, as it typically is at the start. This default route redirects to the route for the `/heroes` URL and, therefore, will display the HeroesListComponent.
+   * The `**` path in the last route is a **wildcard**. The router will select this route if the requested URL doesn't match any paths for routes defined earlier in the configuration. This is useful for displaying a _404 - Not Found_ page or redirecting to another route.
+   * The **order of the routes in the configuration matters** and this is by design. The router uses a **first-match wins strategy** when matching routes, so more specific routes should be placed above less specific routes. In the configuration above, routes with a static path are listed first, followed by an empty path route, that matches the default route. The wildcard route comes last because it matches every URL and should be selected only if no other routes are matched first.
+
+4. Router Outlet:
+   * Now you have routes configured and a place to render them, but how do you navigate?
+   * You have bound to a template expression that returned an array of route link parameters (the link parameters array). The router resolves that array into a complete URL.
+   ```html
+   <div class="container">
+    <div class="row">
+        <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2">
+            <ul class="nav nav-tabs">
+                <li role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+                   <a [routerLink]="['/']">Home</a><!--property-binding with array-->
+                </li> 
+                <li role="presentation" routerLinkActive="active">
+                   <a [routerLink]="'/servers'">Servers</a><!--property-binding with string-->
+                </li>
+                <li role="presentation" routerLinkActive="active">
+                   <a routerLink="/users">Users</a><!--directive-->
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+   </div>
+   ```
+5. Router Link
+   * Regular anchor tags have attribute "href" which holds the target action once the link is clicked. Default behavious is that page is always re-load once you click that anchor tag. This is not the behavior we desire with Angular. In Angular, applications are designed to be Single Page and they should not reload entire HTML once again.  
+   * To prevent this from happening we can use `RouterLink` directives on the anchor tags give the router control over those elements.
+   * We can use `RouterLink` in three different ways as shown above in example
+
+6. Active Router Link
