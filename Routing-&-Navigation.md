@@ -28,7 +28,7 @@ The Angular Router enables navigation from one view to the next as users perform
 
 3. `RouterModule.forRoot()`
    * A routed Angular application has one singleton instance of the Router service. When the browser's URL changes, that router looks for a corresponding Route from which it can determine the component to display.
-   * A router has no routes until you configure it. The following example creates different route definitions, configures the router via the `RouterModule.forRoot()` method, and adds the result to the `AppModule's` imports array.
+   * A router has no routes until you configure it. The following example creates different route definitions (which are basically JS objects holding meta-data understood by angular), configures the router via the `RouterModule.forRoot()` method, and adds the result to the `AppModule's` imports array.
    ```js
    const appRoutes: Routes = [
       { path: 'crisis-center', component: CrisisListComponent },
@@ -45,3 +45,4 @@ The Angular Router enables navigation from one view to the next as users perform
 
    export class AppModule { }
    ```
+   * Here `path` is the URL after your domain and `component` represents the action to be performed on reaching that path
