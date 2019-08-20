@@ -256,7 +256,7 @@ The Angular Router enables navigation from one view to the next as users perform
 
 * Now if I click this link, it correctly updates the View because our observable fires and we then retrieve the updated parameters and assign them to our user object and this therefore actually is the approach you should take to be really safe against changes not being reflected in your template.
 
-* Now if you know that the component you're on may never be reloaded from within that component as we're doing it here, then you might not need this addition, you might simply use the snapshot because if you know your component will 100% of the time be recreated when it is reached, because there's no other way of reaching it, there is no way of reaching it whilst being on that component, if you know that, you don't need to subscribe. In all other cases, make sure to use this approach to get informed about any changes in your route parameters.
+* Now if you know that the component you're on may never be reloaded from within that component as we're doing it here, then you might not need this addition, you might simply use the snapshot. In all other cases, make sure to use this approach to get informed about any changes in your route parameters.
 
 ***
 
