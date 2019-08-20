@@ -213,6 +213,50 @@ The Angular Router enables navigation from one view to the next as users perform
 
 * Now this should work, so if we save this and we target `user/1/Aakash`, we have both the ID and the name and we hit enter, we correctly see ID `1`, name `Aakash`, if we change the ID to `3`, we see ID `3` here.
 
+**Advance Section**
+
+* We saw how we can retrieve our route parameters and this is working fine but there are ways to break this, there are cases where this approach will not work! 
+
+* On our users component, we saw that we have the user ID and name we passed on our URL. Now in here, let me add a `routerLink`, I want to load `/users/8/Aakash`
+   ```js
+   <a [routerLink]="'/user/8/Aakash'">Aakash (8)</a>
+   ```
+
+* We get a link on our currently loaded page and if I click this, you'll see that the URL was updated. Now it's `/users/8/Aakash` but the text here (i.e. View) wasn't updated and this is not a bug, this is the default behavior!
+
+* We load our data by using this `snapshot` object on the route. Now if we load a new route, what happens? Angular has a look at our app module, finds the fitting route, loads the component, initializes the component and gives us the data by accessing the snapshot.
+
+* Now that only happens if we haven't been on this component before but if we click this link, which is on the user component, well then the URL still changes but we already are on the component which should get loaded.
+
+* Angular cleverly doesn't really instantiate this component, that would only cost us performance, why would it re-render a component we already are on? Now you might say because the data we want to load changed but Angular doesn't know and it's good that by default, it won't recreate the whole component and destroy the old one if we already are on that component.
+
+* Still of course you want to get access to the updated data and you can. It's fine to use this snapshot for the first initialization but to be able to react to subsequent changes, we need a different approach.
+
+* In `ngOnInit()`, after we assign this initial set up, we can use our route object and instead of using the `snapshot`, there is some `params` property on this route object itself.
+
+* Now we didn't use that before, we had the snapshot in between, what's the difference? - `Params` here is an observable. Basically, observables are a feature added by third-party package, not by Angular but heavily used by Angular which allow you to easily work with asynchronous tasks and this is an asynchronous task because the parameters of your currently loaded route might change at some point in the future if the user clicks this link but you don't know when. So therefore, you can't block your code and wait for this to happen here because it might never happen. 
+
+* So an observable is an easy way to subscribe to some event which might happen in the future, to then execute some code when it happens without having to wait for it now and that is what `params` is. It is such an observable and as the name implies, we can observe it and we do so by `subscribing` to it.
+   ```js
+   ngOnInit(): void {
+     this.user = {
+       id: this.route.snapshot.params.id,
+       name: this.route.snapshot.params.name
+     };
+     this.paramSubscribtion = this.route.params.subscribe(
+       (param: Params) => {
+         this.user.id = param.id;
+         this.user.name = param.name;
+       }
+     );
+   }
+   ```
+
+ * The function will be fired whenever new data is sent through that observable, i.e. whenever the parameters change in this use case and it will update our user object whenever the parameter change. Here `params` will always be an object just like here on the snapshot which holds the parameters you defined in the route as properties. 
+
+* Now if I click this link, it correctly updates the View because our observable fires and we then retrieve the updated parameters and assign them to our user object and this therefore actually is the approach you should take to be really safe against changes not being reflected in your template.
+
+* Now if you know that the component you're on may never be reloaded from within that component as we're doing it here, then you might not need this addition, you might simply use the snapshot because if you know your component will 100% of the time be recreated when it is reached, because there's no other way of reaching it, there is no way of reaching it whilst being on that component, if you know that, you don't need to subscribe. In all other cases, make sure to use this approach to get informed about any changes in your route parameters.
 
 ***
 
