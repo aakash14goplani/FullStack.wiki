@@ -4,7 +4,7 @@
 [Configuration](#configuration)   
 [Pass Navigation Programmatically](#pass-navigation-programmatically)   
 [Pass Parameters to Router](#pass-parameters-to-router)   
-[Fetch Parameters to Router](#fetch-parameters-to-router)   
+[Fetching Route Parameters](#fetching-route-parameters)   
 []()   
 []()   
 []()   
@@ -154,14 +154,62 @@ The Angular Router enables navigation from one view to the next as users perform
 
 ### Pass parameters to Router
 
+* Let's say that we want to be able to load a single user from a list of users. For that, we could pass the ID of the user we want to load in that route path.
 
+* One approach would be to set up a route with `user/1` i.e `user/<id>` where user is component that has user details and `<id>` is the parameter that needs to be passed via URL
 
+* We can add parameters to our routes, dynamic segments in our paths. We do this by adding a colon and then any name you like, like for example ID, you will later be able to retrieve the parameter inside of the loaded component by that name you specify here
+   ```js
+   const appRoute: Routes = [
+      {path: 'user/:id', component: UserComponent }
+   ];
+   ...
+   imports: [
+      RouterModule.forRoot(appRoute)
+   ],
+   ```
+* So by ID in this case and the colon simply tells Angular that this is a dynamic part of the path.
+
+* Without colon, only routes which are `users/id` and with ID, I literally mean the word ID, would lead to this component. With a colon user i.e. `users/:id`, slash anything else would load this component and anything else would be interpreted as the ID, e.g. `user/1`, `user/A` etc.
 
 ***
 
-### Fetch Parameters to Router
+### Fetching Route Parameters
 
+* In the last section, we created our route with a dynamic path segment, now we update our `appRoute` path to add one more parameter i.e. name
+   ```js
+   const appRoute: Routes = [
+      {path: 'user/:id/:name', component: UserComponent }
+   ];
+   ```
 
+* Now we want to get access to the data the user sent us or which is encoded in the URL. The first step is to inject `ActivatedRoute` to get access to the currently loaded route. 
+   ```js
+   constructor(private route: ActivatedRoute) { }
+   ```
+
+* This currently loaded route is a JavaScript object with a lot of metadata about this currently loaded route, one of this important pieces of information is the currently active user.
+
+* In this user component, I have defined a user object which is undefined for now, it should have the following structure and it's not used right now but we could load our user by simply getting access or retrieving this parameter from our URL.
+   ```js
+   user: {id: number, name: string};
+   ```
+
+* In `ngOnInit()` when our component gets initialized, we want to get our user.
+
+* Now we assign user object to a JavaScript object because that is the type of it, a JavaScript object with an ID and with a name. Now the value for the ID can be fetched from our route and there, we have a `snapshot` property and on this snapshot of our currently active route, we have a `params` JavaScript object and here we can get our ID and now you will only have the access to properties here which you defined in your route parameters.
+   ```js
+   this.user = {
+      id: this.route.snapshot.params.id,
+      name: this.route.snapshot.params.name
+   };
+   ```
+   ```html
+   <p>User with ID {{user.id}} loaded.</p>
+   <p>User name is {{user.name}}</p>
+   ```
+
+* Now this should work, so if we save this and we target `user/1/Aakash`, we have both the ID and the name and we hit enter, we correctly see ID `1`, name `Aakash`, if we change the ID to `3`, we see ID `3` here.
 
 
 ***
