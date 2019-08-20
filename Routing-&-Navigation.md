@@ -199,10 +199,12 @@ The Angular Router enables navigation from one view to the next as users perform
 
 * Now we assign user object to a JavaScript object because that is the type of it, a JavaScript object with an ID and with a name. Now the value for the ID can be fetched from our route and there, we have a `snapshot` property and on this snapshot of our currently active route, we have a `params` JavaScript object and here we can get our ID and now you will only have the access to properties here which you defined in your route parameters.
    ```js
-   this.user = {
-      id: this.route.snapshot.params.id,
-      name: this.route.snapshot.params.name
-   };
+   ngOnInit(): void {
+      this.user = {
+         id: this.route.snapshot.params.id,
+         name: this.route.snapshot.params.name
+      };
+   }
    ```
    ```html
    <p>User with ID {{user.id}} loaded.</p>
