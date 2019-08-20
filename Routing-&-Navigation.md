@@ -238,6 +238,10 @@ The Angular Router enables navigation from one view to the next as users perform
 
 * So an observable is an easy way to subscribe to some event which might happen in the future, to then execute some code when it happens without having to wait for it now and that is what `params` is. It is such an observable and as the name implies, we can observe it and we do so by `subscribing` to it.
    ```js
+   import { Subscription } from 'rxjs/internal/Subscription';
+   ...
+   paramSubscribtion: Subscription;
+   ...
    ngOnInit(): void {
      this.user = {
        id: this.route.snapshot.params.id,
@@ -257,6 +261,21 @@ The Angular Router enables navigation from one view to the next as users perform
 * Now if I click this link, it correctly updates the View because our observable fires and we then retrieve the updated parameters and assign them to our user object and this therefore actually is the approach you should take to be really safe against changes not being reflected in your template.
 
 * Now if you know that the component you're on may never be reloaded from within that component as we're doing it here, then you might not need this addition, you might simply use the snapshot. In all other cases, make sure to use this approach to get informed about any changes in your route parameters.
+
+**Behind the Scenes**
+
+* The fact that you don't have to add anything else to this component here simply is because Angular does something for you in the background, it cleans up the subscription you set up here whenever this component is destroyed because if it wouldn't do this, it would lead to memory overflow problems.
+
+* You're subscribing to parameter changes and let's say you then leave this component and later you come back. Well once you left, this component will be destroyed and when you come back, a new one will be created but this subscription here will always live on in memory because it's not closely tied to your component, so if the component is destroyed, the subscription won't. 
+
+* Now it will be here because Angular handles this destroying of the subscription for you but theoretically, you might want to implement the `onDestroy()` lifecycle hook
+   ```js
+   ngOnDestroy(): void {
+     this.paramSubscribtion.unsubscribe();
+   }
+   ```
+
+* Again because it's important, you don't have to do this, you can leave it as it was before because Angular will do this for you regarding these route observables but if you add your own observables, you have to unsubscribe on your own!
 
 ***
 
