@@ -5,7 +5,7 @@
 [Pass Navigation Programmatically](#pass-navigation-programmatically)   
 [Pass Parameters to Router](#pass-parameters-to-router)   
 [Fetching Route Parameters](#fetching-route-parameters)   
-[]()   
+[Relative path v/s Absolute Path]()   
 []()   
 []()   
 []()   
@@ -276,6 +276,16 @@ The Angular Router enables navigation from one view to the next as users perform
    ```
 
 * Again because it's important, you don't have to do this, you can leave it as it was before because Angular will do this for you regarding these route observables but if you add your own observables, you have to unsubscribe on your own!
+
+***
+
+### Relative path v/s Absolute Path
+
+* If I have a `routerLink` configured on a relative path, on clicking this URL, I will get error 
+   > Error: Uncaught (in promise): Error: Cannot match any routes.   
+   E.g. If I am on `localhost:4200/servers` and I have link configured as `<a routerLink="servers">Reload</a>` on clicking this link the resulting path would be `localhost:4200/servers/servers` which is not defined within router (in AppModule) so we get error.
+
+* To rectify this we need to use absolute path with `routerLink` i.e. `<a routerLink="/servers">Reload</a>`
 
 ***
 
