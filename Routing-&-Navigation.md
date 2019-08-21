@@ -5,8 +5,12 @@
 [Pass Navigation Programmatically](#pass-navigation-programmatically)   
 [Pass Parameters to Router](#pass-parameters-to-router)   
 [Fetching Route Parameters](#fetching-route-parameters)   
-[Relative path v/s Absolute Path]()   
-[]()   
+[Relative path v/s Absolute Path](#relative-path-vs-absolute-path)   
+[Pass Query Parameters](#pass-query-parameters)   
+[Retrieve Query Parameters](#retrieve-query-parameters)   
+[Child Routes]()   
+[Path Matching]()   
+[Guards]()   
 []()   
 []()   
 []()   
@@ -281,11 +285,33 @@ The Angular Router enables navigation from one view to the next as users perform
 
 ### Relative path v/s Absolute Path
 
-* If I have a `routerLink` configured on a relative path, on clicking this URL, I will get error 
-   > Error: Uncaught (in promise): Error: Cannot match any routes.   
-   E.g. If I am on `localhost:4200/servers` and I have link configured as `<a routerLink="servers">Reload</a>` on clicking this link the resulting path would be `localhost:4200/servers/servers` which is not defined within router (in AppModule) so we get error.
+1. **Using `routerLink`**
 
-* To rectify this we need to use absolute path with `routerLink` i.e. `<a routerLink="/servers">Reload</a>`
+   * If I have a `routerLink` configured on a relative path, on clicking this URL, I will get error 
+      > Error: Uncaught (in promise): Error: Cannot match any routes.   
+   * E.g. If I am on `localhost:4200/servers` and I have link configured as `<a routerLink="servers">Reload</a>` on clicking this link the resulting path would be `localhost:4200/servers/servers` which is not defined within router (in AppModule) so we get error.
+   * To rectify this we need to use absolute path with `routerLink` i.e. `<a routerLink="/servers">Reload</a>`
+
+2. **Using `Router` and `ActivatedRoute`**
+
+   * If I have an relative path setup and I am using Router service and `ActivatedRoute`, I will get error 
+      > Error: Uncaught (in promise): Error: Cannot match any routes.   
+   * E.g.
+      ```js
+      constructor(private router: Router, private route: ActivatedRoute) { }
+      this.router.navigate(['servers']);
+      ```
+   * To resolve this we can:
+      1. Use `relativeTo` property to specify 'to what this path is relative to', e.g. `this.router.navigate(['servers'], {relativeTo: this.route});`
+      2. Use absolute path: `this.router.navigate(['/servers']);`
+
+***
+
+### Pass Query Parameters
+
+***
+
+### Retrieve Query Parameters
 
 ***
 
