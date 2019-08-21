@@ -302,7 +302,7 @@ The Angular Router enables navigation from one view to the next as users perform
       this.router.navigate(['servers']);
       ```
    * To resolve this we can:
-      1. Use `relativeTo` property to specify 'to what this path is relative to', e.g. `this.router.navigate(['servers'], {relativeTo: this.route});`
+      1. Use `relativeTo` property to specify 'to what this path is relative to'. The router then calculates the target URL based on the active route's location., e.g. `this.router.navigate(['servers'], {relativeTo: this.route});`
       2. Use absolute path: `this.router.navigate(['/servers']);`
 
 ***
