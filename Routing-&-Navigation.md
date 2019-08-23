@@ -220,10 +220,13 @@ The Angular Router enables navigation from one view to the next as users perform
    <p>User with ID {{user.id}} loaded.</p>
    <p>User name is {{user.name}}</p>
    ```
-
 * Now this should work, so if we save this and we target `user/1/Aakash`, we have both the ID and the name and we hit enter, we correctly see ID `1`, name `Aakash`, if we change the ID to `3`, we see ID `3` here.
 
+* Using the snapshot is, as the name suggests, a one-time event. A typical use case is to get the parameter when the component loads. Read the code explicitly; when I load the component I will get the URL parameter. This strategy will not work if the parameter changes within the same component {read advance section below}
+
 **Advance Section**
+
+* **Remember, the router populates the snapshot, when the component loads for the first time. Hence you will read only the initial value of the query parameter with the snapshot property. You will not be able to retrieve any subsequent changes to the query parameter.**
 
 * We saw how we can retrieve our route parameters and this is working fine but there are ways to break this, there are cases where this approach will not work! 
 
@@ -319,9 +322,13 @@ The Angular Router enables navigation from one view to the next as users perform
 
 ### Pass Query Parameters and Fragments
 
-* **Query parameters** are optional parameters that you pass to a route. The query parameters are added to the end of the URL Separated by Question Mark.
+* **Query parameters** are optional parameters that you pass to a route. The query parameters are added to the end of the URL Separated by Question Mark (`?`).
 
 * For Example, `/product?page=2`, where `page=2` is the query parameter. The given URL is an example of paginated product list, where URL indicates that second page of the Product list is to be loaded.
+
+* **Fragments** are optional parameters that you pass to a route. The fragments are added to the end of the URL Separated by Hash (`#`).
+
+* For Example, `/product#introduction`, where `introduction` is the fragment. The given URL is an example of paginated product list, where URL indicates that introduction section of the Product list is to be loaded.
 
 #### Difference between Query parameter and Route parameter
 
@@ -361,6 +368,23 @@ URL | Pattern
     this.router.navigate(['/product'], { queryParams: { page: pageNum } }); 
    }
    ```
+#### Passing Fragments
+
+* These are passed same as that of query parameters, e.g.
+   ```html
+   <a [routerLink]="['/product']" [fragment]="'introduction'">{{ server.name }}</a>
+   ```
+   ```js
+   this.router.navigate(['/product'], { fragment: 'introduction' }); 
+   ```
+
+* You can also pass query parameters and fragments simultaneously
+   ```html
+   <a [routerLink]="['/servers', server.id]" [queryParams]="{allowEdit: '1'}" [fragment]="'loading'" *ngFor="let server of servers">{{ server.name }}</a>
+   ```
+   ```js
+   this.router.navigate(['/servers', id, 'edit'], {queryParams: {allowEdit: '1'}, fragment: 'loading'});
+   ```
 
 * [More Reading](https://www.tektutorialshub.com/angular/angular-passing-optional-query-parameters-to-route/)
 
@@ -370,7 +394,7 @@ URL | Pattern
 
 ### Retrieve Query Parameters and Fragments
 
-* Reading the Query parameters is similar to reading the Router Parameter. There are two ways by which you can retrieve the query parameters.
+* **Reading the Query parameters** is similar to reading the Router Parameter. There are two ways by which you can retrieve the query parameters.
  
    1. **Using `queryParams` observable**
 
@@ -390,6 +414,16 @@ URL | Pattern
       * **Remember, the router populates the snapshot, when the component loads for the first time. Hence you will read only the initial value of the query parameter with the snapshot property. You will not be able to retrieve any subsequent changes to the query parameter.**
 
 * [More Reading](https://www.tektutorialshub.com/angular/angular-passing-optional-query-parameters-to-route/)
+
+* **Reading Fragments is same as that of Query Parameters**
+   1. **Subscription** 
+      ```js
+      this.sub = this.route.fragment
+        .subscribe(params => {
+           this.pageNum = +params.get('pageNum')||0;     
+      });
+      ```
+   2. **Snapshot**: `this.route.snapshot.fragment;`
 
 [^ Back to Top ^](#topics-covered)
 
