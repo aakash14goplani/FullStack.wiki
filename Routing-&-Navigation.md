@@ -337,6 +337,6 @@ The Angular Router enables navigation from one view to the next as users perform
 [2](https://www.techiediaries.com/angular-router/)   
 [3](https://www.smashingmagazine.com/2018/11/a-complete-guide-to-routing-in-angular/)   
 [4](https://codecraft.tv/courses/angular/routing/route-configuration/)   
-[5](https://blog.angularindepth.com/the-three-pillars-of-angular-routing-angular-router-series-introduction-fb34e4e8758e)
+[5](https://blog.angularindepth.com/the-three-pillars-of-angular-routing-angular-router-series-introduction-fb34e4e8758e)   
 
 [^ Back to Top ^](#topics-covered)
