@@ -317,15 +317,79 @@ The Angular Router enables navigation from one view to the next as users perform
 
 ***
 
-### Pass Query Parameters
+### Pass Query Parameters and Fragments
 
+* **Query parameters** are optional parameters that you pass to a route. The query parameters are added to the end of the URL Separated by Question Mark.
+
+* For Example, `/product?page=2`, where `page=2` is the query parameter. The given URL is an example of paginated product list, where URL indicates that second page of the Product list is to be loaded.
+
+#### Difference between Query parameter and Route parameter
+
+* The route parameters are required and is used by Angular Router to determine the route. They are part of the route definition. For Example, when we define the route as shown below, the `id` is the route parameter.
+   ```js
+   { path: 'product', component: ProductComponent }
+   { path: 'product/:id', component: ProductDetailComponent }
+   ```
+* The above route matches the following URL The angular maps the values 1 & 2 to the id field
+
+URL | Pattern
+--- | ---
+`/product` | matches => path: 'product'
+`/product/1` | matches => path: 'product/:id'
+`/product/2` | matches => path: 'product/:id'
+
+* The Router will not navigate to the `ProductDetailComponent` route, if the `id` is not provided. It will navigate to `ProductComponent` instead. If the product route is not defined, then it will result in a error.
+
+* However, the query parameters are optional. The missing parameter does not stop angular from navigating to the route. The query parameters are added to the end of the URL Separated by Question Mark
+
+* **Route Parameters or Query Parameters?**
+   * Use route parameter when the value is required
+   * Use query parameter, when the value is optional.
+
+#### Passing Query Parameters
+
+* The Query parameters are not part of the route. Hence you do not define them in the routes array like route parameters. You can add them using the `routerlink` directive or via `router.navigate` method.
+
+* `<a [routerLink]="['product']" [queryParams]="{ page:2 }">Page 2</a>` -> The router will construct the URL as `/product?pageNum=2`
+
+* You can pass more than one Query Parameter as: `<a [routerLink]="['product']" [queryParams]="{ val1:2 , val2:10}">Whatever</a>` -> The router will construct the URL as `/product?val1=2&val2=10`
+
+* You can also navigate programmatically using the navigate method of the Router service as shown below
+   ```js
+   constructor(private route: ActivatedRoute) { }
+   goToPage(pageNum) {     
+    this.router.navigate(['/product'], { queryParams: { page: pageNum } }); 
+   }
+   ```
+
+* [More Reading](https://www.tektutorialshub.com/angular/angular-passing-optional-query-parameters-to-route/)
 
 [^ Back to Top ^](#topics-covered)
 
 ***
 
-### Retrieve Query Parameters
+### Retrieve Query Parameters and Fragments
 
+* Reading the Query parameters is similar to reading the Router Parameter. There are two ways by which you can retrieve the query parameters.
+ 
+   1. **Using `queryParams` observable**
+
+      * The `queryParams` is a Observable that contains query parameters available to the current route. We can use this to retrieve values from the query parameter. The `queryParams` is accessible via `ActivatedRoute` that we need to inject in the constructor of the component or service, where we want to read the query parameter
+      * You can `subscribe` to the `queryParams` of the `ActivatedRoute`, which returns the observable of type `Params`. We can then use the get method to read the query parameter as shown below.
+      ```js
+      this.sub = this.route.queryParams
+        .subscribe(params => {
+           this.pageNum = +params.get('pageNum')||0;     
+      });
+      ```
+
+   2. **Using Snapshot**
+
+      * You can also read the value of the query parameter from `queryParams` using the snapshot property of the `ActivatedRoute` as: `this.route.snapshot.queryParams;`
+
+      * **Remember, the router populates the snapshot, when the component loads for the first time. Hence you will read only the initial value of the query parameter with the snapshot property. You will not be able to retrieve any subsequent changes to the query parameter.**
+
+* [More Reading](https://www.tektutorialshub.com/angular/angular-passing-optional-query-parameters-to-route/)
 
 [^ Back to Top ^](#topics-covered)
 
