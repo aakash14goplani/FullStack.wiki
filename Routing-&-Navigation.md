@@ -102,6 +102,8 @@ The Angular Router enables navigation from one view to the next as users perform
    * This comes in very handy when we want to pass navigation programmatically. Example Within a component clicking on a button should redirect to different component.
    * [More Reading](https://angular.io/guide/router#activated-route)
 
+[^ Back to Top ^](#topics-covered)
+
 ***
 
 ### Pass navigation programmatically
@@ -154,6 +156,8 @@ The Angular Router enables navigation from one view to the next as users perform
 
 * So here, we are telling it now our currently active routes is this `ActivatedRoute`, so relative to this route you should navigate and then it will simply resolve all the relative paths you might have here relative to this route.
 
+[^ Back to Top ^](#topics-covered)
+
 ***
 
 ### Pass parameters to Router
@@ -175,6 +179,8 @@ The Angular Router enables navigation from one view to the next as users perform
 * So by ID in this case and the colon simply tells Angular that this is a dynamic part of the path.
 
 * Without colon, only routes which are `users/id` and with ID, I literally mean the word ID, would lead to this component. With a colon user i.e. `users/:id`, slash anything else would load this component and anything else would be interpreted as the ID, e.g. `user/1`, `user/A` etc.
+
+[^ Back to Top ^](#topics-covered)
 
 ***
 
@@ -281,6 +287,8 @@ The Angular Router enables navigation from one view to the next as users perform
 
 * Again because it's important, you don't have to do this, you can leave it as it was before because Angular will do this for you regarding these route observables but if you add your own observables, you have to unsubscribe on your own!
 
+[^ Back to Top ^](#topics-covered)
+
 ***
 
 ### Relative path v/s Absolute Path
@@ -305,13 +313,21 @@ The Angular Router enables navigation from one view to the next as users perform
       1. Use `relativeTo` property to specify 'to what this path is relative to'. The router then calculates the target URL based on the active route's location., e.g. `this.router.navigate(['servers'], {relativeTo: this.route});`
       2. Use absolute path: `this.router.navigate(['/servers']);`
 
+[^ Back to Top ^](#topics-covered)
+
 ***
 
 ### Pass Query Parameters
 
+
+[^ Back to Top ^](#topics-covered)
+
 ***
 
 ### Retrieve Query Parameters
+
+
+[^ Back to Top ^](#topics-covered)
 
 ***
 
@@ -322,3 +338,5 @@ The Angular Router enables navigation from one view to the next as users perform
 [3](https://www.smashingmagazine.com/2018/11/a-complete-guide-to-routing-in-angular/)   
 [4](https://codecraft.tv/courses/angular/routing/route-configuration/)   
 [5](https://blog.angularindepth.com/the-three-pillars-of-angular-routing-angular-router-series-introduction-fb34e4e8758e)
+
+[^ Back to Top ^](#topics-covered)
