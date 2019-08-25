@@ -6,7 +6,7 @@
 ### [User Input](User-Input)
 ### [Life Cycle Hooks](Angular-Life-Cycle)
 ### [Services and Dependency Injection](Services-and-Dependency-Injection)
-### [Routing]()
+### [Routing](Routing-&-Navigation)
 ### [Observables]()
 ### [Forms]()
 ### [Pipes]()
