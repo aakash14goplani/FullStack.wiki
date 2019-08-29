@@ -584,6 +584,81 @@ URL | Pattern
 
 * This guard decides if a route can be activated (or component gets used). This guard is useful in the circumstance where the user is not authorized to navigate to the target component. Or the user might not be logged into the system
 
+* **Creating fake  AuthService to demonstrate working of `CanActivate`**
+
+* `auth-guard.service.ts` - it guards certain actions like navigating to, around or away from it.
+* `auth.service.ts` - enables to be able to login or out.
+
+* Now here, I will implement the `canActivate` interface which is provided by the `@angular/router` package, and it forces you to have a `canActivate()` method in this class.
+
+* The `canActivate()` method now will receive two arguments, the `ActivatedRouteSnapshot` and the state of the router, so the `RouterStateSnapshot`.
+
+* Where are we getting these arguments from? - Angular should execute this code before a route is loaded, so it will give us this data and we simply need to be able to handle the data. 
+
+* `canActivate()` returns either returns an observable, a promise, and a boolean. So `canActivate()` can run both asynchronously, returning an observable or a promise or synchronously because you might have some guards which execute some code which runs completely on the client, therefore it runs synchronously or you might have some code which takes a couple of seconds to finish because you use a timeout in there or you reach out to a server, so it runs asynchronously and both is possible with `canActivate()`
+
+   ```js
+   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
+   ```
+
+* In auth.service we will track the state of user i.e. loggedIn or loggedOut and I will have a method which allows us to check the authenticated state
+
+   ```js
+   loggedIn: boolean = false;
+    login() {
+        this.loggedIn = true;
+    }
+    logout() {
+        this.loggedIn = false;
+    }
+    isAuthenticated() {
+        const promise = new Promise(
+            (resolve, reject) => {
+                setTimeout(() => { resolve(this.loggedIn); }, 300);
+            }
+        );
+        return promise;
+    }
+   ``` 
+
+* So with this auth.service added, I now want to use it in my auth-guard so I will add a constructor to my auth-guard. 
+   ```js
+   constructor(private authService: AuthService, private router: Router) {}
+   ```
+
+* I simply want to check whether the user is logged in or not. So here, I can reach out to my auth.service, to the `isAuthenticated()` method which returns a promise. I then want to check if this is true, in which case I want to return true and otherwise, I want to navigate away because I don't want to allow the user access to the route you wanted to go to originally, I will navigate away to force the user to go somewhere else.
+
+   ```js
+   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
+        return this.authService.isAuthenticated().then(
+            (authentication: boolean) => {
+                if (authentication) {
+                    return true;
+                } else {
+                    this.router.navigate(['/']);
+                    // return false;
+                }
+            }
+        );
+    }
+   ```
+* This now allows us to control access to whatever is controlled by this `canActivate` guard here.
+
+* We're still not using this guard, to use it, I'll go to my `app-routing.module` and now we want to define which route or routes should be protected by this guard and we do so by going to that route, it's the servers route and all its child routes and adding `canActivate`, this property to it.
+
+* `canActivate` takes an array of all the code basically, all the guards you want to apply to this route and it will automatically get applied to all the child routes. So here, canActivate will use my `AuthGuard` (`auth-guard.service.ts`) and this will make sure that servers and all the child routes are only accessible if the auth-guard `canActivate()` method returns true in the end which will only happen if in the auth.service, loggedIn is set to true.
+
+   ```js
+   { path: 'servers', canActivate: [AuthGuard], component: RoutingServersComponent, children: [
+      { path: ':id', component: RoutingServerComponent },
+      { path: ':id/edit', component: EditRoutingServerComponent }
+    ] },
+   ```
+
+* So our guard is working, however on our whole servers tab. Now I want to be able to see the list of servers and only protected child routes! - we can do this using `CanActivateChild` guard
+
+* [Example online](https://www.tektutorialshub.com/angular/angular-canactivate-guard-example/)
+
 #### `CanActivateChild`
 
 * This guard determines whether a child route can be activated. This guard is very similar to CanActivateGuard. We apply this guard to the parent route. The Angular invokes this guard whenever the user tries to navigate to any of its child route. This allows us to check some condition and decide whether to proceed with the navigation or cancel it
@@ -591,6 +666,78 @@ URL | Pattern
 #### `CanDeactivate`
 
 * This Guard decides if the user can leave the component (navigate away from the current route). This route is useful in where the user might have some pending changes, which was not saved. The CanDeactivate route allows us to ask user confirmation before leaving the component.  You might ask the user if it’s OK to discard pending changes rather than save them.
+
+* In the last lecture, we added the canActivate guard and it was working fine
+
+but it was working for our whole servers path here.
+
+Now we could grab it from here and add it to our child to make sure that only the child are protected,
+
+the children and not our root path
+
+but that is not the easiest way because if we add more child items, we have to add canActivate to each
+
+of them.
+
+There is another guard we can use,
+
+it's pretty similar
+
+to canActivate,
+
+it's called CanActivateChild.
+
+So let's implement this interface too,
+
+you need to import it from @angular/router and this interface requires you to provide a CanActivateChild
+
+method in this class which basically takes the same form as the canActivate method, so it has
+
+the route and state and it returns an observable, promise or boolean.
+
+So this is the form of CanActivateChild.
+
+Well and since this is exactly the same form and we want to run the same logic, we can simply call
+
+or excuse me, return
+
+this canActivate,
+
+so the other method we already included and here we simply pass our route and state as arguments since
+
+canActivate expect these two arguments.
+
+What is the advantage of adding this then?
+
+Well since we added the CanActivateChild interface, we can now use a different hook here in our routes, instead
+
+of only using canActivate, we can use a different one and I will split this over multiple lines to
+
+make it really clear on what's happening,
+
+I will comment out canActivate and instead add CanActivateChild. This now also takes
+
+an array of services which act as guards which implement the right interfaces
+
+and here we can still add the auth guard because the auth guard now is able to do both, protect a single route
+
+since we have canActivate implemented or all child routes since we have CanActivateChild implemented
+
+too.
+
+So with this in place, we should now be able to go to servers, this works but if we try to load a single
+
+server,
+
+now we get redirected back because now only the child routes are protected,
+
+something I can also prove by trying to go to /1/edit,
+
+this also navigates us back.
+
+So now this is the finegrained control you can implement to protect a whole route and all its child routes
+
+or just the child routes, depending on which behavior you need in your app.
 
 #### `Resolve`
 
