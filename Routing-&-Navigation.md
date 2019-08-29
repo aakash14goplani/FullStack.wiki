@@ -403,7 +403,8 @@ URL | Pattern
       ```js
       this.sub = this.route.queryParams
         .subscribe(params => {
-           this.pageNum = +params.get('pageNum')||0; /* or this.pageNum = +params.pageNum */
+           this.pageNum = +params.get('pageNum')||0; 
+           /* this.pageNum = (params.pageNum) ? +params.pageNum : 0 */
       });
       ```
 
@@ -420,10 +421,44 @@ URL | Pattern
       ```js
       this.sub = this.route.fragment
         .subscribe(params => {
-           this.pageNum = +params.get('pageNum')||0; /* or this.pageNum = +params.pageNum */
+           this.pageNum = +params.get('pageNum')||0;
+           /* this.pageNum = (params.pageNum) ? +params.pageNum : 0 */
       });
       ```
    2. **Snapshot**: `this.route.snapshot.fragment;`
+
+[^ Back to Top ^](#topics-covered)
+
+***
+
+### Child Routes
+
+* Child Routes or Nested routes are routes within other routes. 
+
+#### How to Create Child Routes / Nested Routes
+
+* Lets consider our routes to be of following structure:
+   ```js
+   { path: 'servers', component: RoutingServersComponent },   
+   { path: 'servers/:id', component: RoutingServerComponent },
+   { path: 'servers/:id/edit', component: EditRoutingServerComponent }
+   ```
+* To make `RoutingServerComponent` and `EditRoutingServerComponent` as the child of the `RoutingServersComponent`, we need to add the `children` key to the `servers` route, which is an array of all child routes as shown below
+   ```js
+   { path: 'servers', component: RoutingServersComponent, children: [
+      { path: ':id', component: RoutingServerComponent },
+      { path: ':id/edit', component: EditRoutingServerComponent }
+    ] },
+   ```
+* The child route definition is similar to the parent route definition. It has a path and component that gets invoked when the user navigates to the child route.
+
+* In the above example, the parent route path is `servers` and one of the child route is `:id`. This is will match the URL path `/servers/id`.
+
+* When the user navigates to the `/servers/id`, the router will start to look for a match in the routes array
+
+* It starts off the first URL segment that is `servers` and finds the match in the path `servers` and instantiates the `RoutingServersComponent` and displays it in the `<router-outlet>` directive of its parent component ( which is `AppComponent`)
+
+* The router then takes the remainder of the URL segment `/id` and continues to search for the child routes of Servers route. It will match it with the path `:id` and instantiates the `RoutingServerComponent` and renders it in the `<router-outlet>` directive present in the `RoutingServersComponent`
 
 [^ Back to Top ^](#topics-covered)
 
