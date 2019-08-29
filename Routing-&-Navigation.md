@@ -403,7 +403,7 @@ URL | Pattern
       ```js
       this.sub = this.route.queryParams
         .subscribe(params => {
-           this.pageNum = +params.get('pageNum')||0;     
+           this.pageNum = +params.get('pageNum')||0; /* or this.pageNum = +params.pageNum */
       });
       ```
 
@@ -420,7 +420,7 @@ URL | Pattern
       ```js
       this.sub = this.route.fragment
         .subscribe(params => {
-           this.pageNum = +params.get('pageNum')||0;     
+           this.pageNum = +params.get('pageNum')||0; /* or this.pageNum = +params.pageNum */
       });
       ```
    2. **Snapshot**: `this.route.snapshot.fragment;`
