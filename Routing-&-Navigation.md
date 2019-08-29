@@ -10,6 +10,7 @@
 [Retrieve Query Parameters and Fragments](#retrieve-query-parameters-and-fragments)   
 [Child Routes](#child-routes)   
 [Path Matching](#path-matching)   
+[Outsourcing Route Configuration](#outsourcing-route-configuration)   
 [Guards](#guards)   
    [`canActivate`]()   
    [`canDeactivate`]()   
@@ -517,9 +518,91 @@ URL | Pattern
 
 ***
 
+### Outsourcing Route Configuration
+
+* We must have our routes configured in a separate file. Follow these steps for configuration: 
+
+* First step is to create array of routes:
+   ```js
+   const appRoute: Routes = [
+      { path: '', component: HomeComponent },
+      { path: 'users', component: UsersComponent, children: [
+        { path: ':id/:name', component: UserComponent }
+      ] },
+     { path: 'page-not-found', component: PageNotFoundComponent, data: {message: 'Please double check the URL entered'} },
+     { path: '**', redirectTo: '/page-not-found' }
+   ];
+   ```
+* Second step is to configure `NgModule()` and export your module
+   ```js
+   @NgModule({
+      imports: [
+        // RouterModule.forRoot(appRoute, { useHash: true })
+        RouterModule.forRoot(appRoute)
+      ],
+      exports: [
+        RouterModule
+      ]
+   })
+   ```
+* Final step is to import your module (that was exported in last step) in `app.module.ts` file
+   ```js
+   ...
+   imports: [
+     ...,
+     AppRoutingModule,
+     ...
+   ],
+   ...
+   ```
+
+[^ Back to Top ^](#topics-covered)
+
+***
+
 ### Guards
 
-* a
+* We use the Angular Guards to control, whether the user can navigate to or away from the current route.
+
+* Uses of  Angular Route Guards
+   * To Confirm the navigational operation
+   * Asking whether to save before moving away from a view
+   * Allow access to certain parts of the application to specific users
+   * Validating the route parameters before navigating to the route
+   * Fetching some data before you display the component.
+
+* Types of Route Guards
+   1. CanActivate
+   2. CanActivateChild
+   3. CanDeactivate
+   4. Resolve
+   5. CanLoad
+
+#### `CanActivate`
+
+* This guard decides if a route can be activated (or component gets used). This guard is useful in the circumstance where the user is not authorized to navigate to the target component. Or the user might not be logged into the system
+
+#### `CanActivateChild`
+
+* This guard determines whether a child route can be activated. This guard is very similar to CanActivateGuard. We apply this guard to the parent route. The Angular invokes this guard whenever the user tries to navigate to any of its child route. This allows us to check some condition and decide whether to proceed with the navigation or cancel it
+
+#### `CanDeactivate`
+
+* This Guard decides if the user can leave the component (navigate away from the current route). This route is useful in where the user might have some pending changes, which was not saved. The CanDeactivate route allows us to ask user confirmation before leaving the component.  You might ask the user if it’s OK to discard pending changes rather than save them.
+
+#### `Resolve`
+
+* This guard delays the activation of the route until some tasks are complete. You can use the guard to pre-fetch the data from the backend API, before activating the route
+
+#### `CanLoad`
+
+* The CanLoad Guard prevents the loading of the Lazy Loaded Module. We generally use this guard when we do not want to unauthorized user to be able to even see the source code of the module.
+
+* This guard works similar to CanActivate guard with one difference. The CanActivate guard prevents a particular route being accessed. The CanLoad prevents entire lazy loaded module from being downloaded, Hence protecting all the routes within that module.
+
+* [More Reading](https://www.tektutorialshub.com/angular/angular-route-guards/)
+
+[^ Back to Top ^](#topics-covered)
 
 ***
 
