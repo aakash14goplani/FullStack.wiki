@@ -39,7 +39,8 @@ The Angular Router enables navigation from one view to the next as users perform
       { path: 'hero/:id',      component: HeroDetailComponent },
       { path: 'heroes',        component: HeroListComponent, data: { title: 'Heroes List' } },
       { path: '',              redirectTo: '/heroes', pathMatch: 'full'},
-      { path: '**',            component: PageNotFoundComponent }
+      { path: 'page-not-found', component: PageNotFoundComponent, data: {message: 'Please double check the URL entered'} },
+      { path: '**', redirectTo: '/page-not-found' }
    ];
 
    @NgModule({
@@ -435,22 +436,22 @@ URL | Pattern
 
 * You can change this behavior by configuring the `queryParamsHandling` strategy. This Configuration strategy determines how the angular router handles query parameters, when user navigates away from the current route. It has three options
 
-   1. `queryParamsHandling : null`
+   1. **`queryParamsHandling : null`**
       * This is default option. The angular removes the query parameter from the URL, when navigating to the next..
       ```js
       this.router.navigate(['edit'], { queryParams: { allowEdit: '2' }, queryParamsHandling :null}   );
       <a [routerLink]="['edit']" [queryParams]="{ allowEdit:2 }" queryParamsHandling=null>Server 2</a>
       ```
 
-   2. `queryParamsHandling : preserve`
+   2. **`queryParamsHandling : preserve`**
       * The Angular preserves or carry forwards the query parameter of the current route to next navigation. Any query parameters of the next route are discarded
       ```js
       this.router.navigate(['edit'], { queryParams: { allowEdit: '2' }, queryParamsHandling :"preserve"}   );
       <a [routerLink]="['edit']" [queryParams]="{ allowEdit:2 }" queryParamsHandling="preserve">Server 2</a>
       ```
 
-   3. `queryParamsHandling : merge`
-      The Angular merges the query parameters from the current route with that of next route before navigating to the next route.
+   3. **`queryParamsHandling : merge`**
+      * The Angular merges the query parameters from the current route with that of next route before navigating to the next route.
       ```js
       this.router.navigate(['edit'], { queryParams: { allowEdit: '2' }, queryParamsHandling :"merge"}   );
       <a [routerLink]="['edit']" [queryParams]="{ allowEdit:2 }" queryParamsHandling="merge">Server 2</a>
