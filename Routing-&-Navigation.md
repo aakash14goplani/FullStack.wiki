@@ -698,9 +698,86 @@ URL | Pattern
 
 * This Guard decides if the user can leave the component (navigate away from the current route). This route is useful in where the user might have some pending changes, which was not saved. The CanDeactivate route allows us to ask user confirmation before leaving the component.  You might ask the user if it’s OK to discard pending changes rather than save them.
 
+* In the last sections, we discussed how to use `canActivate` to control access to a route, now I want to focus on the control of whether you are allowed to leave a route or not.
+
+* We might want to control this if we are logged in once we do edit a server and actually changed something, I want to ask the user if he accidentally clicks back or somewhere else, if you really want to leave or if you maybe forgot to click update server first.
+
+* In `edit-server.component` I'll add a `changesSaved` property which is false by default and which I want to change whenever we click on update server. After the changes were saved, I want to navigate away to go up one level to the last loaded server. 
+
+   ```js
+   changesSaved: boolean = false;
+   ...
+   onUpdateServer() {
+    ...
+    this.changesSaved = true;
+    this.router.navigate(['../'], {relativeTo: this.route});
+   }
+   ```
+
+* We're changing this `changesSaved` property here. Now let's make sure that whenever the user tries to accidentally navigate away, that we prevent them from doing so or at least ask if he really wants to leave. 
+
+* Now we somehow need to execute this code in this component here because we will need access to this `changesSaved` property which informs us on whether this update button was clicked or not.
+
+* I'll create a guard/service `can-deactivate-guard`. I first of all now want to export an interface, let name it 
+ `CanComponentDeactivate` and this interface will require one thing from the component which implements it, this component should have a `canDeactivate()` method. So this method should take no arguments but in the end, it should return an observable or a promise or just a boolean.
+
+   ```js
+   export interface CanComponentDeactivate {
+     canDeactivate: () => Observable<boolean> | Promise<boolean> | boolean;
+   }
+   ```
+
+* You might recognize this pattern here from the can-activate-guard, these guards share the same structure.
+
+* Our service/Guard `CanDeactivateGuard` will implement `CanDeactivate`: an interface provided by the Angular router. This actually is a generic type and it will wrap our own interface, so it will wrap an interface which forces some component or some class to implement the `canDeactivate()` method. 
+
+* Now this class here, this guard will also need to have a `canDeactivate()` method. This is the `canDeactivate()` method which will be called by the Angular router once we try to leave a route. Therefore this will have the component on which we're currently on as an argument and this component needs to be of type `CanComponentDeactivate`. We also will receive the current route, the current state and the next state as an argument, this will now also return an observable, a promise or a boolean.
+
+   ```js
+   export class CanDeactivateGuard implements CanDeactivate<CanComponentDeactivate> {
+      canDeactivate(component: CanComponentDeactivate, currentRoute: ActivatedRouteSnapshot, currentState: RouterStateSnapshot, nextState?: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
+        return component.canDeactivate();
+      }
+   }
+   ```
+
+* Here I will call `canDeactivate()` on the component we're currently on and this is why I need to implement this interface in this component, why I created this interface in the first place because now, the Angular router can execute `canDeactivate()` in our service and can rely on the fact that the component we're currently on has the `canDeactivate()` method too because this is what we will actually implement the logic checking whether we are allowed to leave or not because we need this connection between our guard and the component.
+
+* We can add `canDeactivate` as a property to this route config, it takes an array just like `canActivate` and here, we now will point to our `CanDeactivateGuard`. Angular will run this guard whenever we try to leave this path here. 
+
+   ```js
+   { path: 'servers', canActivateChild: [AuthGuard], component: RoutingServersComponent, children: [
+      { path: ':id', component: RoutingServerComponent },
+      { path: ':id/edit', component: EditRoutingServerComponent, canDeactivate: [CanDeactivateGuard] }
+    ] },
+   ```
+* Remember that the `CanDeactivateGuard` will in the end call `canDeactivate`, our component. Well, for this to work on our `edit-server.component`, here we need to implement our `CanComponentDeactivate` interface. This interface now forces us to implement the `canDeactivate()` method in our component. 
+
+   ```js
+   export class EditRoutingServerComponent implements OnInit, CanComponentDeactivate {
+   ...
+   canDeactivate(): boolean | Observable<boolean> | Promise<boolean> {
+    if (!this.changesSaved) {
+      return confirm('Do you want to discard changes?');
+    } else {
+      return true;
+     }
+   }
+   ```
+
+* This logic will be run whenever the `CanDeactivateGuard` is checked by the Angular router. 
+
+* [Example Online](https://www.tektutorialshub.com/angular/angular-candeactivate-guard/)
+
+[^ Back to Top ^](#topics-covered)
+
 #### `Resolve`
 
 * This guard delays the activation of the route until some tasks are complete. You can use the guard to pre-fetch the data from the backend API, before activating the route
+
+* [Example Online](https://www.tektutorialshub.com/angular/angular-route-guards/)
+
+[^ Back to Top ^](#topics-covered)
 
 #### `CanLoad`
 
@@ -708,7 +785,7 @@ URL | Pattern
 
 * This guard works similar to CanActivate guard with one difference. The CanActivate guard prevents a particular route being accessed. The CanLoad prevents entire lazy loaded module from being downloaded, Hence protecting all the routes within that module.
 
-* [More Reading](https://www.tektutorialshub.com/angular/angular-route-guards/)
+* [More Reading](https://www.tektutorialshub.com/angular/angular-canload-guard-example/)
 
 [^ Back to Top ^](#topics-covered)
 
