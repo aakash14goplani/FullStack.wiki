@@ -8,7 +8,7 @@
 [Relative path v/s Absolute Path](#relative-path-vs-absolute-path)   
 [Pass Query Parameters and Fragments](#pass-query-parameters-and-fragments)   
 [Retrieve Query Parameters and Fragments](#retrieve-query-parameters-and-fragments)   
-[Child Routes]()   
+[Child Routes](#child -routes)   
 [Path Matching]()   
 [Guards]()   
 []()   
