@@ -15,7 +15,7 @@
    [`canActivate`]()   
    [`canDeactivate`]()   
    [`resolve`]()   
-[Location Strategies]()   
+[Location Strategies](#location-strategies)   
 
 ***
 
@@ -603,6 +603,12 @@ URL | Pattern
 * [More Reading](https://www.tektutorialshub.com/angular/angular-route-guards/)
 
 [^ Back to Top ^](#topics-covered)
+
+***
+
+### Location Strategies
+
+
 
 ***
 
