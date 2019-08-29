@@ -10,6 +10,7 @@
 [Retrieve Query Parameters and Fragments](#retrieve-query-parameters-and-fragments)   
 [Child Routes](#child-routes)   
 [Path Matching](#path-matching)   
+[Pass static data using `data` property](#pass-static-data-using-data-property)   
 [Outsourcing Route Configuration](#outsourcing-route-configuration)   
 [Guards](#guards)   
    [`canActivate`](#canactivate)   
@@ -515,6 +516,41 @@ URL | Pattern
 * To fix this behavior, you need to change the matching strategy to **full** : `{ path: '', redirectTo: '/somewhere-else', pathMatch: 'full' }`
 
 * Now, you only get redirected, if the full path is `''` (so only if you got NO other content in your path in this example).
+
+[^ Back to Top ^](#topics-covered)
+
+***
+
+### Pass static data using `data` property
+
+* In our page-not-found component here, now I don't want to output page not found or anything like this, instead let's say we have some error message which I want to output via string interpolation i.e. I want to access static data.
+
+* So let's add it here, let's add error message to this component.
+   ```js
+   statusMessage: string = '';
+   ```
+
+* Now for routing, there only is one proper use case you want to target right now and that is that a route is not found.
+
+* So in our `app-routing.module`, we know that if we have the not found route we will always display the same error message and we can pass such static `data` with the data property here. The `data` property allows us to pass an object and in this object, we can define any key-value pairs.
+   ```js
+   { path: 'page-not-found', component: PageNotFoundComponent, data: {message: 'Please double check the URL entered'} },
+   { path: '**', redirectTo: '/page-not-found' }
+   ```
+
+* So with this, we now want to retrieve that whenever we load our error page component and for this, like `params`, like `queryParams`, we follow the same approach:
+   ```js
+   ngOnInit() {
+     this.statusMessage = this.route.snapshot.data.message;
+     this.route.data.subscribe(
+       (data: Data) => {
+         this.statusMessage = data.message;
+       }
+     );
+   }
+   ```
+
+* So with this, when we encounter some invalid route, we correctly see page not found, the static error message we passed with the data property and this is a typical use case whenever you have some static data you want to pass to a route.
 
 [^ Back to Top ^](#topics-covered)
 
