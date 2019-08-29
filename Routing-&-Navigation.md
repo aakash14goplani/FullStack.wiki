@@ -12,9 +12,11 @@
 [Path Matching](#path-matching)   
 [Outsourcing Route Configuration](#outsourcing-route-configuration)   
 [Guards](#guards)   
-   [`canActivate`]()   
-   [`canDeactivate`]()   
-   [`resolve`]()   
+   [`canActivate`](#canactivate)   
+   [`canActivateChild`](#canactivatechild)   
+   [`canDeactivate`](#candeactivate)   
+   [`resolve`](#resolve)   
+   [`canLoad`](#canload)   
 [Location Strategies](#location-strategies)   
 
 ***
