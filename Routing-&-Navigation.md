@@ -608,7 +608,34 @@ URL | Pattern
 
 ### Location Strategies
 
+* Now if you have a look at our application, we get a couple of routes in there, `/users`, `/servers` and much more. It works fine here on our local setup but actually, but there are chances it might not work when you host your application on a real server because routes is always parsed by the server first.
 
+* Now here on the local environment in our development environment, we're also using a development server but this server has one special configuration your real life server also has to have. 
+
+* The server hosting your Angular single page application has to be configured such that in a case of a `404` error, it returns the `index.html` file - the file starting and containing your Angular app. Why? - Because all your URLs are parsed by the server first, not by Angular, by the server.
+
+* Now if you have `/servers` here, it will look for a `/servers` route on your server, on the real server hosting your web app, there are chances you don't have that route here because you only have one file there, `index.html` containing your Angular app and you want Angular to take over and to parse this route but it will never get a chance if your server decides no, I don't know the route, here's your 404 error page. Therefore you need to make sure that in such a case, your web server returns the `index.html` file. 
+
+* If for some reason, you can't get this to work or you need to support very old browsers then you can fallback to our older technique which was used a couple of years ago, using a (`#`) hash sign in your routes.
+
+* You can enable it in your `app-routing.module` where you register your routes with the `forRoot` method. You can pass a second argument:
+   ```js
+   @NgModule({
+     imports: [
+        RouterModule.forRoot(appRoute, { useHash: true })
+     ],
+     exports: [
+        RouterModule
+     ]
+   })
+   ```
+* The default is `false` which is why we didn't have to pass it. By setting it to `true`, we have this hashtag in our URL i.e.
+   Ordinary URL : `http://localhost:4200/servers`
+   Hash mode URL: `http://localhost:4200/#/servers`
+
+* What this hashtag will do is, it informs your web server, hey only care about the part in this URL before this hashtag, so all the parts thereafter will be ignored by your web server. Therefore this will run even on servers which don't return the `index.html` file in case of `404` errors because they will only care about the part in front of the hashtag. By default and the part after the hashtag can now be parsed by your client i.e. Angular.
+
+[^ Back to Top ^](#topics-covered)
 
 ***
 
