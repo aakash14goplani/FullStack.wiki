@@ -630,8 +630,8 @@ URL | Pattern
    })
    ```
 * The default is `false` which is why we didn't have to pass it. By setting it to `true`, we have this hashtag in our URL i.e.
-   Ordinary URL : `http://localhost:4200/servers`
-   Hash mode URL: `http://localhost:4200/#/servers`
+   - Ordinary URL : `http://localhost:4200/servers`
+   - Hash mode URL: `http://localhost:4200/#/servers`
 
 * What this hashtag will do is, it informs your web server, hey only care about the part in this URL before this hashtag, so all the parts thereafter will be ignored by your web server. Therefore this will run even on servers which don't return the `index.html` file in case of `404` errors because they will only care about the part in front of the hashtag. By default and the part after the hashtag can now be parsed by your client i.e. Angular.
 
