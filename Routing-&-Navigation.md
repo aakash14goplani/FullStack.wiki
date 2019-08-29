@@ -427,6 +427,35 @@ URL | Pattern
       ```
    2. **Snapshot**: `this.route.snapshot.fragment;`
 
+#### `queryParamsHandling`
+
+* The query parameter is lost when the user navigates to another route.
+
+* For Example, if user navigates to the server page with route /servers/2?allowEdit=2 then he navigates to the server page, the angular removes the query parameter from the url. This is the default behavior
+
+* You can change this behavior by configuring the `queryParamsHandling` strategy. This Configuration strategy determines how the angular router handles query parameters, when user navigates away from the current route. It has three options
+
+   1. `queryParamsHandling : null`
+      * This is default option. The angular removes the query parameter from the URL, when navigating to the next..
+      ```js
+      this.router.navigate(['edit'], { queryParams: { allowEdit: '2' }, queryParamsHandling :null}   );
+      <a [routerLink]="['edit']" [queryParams]="{ allowEdit:2 }" queryParamsHandling=null>Server 2</a>
+      ```
+
+   2. `queryParamsHandling : preserve`
+      * The Angular preserves or carry forwards the query parameter of the current route to next navigation. Any query parameters of the next route are discarded
+      ```js
+      this.router.navigate(['edit'], { queryParams: { allowEdit: '2' }, queryParamsHandling :"preserve"}   );
+      <a [routerLink]="['edit']" [queryParams]="{ allowEdit:2 }" queryParamsHandling="preserve">Server 2</a>
+      ```
+
+   3. `queryParamsHandling : merge`
+      The Angular merges the query parameters from the current route with that of next route before navigating to the next route.
+      ```js
+      this.router.navigate(['edit'], { queryParams: { allowEdit: '2' }, queryParamsHandling :"merge"}   );
+      <a [routerLink]="['edit']" [queryParams]="{ allowEdit:2 }" queryParamsHandling="merge">Server 2</a>
+      ```
+
 [^ Back to Top ^](#topics-covered)
 
 ***
@@ -459,6 +488,14 @@ URL | Pattern
 * It starts off the first URL segment that is `servers` and finds the match in the path `servers` and instantiates the `RoutingServersComponent` and displays it in the `<router-outlet>` directive of its parent component ( which is `AppComponent`)
 
 * The router then takes the remainder of the URL segment `/id` and continues to search for the child routes of Servers route. It will match it with the path `:id` and instantiates the `RoutingServerComponent` and renders it in the `<router-outlet>` directive present in the `RoutingServersComponent`
+
+#### Display the component using `<router-outlet>`
+
+* The components are always rendered in the `<router-outlet>` of the parent component.
+
+* For `RoutingServerComponent` the parent component is `RoutingServersComponent` and not the `AppComponent`. Hence, we need to add `<router-outlet></router-outlet>` in the product.component.html 
+
+* [More Reading](https://www.tektutorialshub.com/angular/angular-child-routes-nested-routes/)
 
 [^ Back to Top ^](#topics-covered)
 
