@@ -14,7 +14,7 @@
 ### [Authentication]()
 ### [Optimizations and NgModules]()
 ### [Deployment]()
-### [Animations and Testing]()
+### [Testing]()
 
 ***
 
