@@ -499,7 +499,7 @@ URL | Pattern
 
 * The components are always rendered in the `<router-outlet>` of the parent component.
 
-* For `RoutingServerComponent` the parent component is `RoutingServersComponent` and not the `AppComponent`. Hence, we need to add `<router-outlet></router-outlet>` in the product.component.html 
+* For `RoutingServerComponent` the parent component is `RoutingServersComponent` and not the `AppComponent`. Hence, we need to add `<router-outlet></router-outlet>` in the servers.component.html 
 
 * [More Reading](https://www.tektutorialshub.com/angular/angular-child-routes-nested-routes/)
 
