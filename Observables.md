@@ -1,7 +1,7 @@
 ### Topics Covered
 
 [What are Observables](#what-are-observables)   
-[]()   
+[Build-in Observables]()   
 []()   
 
 ***
@@ -123,5 +123,45 @@ So that's the theory,
 let's now take a closer look in our actual project.
 
 ![observable](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/observable.png)
+
+[^ Back to Top ^](#topics-covered)
+
+***
+
+### Build-in Observables
+
+a routing section.
+
+Now this is using an observable, params here is an observable to which we subscribe and that's just
+
+one thing you can already keep in memory, observables are constructs to which you subscribe to be
+
+informed about the changes in data because remember, observables are that stream of data and whenever a new
+
+data piece is emitted, our subscription will know about it.
+
+So in this case here, params is the observable,
+
+it's a stream of route parameters and that stream gives us a new route parameter whenever we go to
+
+a new page, whenever that parameter in the URL changes
+
+and then here in this function we pass
+
+to subscribe, we get the new params and we can extract our relevant param,
+
+in this case the ID param from that.
+
+So that's how this built-in observable works and how you can think about it,
+
+params is the observable, it's that stream of data that gives us new values.
+
+Now that's all nice and Angular will heavily use such observables and there you will never need
+
+to create them yourselves,
+
+you only subscribe to them, you don't need to create them but to understand them, it certainly doesn't
+
+hurt to also create them.
 
 [^ Back to Top ^](#topics-covered)
