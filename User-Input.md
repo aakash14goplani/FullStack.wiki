@@ -1,7 +1,7 @@
 ### Topics Covered
 
 [Taking input from user](#taking-input-from-user)   
-[View Encapsulation & Shadow DOM](##view-encapsulation--shadow-dom)   
+[View Encapsulation & Shadow DOM](#view-encapsulation--shadow-dom)   
 [`ng-content`](#ng-content)   
 
 #### Taking input from user
