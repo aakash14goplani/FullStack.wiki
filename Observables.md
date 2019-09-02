@@ -3,8 +3,8 @@
 [What are Observables](#what-are-observables)   
 [Build-in Observables](#build-in-observables)   
 [Custom Observables](#custom-observables)   
-[]()   
-[]()   
+[Operators](#operators)   
+[Subjects](#subjects)   
 
 ***
 
@@ -329,6 +329,20 @@ and therefore, you don't need to unsubscribe manually here,
 ***
 
 ### Custom Observables
+
+
+[^ Back to Top ^](#topics-covered)
+
+***
+
+### Operators
+
+
+[^ Back to Top ^](#topics-covered)
+
+***
+
+### Subjects
 
 
 [^ Back to Top ^](#topics-covered)
