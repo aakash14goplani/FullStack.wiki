@@ -96,7 +96,7 @@
 
 * The observer has a couple of important methods, `next()` is one of them, `error()` is another of them that would be the one you use to throw an error and `complete()` is one to let the observer know that you're done. 
 
-* Here however, we use next and to also have an incrementing
+* Here we want to decrement number at every interval, so we pass our count variable to `next()` method. We want to add a condition that if given number is less than -10, throw error using `error()` method. Finally we want our observable to get completed if number value is equal to 10. Here is how we do it:
 
    ```js
    const customObservable = new Observable(
@@ -120,172 +120,42 @@
     );
    ```
 
-number here,
-
-we can simply introduce a variable, count which starts at 0, inside of our set interval,
-
-we then simply pass this on to next and we then increment count by 1.
-
-So now here count starts at zero, we increment it by 1 whenever set interval fires and we let our observer
-
-know about that new data here.
-
-Now we can also subscribe to our custom observable and I'll do this in the same place here,
-
-in ngOnInit,
-
-of course you could do this in other places too
-
-if this were stored in a service or in a property of that component simply. So here I can call subscribe
-
-and to subscribe,
-
-you pass the same thing as before, a function that simply accepts that data we're emitting.
-
-So in this case, we could name it count again or to avoid naming confusion, simply name it data, whatever
-
-you want
-
-and here I will now console log that data, just as before.
-
-Now let's save that all and let's wait for this page to reload
-
-and again you see the same result as before
-
-but now we built our own interval observable and this is roughly what's happening under the hood here
-
-for the built-in interval observable too.
-
-It's giving us an observable, which will essentially fire for every x milliseconds we defined and it
-
-lets our observer know about that new data and that's what's happening here too
-
-and if I navigate away, then we got a problem here because I tried to call unsubscribe of undefined
-
-because I don't store my subscription of course that should be done here,
-
-so in my firstObsSubscription, I'll now store that subscription again, simply by storing the result of
-
-subscribe and its subscription again.
-
-So now with that, if that reloads and I navigate away,
-
-that works without issues again,
-
-if I go back, a new observable starts.
-
-So this is working and this is a real custom observable and this shows us how to emit new data
-
-but what about errors and completing the observable?
-
-I mentioned this as well.
-
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-ERRORS & COMPLETE
-
-Emitting new data is arguably the most important thing observables do and in I'd say 99% of all
-
-cases, when you subscribe,
-
-you'll pass that first argument where you are interested in the data you are getting
-
-or maybe it's 90% because there is one other important use case too, especially when we think
-
-about things like HTTP requests and that is error handling. This counter here can't fail,
-
-there is no error that could occur here
-
-but that's a different story
-
-if you're sending HTTP request which we will later do. So here of course we can also fake an error,
-
-we can simply throw one and define our own condition when we want to do that.
-
-Now to do that, we could for example check if count is greater than three,
-
-so if that occurs, then we'll first of all still emit that new data with the next method but then
-
-we'll also use the error method to throw a new error here.
-
-So here, I'll create a new error object, count is greater three, which of course is a horrible event that
-
-definitely is worth an error.
-
-Now if we do that and I save everything, let's see what happens,
-
-it starts counting again and as soon as we exceed three, we get an error here right,
-
-we get our error that
-
-we defined and you see that the observable now stops emitting.
-
-It actually gives us four which makes sense because that's the last value it emits
-
-before this condition is true but there are no other values emitted because whenever an observable throws
-
-an error, it cancels, it's done,
-
-it will not emit any other values, it dies
-
-so to say and therefore in that case, you also don't need to unsubscribe.
-
-You still can unsubscribe if you navigate away,
-
-you'll not get an error but it's not necessary because it was dead anyways but you might not have
-
-known that when you unsubscribed,
-
-so unsubscribing is not an issue.
-
-Now this is how you can throw an error
-
-and of course, it's more important to not just throw them, that most of the time will be done for you
-
-when you're using some built-in Angular functionality that can fail, like HTTP requests but it's important
-
-to know how to handle that and for that, you can pass another argument to subscribe.
-
-Thus far, we passed the first argument which is this data function,
-
-the second argument would be our function that gets called when an error occurs and we'll get the error
-
-as an argument there.
-
-Now of course the simplest thing we can do here is that we log that error to the console but obviously
-
-you could do way more than that,
-
-you could send it to your own back-end and store it in a database there, you can show an error message
-
-and alert to the user.
-
-Let's actually do that,
-
-let's show an alert and let's show the error message here in the alert.
-
-So that's what we're doing here,
-
-we're logging it to the console, we're showing an alert and now it starts counting again and as soon as
-
-we exceed three,
-
-here you go,
-
-now we get our alert and you see we don't have that red error here on the right anymore,
-
-instead it's now a regular console log because that's what we're doing.
-
-So now we're handling that error and that of course is also an important part. Now handling errors is
-
-nice
-
-but what about completing the observable? I told you that throwing an error actually cancels the
-
-observable and lets it die
-
-but completing it is something different,
+* Now we can also subscribe to our custom observable in `ngOnInit()`, of course you could do this in other places too... To subscribe, you pass the same thing as before, a function that simply accepts that data we're emitting. In this case, we could name it count again or to avoid naming confusion, simply name it data, whatever you want and here I will now console log that data, just as before.
+
+   ```js
+   this.customDecrementerSubscription = customObservable.subscribe(
+      (data: number) => {
+        console.log('decrementer: ', data);
+      },
+      (error) => {
+        console.log('Error occurred: ', error.message);
+      },
+      () => {
+        console.log('Custom Observable completed successfully!');
+      }
+    );
+   ```
+
+* **Handling Error in Observable**
+   * Whenever an observable throws an error, it cancels, it's done, it will not emit any other values and therefore in that case, you also don't need to unsubscribe.
+
+   * Thus far, we passed the first argument which is this data function, the second argument would be our function that gets called when an error occurs and we'll get the error as an argument there.
+
+   * Now of course the simplest thing we can do here is that we log that error to the console but obviously you could do way more than that, you could send it to your own back-end and store it in a database there, you can show an error message and alert to the user.
+
+* **Completing Observable**
+   * er
+
+   * wde
+
+* Here too, we should unsubscribe our custom observable, once we no longer need it!
+   ```js
+   ngOnDestroy(): void {
+     this.customDecrementerSubscription.unsubscribe();
+   }
+   ```
+
+* Throwing an error actually cancels the observable and lets it die but completing it is something different,
 
 completing can be a normal process in an observable. Now our interval by default doesn't complete, it
 
