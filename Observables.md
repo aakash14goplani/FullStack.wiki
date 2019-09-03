@@ -84,73 +84,41 @@
 
 ### Custom Observables
 
-So I promised you a custom observable, to understand its internals and what I gave you was interval.
+* Our task is to replicate interval observable.
 
-Now it's closer to a custom observable because it's not coming from some Angular feature but still, this
+* You can create a new observable using `new` keyword. Observable takes a function and I'll pass in an anonymous arrow function here, `RxJS` will pass in that argument for us and that argument is a so-called observer.
 
-of course is kind of a utility function that gives us a predefined observable that fires a number every
+* Now what's an observer? - The observer is a part that is interested in being informed about new data, about errors or about the observable being completed.
 
-second.
+* Our job here is to tell the observer about new data, about an error or about the observable being completed. Here, we're not responsible for listening because the observer is the listener, here we get that listening part as an argument and we need to tell it once we're done, once new data is there and so on.
 
-Well actually, we can rebuild this manually.
+* So in this anonymous function, we can now use the regular set interval method and set an interval of one second let's say as before and we can now call console log or do whatever we want or simply use our observer and there, we now got methods like `next()`. We can call `next()` here to emit a new value.
 
-Let's comment out this code and let's build a real custom observable now.
+* The observer has a couple of important methods, `next()` is one of them, `error()` is another of them that would be the one you use to throw an error and `complete()` is one to let the observer know that you're done. 
 
-I'll store that in a constant and I'll name it custom observable or custom interval observable,
+* Here however, we use next and to also have an incrementing
 
-you can of course pick any name you want and to create a new observable,
+   ```js
+   const customObservable = new Observable(
+      (observer) => {
+        let count = 0;
+        setInterval(
+          () => {
+            observer.next(count);
 
-we can simply import observable, the type itself from RxJS.
+            if (Math.ceil(Math.random() * 10) === 10) {
+              observer.complete();
+            }
 
-Now you can use observable and call a create method on that and this will do what it sounds like,
-
-it creates a new observable.
-
-Now create actually takes a function and I'll pass in an anonymous arrow function here, like this which
-
-will get an argument automatically, RxJS will pass in that argument for us
-
-and that argument is a so-called observer.
-
-Now what's an observer?
-
-Now you heard about the observer in the first video of this module. The observer in the end is a part
-
-that is interested in being informed about new data, about errors or about the observable being completed.
-
-Now our job here is to tell the observer about new data, about an error or about the observable being
-
-completed. Here,
-
-we're not responsible for listening because the observer is the listener, here
-
-we get that listening part as an argument and we need to tell it
-
-once we're done, once new data is there and so on.
-
-So in this anonymous function, we can now use the regular set interval method and set an interval of
-
-one second let's say as before.
-
-Now this again receives an anonymous function,
-
-it's the normal set interval method, nothing special about that and inside of set interval here, we can now
-
-call console log or do whatever we want
-
-or simply use our observer
-
-and there, we now got methods like next. We can call next here to emit a new value
-
-and that is important.
-
-The observer has a couple of important methods,
-
-next is one of them,
-
-error is another of them, so that would be the one you use to throw an error and complete is one
-
-to let the observer know that you're done. Here however, we use next and to also have an incrementing
+            if (count < -10) {
+              observer.error(new Error('stack limit exceeded!'));
+            }
+            count--;
+          },
+        1000);
+      }
+    );
+   ```
 
 number here,
 
