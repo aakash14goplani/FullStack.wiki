@@ -24,69 +24,41 @@
 
 ### Build-in Observables
 
-1. **router.subscribe()**
+1. **router.params.subscribe()**
 
-Now this is using an observable, params here is an observable to which we subscribe and that's just
+   * Observables are constructs to which you subscribe to be informed about the changes in data because remember, observables are that stream of data and whenever a new data piece is emitted, our subscription will know about it.
 
-one thing you can already keep in memory, observables are constructs to which you subscribe to be
+      ```js
+      this.route.params.subscribe(
+         (param: Params) => {
+           this.server.id = +param.id;
+         }
+       );
+      ```
 
-informed about the changes in data because remember, observables are that stream of data and whenever a new
-
-data piece is emitted, our subscription will know about it.
-
-So in this case here, params is the observable,
-
-it's a stream of route parameters and that stream gives us a new route parameter whenever we go to
-
-a new page, whenever that parameter in the URL changes
-
-and then here in this function we pass
-
-to subscribe, we get the new params and we can extract our relevant param,
-
-in this case the ID param from that.
-
-So that's how this built-in observable works and how you can think about it,
-
-params is the observable, it's that stream of data that gives us new values.
-
-Now that's all nice and Angular will heavily use such observables and there you will never need
-
-to create them yourselves,
-
-you only subscribe to them, you don't need to create them but to understand them, it certainly doesn't
-
-hurt to also create them.
+   * In this case, `params` is the observable, it's a stream of route parameters and that stream gives us a new route parameter whenever we go to a new page, whenever that parameter in the URL changes and then here in this function we pass to subscribe, we get the new params and we can extract our relevant param, in this case the ID param from that.
 
 2. **interval.subscribe()**
 
-the home component,
+   * I want to build my own observable here in `ngOnInit()` and for that, we can import from `RxJS` package. `RxJS` package gives us different ways of creating a new observable and one of them is the `interval()` method.
 
-I want to build my own observable here in ngOnInit and for that, we can import something from that
+   * You can just import `interval` from `RxJS`, you can call interval and pass in a number and that is a bit like the set interval where you pass a number in milliseconds that will fire an event every x milliseconds. So if I pass 1000 here, then every second, a new event will be emitted.
 
-RxJS package.
+      ```js
+      import { interval, Subscription } from 'rxjs';
+      ...
+      incrementerSubscription: Subscription;
+      ...
+      ngOnInit(): void {
+         this.incrementerSubscription = interval(1000).subscribe(
+            (count) => {
+               console.log('count: ', count);
+            }
+         );
+      }
+      ```
 
-So let's import from RxJS and we don't need to do that when using observables because thanks to
-
-TypeScript, it understands that params is an observable and therefore, it knows we can subscribe there
-
-and we never need to explicitly inform it about the type
-
-but if we want to create a new observable, we need certain features from that RxJS package, to
-
-be precise that RxJS package gives us different ways of creating a new observable
-
-and one of the easiest ways is the interval method, the interval function.
-
-You can just import interval like this and then here, you can call interval and pass in a number and
-
-that is a bit like the set interval where you pass a number in milliseconds
-
-that will fire an event every x milliseconds. So if I pass 1000 here, then every second, a new event will
-
-be emitted.
-
-Now this gives us an observable and therefore, we can subscribe to the observable here and there,
+   * Now this gives us an observable and therefore, we can subscribe to the observable here and there,
 
 I can now get my count,
 
