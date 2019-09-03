@@ -98,6 +98,46 @@
 
 ### Subjects
 
+* I want to communicate or pass data between two components, what methods do I have? - Well with a service and an event emitter for example, this works but this is the old approach better one, a more recommended one and that new approach, the better approach uses a subject. 
+
+* Subject is something we import from `RxJS`, instead of `EventEmitter`, you now create a subject here. Other than that, it's pretty similar though, it's a generic type where you define which data will eventually be emitted.
+
+   ```js
+   import { Subject } from 'rxjs';
+   ...
+   // userStatus = new EventEmitter<boolean>();
+   userStatus = new Subject<boolean>();
+   ```
+
+* We also use it very similarly, in the component we don't call `emit()`, you call `next()`. We know observables, we can subscribe but they're rather passive. A subject is different, you can subscribe to it but it's more active because you can actively call `next()` on it from outside. In the last section, in observable, we also called `next()` but that was from inside the observable when we created it.
+
+   ```js
+   // this.userService.userStatus.emit(this.userActive);
+   this.userService.userStatus.next(this.userActive);
+   ...
+   subjectSubscription: Subscription;
+   ngOnInit() {
+     this.subjectSubscription = this.userService.userStatus.subscribe(
+       (userStatus: boolean) => {
+         this.activateUser = userStatus;
+       }
+     );
+   }
+   ```
+
+* A subject is recommended way for component communication. Don't use event emitter, use subjects they are in the end a bit more efficient behind the scenes. 
+
+* You can also now incorporate all these operators because a subject in the end also is kind of an observable.
+
+* One important note, just as with your own observables, you should unsubscribe to your subjects though whenever you don't need them.
+
+   ```js
+   ngOnDestroy(): void {
+     this.subjectSubscription.unsubscribe();
+   }
+   ```
+
+* Now one important note about subjects as a replacement for event emitters, this only counts if you're using them as cross component event emitters, where you manually call next or previously emit. You don't use subjects instead of event emitter when you're using `@Output`. So in a component if you're using `@Output` here with your own event, you still use the Angular event emitter, you're not using subject there because the subject is not suitable for that, there you need the Angular event emitter.
 
 [^ Back to Top ^](#topics-covered)
 
