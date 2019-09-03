@@ -144,9 +144,9 @@
    * Now of course the simplest thing we can do here is that we log that error to the console but obviously you could do way more than that, you could send it to your own back-end and store it in a database there, you can show an error message and alert to the user.
 
 * **Completing Observable**
-   * er
+   * We simply call observer complete and there, you don't need to pass any arguments.
 
-   * wde
+   * It's a function that gets no arguments because completing doesn't pass any arguments and it's simply a function where you can do some cleanup work or whatever you need to do and here I'll just log completed.
 
 * Here too, we should unsubscribe our custom observable, once we no longer need it!
    ```js
@@ -154,138 +154,15 @@
      this.customDecrementerSubscription.unsubscribe();
    }
    ```
+* **Note on ERROR and COMPLETE**
 
-* Throwing an error actually cancels the observable and lets it die but completing it is something different,
+   * Throwing an error actually cancels the observable and lets it die but completing it is something different, completing can be a normal process in an observable. 
 
-completing can be a normal process in an observable. Now our interval by default doesn't complete, it
+   * Whenever an observable completes, it really is done, there are no other values emitted thereafter, which kind of makes sense because it completed.
 
-will emit new values until the end of time and HTTP requests on the other hand will complete,
+   * You might think that complete, so that complete function here also fires when you're getting an error, after all the observable does finish after throwing an error - Well that's not the case. When it cancels due to an error, then that's a different thing than when it completes. An error cancels the observable, it does not complete it, technically in both cases, no new values are emitted but regarding the functions that get called here, there is a difference.
 
-it completes whenever a response by the server is there
-
-and of course here when we're building our own observable from the ground up, we can also complete
-
-this manually. In the end,
-
-we are defining how our observable behaves, our event source is the set interval
-
-we have wrapped in our observable and therefore before we throw an error let's say, we can also add another
-
-condition, say if count is equal to two,
-
-well then we simply call observer complete and there, you don't need to pass any arguments. Now when you
-
-call complete, the observable will really come to a halt and you can see that if you now reload, it logs
-
-zero, it logs one, it logs two and that's it, doesn't log anything else, doesn't reach our error condition
-
-because we complete the observable before it gets there and that is important to understand and
-
-to keep in mind, whenever an observable completes, it really is done,
-
-there are no other values emitted thereafter, which kind of makes sense because it completed.
-
-Now if you want to react to that completion, you can add a third arguments to the subscribe method and
-
-that is your completion handler function.
-
-It's a function that gets no arguments because completing doesn't pass any arguments and it's simply
-
-a function where you can do some cleanup work or whatever you need to do
-
-and here I'll just log completed. Also important,
-
-you don't need to unsubscribe
-
-if your observable did complete but again, you might not know that here in ngOnDestroy
-
-so you can still do that without getting errors. So if I reload,
-
-now we see our logs again and after the two, we see completed. Now also worth noting though and important
-
-to keep in mind,
-
-you might think that complete, so that complete function here also fires when you're getting an error,
-
-after all the observable does finish after throwing an error,
-
-right?
-
-Well that's not the case.
-
-If we change the complete condition here temporarily to let's say to 5 let's say
-
-and therefore, this will happen after this condition which actually will throw an error,
-
-you will see something that might surprise you.
-
-We see our normal output here and then we get that error
-
-and that's it.
-
-What you don't see anywhere is our completed log,
-
-so this here never gets logged and that's just one important characteristic you have to keep in mind
-
-about observables. When it cancels due to an error, then that's a different thing than when it completes.
-
-An error cancels the observable,
-
-it does not complete it, technically in both cases, no new values are emitted but regarding the functions
-
-that get called here, there is a difference.
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-MORE
-
-That was a lot of talking about observables but now we have an example of an observable and how
-
-it behaves under the hood.
-
-However I know that this can look even more confusing and you might ask yourself, well when do I write
-
-this code
-
-because that's nice about the interval but come on, I don't need that interval that often
-
-in my application and you would be right and by the way if you needed one, you'd of course use the built
-
-in interval function and not build your own one.
-
-So what's the idea behind that example?
-
-The idea is that you understand what happens inside of an observable. Whenever you subscribe and you
-
-set up your different handler functions here, RxJS in the end merges them all together into
-
-one object and passes that object, the observer to the observable and inside of the observable, it will
-
-then interact with the observer and let the observer know about new data and errors and so on
-
-and that is how your functions get called.
-
-However, you rarely, very very very rarely build your own observables.
-
-More often, you use observables that come with libraries like Angular, like the route params observable
-
-we already used. Under the hood, that in the end is a custom observable built by the Angular team but
-
-of course you just use it like that.
-
-You rarely build your own ones but still, it's super important to understand how they work under the
-
-hood and in the end, they all work a bit like that.
-
-They wrap some event source,
-
-in this case it's set interval,
-
-in other cases it could be an Ajax request or a click listener or whatever it is and they give you data
-
-or possibly also errors or the complete event and you will mostly use subscribe and pass in functions
-
-that deal with that data or those errors.
+* **NOTE**: Whenever you subscribe and you set up your different handler functions here, `RxJS` in the end merges them all together into one object and passes that object, the observer to the observable and inside of the observable, it will then interact with the observer and let the observer know about new data and errors and so on and that is how your functions get called.
 
 [^ Back to Top ^](#topics-covered)
 
