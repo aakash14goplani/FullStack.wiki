@@ -28,6 +28,8 @@
 
 * Template Driven Approach - you simply set up your form in the template (in HTML code) and Angular will automatically infer the structure of your form i.e. which controls your forms has, which inputs and makes it easy for you to get started quickly.
 
+* Angular infers such forms, create such a JavaScript object for us as it does when using the template driven approach.
+
 ***
 
 ## Reactive Forms
