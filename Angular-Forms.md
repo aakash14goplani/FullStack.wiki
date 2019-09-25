@@ -93,6 +93,21 @@
 
 #### Form State
 
+* Now we had a look at the **value** property which stores the input of the user in key-value pairs, we have a lot of other properties that allows us to really understand the state of our form.
+
+* We can see which controls we registered here on the controls object, (e.g. e-mail, secret and username) and each control is of type `FormControl`, where each control then has a couple of properties, mostly the same properties we have on the overall form though.
+
+* **Dirty** for example is true because we changed something about that form. If I reload the page and submit it now, you will see that dirty is false because I didn't type into any input, so therefore of course dirty is false.
+
+* **Disabled** would be true if the form was disabled for some reason
+
+* **Invalid** is false because we haven't added any validators, so it isn't invalid, it is indeed valid.
+
+* **Valid** is true, because the form is valid right now,
+
+* **Touched** property is for example to see did we click into some of the fields.
+   * The difference to dirty would be that for dirty, we have to change the field, have to change the value of a field, for touch we simply have to click into it and now it would be touched
+
 ***
 
 ### Reactive Forms
