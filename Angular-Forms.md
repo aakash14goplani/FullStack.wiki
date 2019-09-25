@@ -39,7 +39,27 @@
    ],
    ```
 
-* 
+* With this imported, Angular will actually automatically create a JavaScript representations of the form when it detects a form element in HTML code.
+
+#### Registering the controls
+
+* Angular will NOT automatically detect your inputs in this form. To avoid this you need to register controls manually, you need to tell Angular hey within that form element, what should be an actual control of my form!
+
+* In the template driven approach, you simply pick the input which you want to add as a control and then you add `ngModel`, like this.
+   ```html
+   <input type="text" id="username" class="form-control" required ngModel>
+   ```
+
+* This will be enough to tell Angular, that this input is actually a control of form, so `ngModel` in the end is a directive made available in the forms module.
+
+* Now for this to work, for this to be recognized as a control in your form, we need to give Angular one other piece of information, the name of this control and we do this by adding the normal HTML attribute `name`. 
+   ```html
+   <input type="text" id="username" class="form-control" name="username" required ngModel>
+   ```
+
+* Here `name` is nothing Angular 2 specific, `name` is the default attribute you can add to any HTML control. And with this, this control will be registered in this JavaScript representation of the form.
+
+#### Submitting and Using the Form
 
 ***
 
