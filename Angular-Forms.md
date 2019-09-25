@@ -24,14 +24,25 @@
 
 ***
 
-## Template Driven Forms
+### Template Driven Forms
 
 * Template Driven Approach - you simply set up your form in the template (in HTML code) and Angular will automatically infer the structure of your form i.e. which controls your forms has, which inputs and makes it easy for you to get started quickly.
 
-* Angular infers such forms, create such a JavaScript object for us as it does when using the template driven approach.
+* Angular infers such forms, create such a JavaScript object for us as it does when using the template driven approach. 
+
+* It is dependent on `FormsModule`, so import this in `app.module` file
+   ```js
+   import { FormsModule } from '@angular/forms';
+   ...
+   imports: [
+     FormsModule
+   ],
+   ```
+
+* 
 
 ***
 
-## Reactive Forms
+### Reactive Forms
 
 * Reactive Approach - you actually define the structure of the form in Typescript code, you also set up the HTML code and then you manually connect it. This gives you greater control over form, you can fine tune every little piece about your form.
