@@ -802,36 +802,14 @@ So let's dive into this in the next lectures.
     <div class="row" *ngIf="submitted">
         <hr>
         <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2">
-            <table class="table table-bordered table-responsive table-striped table-hover">
-                <thead class="thead-dark">
-                    <tr>
-                        <td>User Content</td>
-                        <td>Values</td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Name</td>
-                        <td>{{ user.username }}</td>
-                    </tr>
-                    <tr>
-                        <td>Email</td>
-                        <td>{{ user.email }}</td>
-                    </tr>
-                    <tr>
-                        <td>Secret Question</td>
-                        <td>{{ user.secret }}</td>
-                    </tr>
-                    <tr>
-                        <td>Answer</td>
-                        <td>{{ user.questionAnswer }}</td>
-                    </tr>
-                    <tr>
-                        <td>Game</td>
-                        <td>{{ user.game }}</td>
-                    </tr>
-                </tbody>
-            </table>
+            User Content:
+            Name: {{ user.username }}
+            Email: {{ user.email }}
+
+            Secret Question: {{ user.secret }}
+            Answer: {{ user.questionAnswer }}
+
+            Game: {{ user.game }}
         </div>
     </div>
 </div>  
