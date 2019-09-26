@@ -18,13 +18,13 @@
    * [Submitting and Using the Form](#submitting-and-using-the-form)
    * [Form State](#form-state)
    * [Adding Validations](#adding-validations)
-   * [Set default values in Forms]()
-   * [Two way data binding in Forms]()
-   * [Group Form Controls]()
-   * [Handling Radio buttons]()
-   * [Setting and Patching form values]()
-   * [Using form data]()
-   * [Resetting form values]()
+   * [Set default values in Forms](#set-default-values-in-forms)
+   * [Two way data binding in Forms](#two-way-data-binding-in-forms)
+   * [Group Form Controls](#group-form-controls)
+   * [Handling Radio buttons](#handling-radio-buttons)
+   * [Setting and Patching form values](#setting-and-patching-form-values)
+   * [Using form data](#using-form-data)
+   * [Resetting form values](#resetting-form-values)
 
 ***
 
