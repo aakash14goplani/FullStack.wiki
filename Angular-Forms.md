@@ -9,5 +9,5 @@
    * put some red borders around invalid controls
 
 * Angular offers two approaches to deal with form - 
-   1. [Template Driven Forms](Template-Driven-Forms)
-   2. [Reactive Forms](Reactive-Forms)
+   * [Template Driven Forms](Template-Driven-Forms)
+   * [Reactive Forms](Reactive-Forms)
