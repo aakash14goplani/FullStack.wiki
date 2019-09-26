@@ -29,7 +29,7 @@
 
 ***
 
-#### Registering the controls
+### Registering the controls
 
 * Angular will NOT automatically detect your inputs in this form. To avoid this you need to register controls manually, you need to tell Angular hey within that form element, what should be an actual control of my form!
 
@@ -49,7 +49,7 @@
 
 ***
 
-#### Submitting and Using the Form
+### Submitting and Using the Form
 
 * You might think that a good place would be on a click listener on submit button because this is a button we click when we want to submit the form, however this is not the best place to do it. 
    * Keep in mind that this button here is type submit, so if we click it as it is placed inside of an HTML form element, something else will happen, the default behavior of HTML will be triggered i.e. if you have a button in a form element, this button will submit the form, will send a request normally but besides that, it will also trigger a JavaScript submit event.
@@ -93,7 +93,7 @@
 
 ***
 
-#### Form State
+### Form State
 
 * Now we had a look at the **value** property which stores the input of the user in key-value pairs, we have a lot of other properties that allows us to really understand the state of our form.
 
@@ -112,7 +112,7 @@
 
 ***
 
-#### Adding Validations
+### Adding Validations
 
 * _Whilst you should still validate input on the server as the front-end can always be tricked_, you can greatly enhance user experience by also validating the input using Angular, for example we want to make sure that none of the fields here is empty and that the e-mail address actually is a valid e-mail address.
 
@@ -169,7 +169,7 @@
    ```
 ***
 
-#### Set default values in Forms
+### Set default values in Forms
 
 * To pre-define values, in dropdown for example, we can change the way we add `ngModel`. Right now, we add it without property or event binding nor two-way data binding, we can use it together with property binding to accomplish this task.
 
@@ -186,7 +186,7 @@
 
 ***
 
-#### Two way data binding in Forms
+### Two way data binding in Forms
 
 * Sometimes you not only want to pre-populate a default value but you also want to instantly react to any changes like check something or simply repeat whatever the user entered.
 
@@ -210,7 +210,7 @@
 
 ***
 
-#### Group Form Controls
+### Group Form Controls
 
 * We want to group some things, for example we want to group the secret and the question-answer and the username and e-mail to just have some structure in our object because for a very big form, we might want to have such a structure.
 
@@ -239,7 +239,7 @@
 
 ***
 
-#### Handling Radio buttons
+### Handling Radio buttons
 
 ```js
 games: string[] = ['indoor', 'outdoor', 'not interested'];
@@ -259,7 +259,7 @@ defaultGame: string = 'outdoor';
 
 ***
 
-#### Setting and Patching form values
+### Setting and Patching form values
 
 * If I have a scenario that upon clicking a button, we populate input field with a value. We can easily achieve this using two-way data binding but we also have other simple approach using `setValue()` method.
 
@@ -300,7 +300,7 @@ defaultGame: string = 'outdoor';
 
 ***
 
-#### Using form data
+### Using form data
 
 To capture the data from form and store it into JavaScript Object:
 1. Create a JavaScript object representing form structure or reprinting specific fields that you intend to capture & initialize all values to empty string.
@@ -331,7 +331,7 @@ To capture the data from form and store it into JavaScript Object:
 
 ***
 
-#### Resetting form values
+### Resetting form values
 
 * To reset the form, we can call `reset()` method that will reset the form i.e. empty all the inputs and reset the state like the valid, touched etc.
    ```js
@@ -340,7 +340,7 @@ To capture the data from form and store it into JavaScript Object:
 
 ***
 
-#### Example
+### Example
 
 ```html
 <div class="container">
@@ -494,7 +494,7 @@ export class AngularFormsComponent implements OnInit {
 
 ***
 
-#### Related Topics
+### Related Topics
 
-1. [Angular Forms]()
-2. [Reactive Forms]()
+1. [Angular Forms](Angular-Forms)
+2. [Reactive Forms](Reactive-Forms)
