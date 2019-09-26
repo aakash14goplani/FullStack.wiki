@@ -171,139 +171,42 @@
 
 #### Set default values in Forms
 
-Thus far, we learned a lot about the template driven approach and how we can create great forms
+* To pre-define values, in dropdown for example, we can change the way we add `ngModel`. Right now, we add it without property or event binding nor two-way data binding, we can use it together with property binding to accomplish this task.
 
-with it.
-
-Now let's move on, let's leave the world of validating the user input here
-
-and let's say we want to define some default values which should be displayed, for example on the
-
-dropdown here.
-
-Right now, it's empty by default,
-
-well would be nice if
-
-one of the two questions would be selected, right?
-
-For this, we can change the way we add ngModel.
-
-Right now, we add it like this, without property or event binding nor two-way data binding,
-
-well we can use it together with property binding, so let's add some square brackets around it, no
-
-parentheses so we're not using two-way by binding as of now
-
-and now we can bind it to a value and remember with it,
-
-I mean the control, this input here which is turned into a control by Angular in the background.
-
-So this select here can now be bound to a default value and you could either hardcode a string
-
-into there,
-
-don't forget the single quotation marks in this case
-
-or you set up a property, like let's say default
-
-question which would be pet. Pet
-
-because that is one of the two valid values, the other one being teacher for this question here.
-
-So now we can bind this to default question and if we now save this and let it reload, you'll see that
-
-now pet is selected
-
-and of course if we switch this to teacher, well it shouldn't be a surprise that the other value is
-
-selected.
-
-So now all of a sudden, we're using a default value
-
-and of course this does not only work for the dropdown, it would also work for the username,
-
-you could point to a default string there, pre-populating this field with a default username.
-
-Very useful and something you should definitely keep in mind, that you are not limited to using
-
-ngModel without any bindings,
-
-you can use one-way binding, property binding to set a default value.
-
-Of course this value can still be overwritten,
-
-you can still pick a different option here.
+   ```ts
+   defaultQuestion: string = 'pet';
+   ```
+   ```html
+   <select id="secret" class="form-control" [ngModel]="defaultQuestion" name="secret">
+     <option value="pet">Your first Pet?</option>
+     <option value="teacher">Your first teacher?</option>
+  </select>
+   ```
+* You should definitely keep in mind, that you are not limited to using `ngModel` without any bindings, you can use one-way binding, property binding to set a default value.
 
 ***
 
 #### Two way data binding in Forms
 
-Sometimes you not only want to pre-populate a default the user entered but you also want to instantly
+* Sometimes you not only want to pre-populate a default value but you also want to instantly react to any changes like check something or simply repeat whatever the user entered.
 
-react to any changes.
+* Right now, everything about this form here only updates once I click submit, then I get this form object where I can retrieve the value.
 
-Right now, everything about this form here only updates once I click submit,
+* We could add `ngModel` and use two-way binding on ngModel here and bind it to user input and detect changes as soon as input is entered
+   ```ts
+   answer: string = '';
+   ```
+   ```html
+   <textarea name="questionAnswer" id="questionAnswer" rows="3" class="form-control" [(ngModel)]="answer"></textarea>
+   <span>Your reply: {{ answer }}</span>
+   ```
 
-then I get this form object where I can retrieve the value.
+* If I submit the whole form and open up the developer tools, you'll see in the value object, it just updates with every keystroke but of course if we submit it, we will get a snapshot of the value at a point of time we hit submit.
 
-We don't use two-way binding, ngModel is either used without any binding or with one-way binding
-
-but sometimes you instantly want to check something or simply repeat whatever the user entered,
-
-let's show an example. For this question here,
-
-I'm going to add a new form-group, Bootstrap style here below the dropdown,
-
-I want to have a text area let's say to also introduce a new input,
-
-let's name it
-
-questionAnswer. I don't need the ID here, don't need columns,
-
-I want to have three rows let's say
-
-and I'll also distribute this over multiple lines
-
-and now we could add ngModel to get access to whatever the user entered as a reply
-
-but maybe for some reason, we instantly want to repeat this reply. So below this we could say your reply
-
-and now we want to output the answer to the question.
-
-Well for this, we could still use two-way binding on ngModel here and bind it to the answer property
-
-here,
-
-of course we need to introduce this answer property then there
-
-and answer could be an empty string by default.
-
-With this in place, let me also add a CSS class to the text area, form-control to give it some nice
-
-styling.
-
-If this reloads, we see our text area here and if I enter valid data here, for my first pet let's say,
-
-a rabbit named Nelly, you instantly see that here. So you can still use two-way binding
-
-and actually if I submit the whole form and open up the developer tools, you'll see in the value object,
-
-this is still part of this value object,
-
-it just is updated with every keystroke
-
-but of course if we submit it, we will get a snapshot of the value at a point of time we hit submit.
-
-So two-way binding is still possible,
-
-you can still use ngModel with two-way binding and with that, you saw all three forms. No binding
-
-to just tell Angular that an input is a control,
-
-one-way binding to give that control a default value and two-way binding to instantly output it or do
-
-whatever you want to do with that value.
+* Three methods of using `ngModel` in our forms: 
+   * No binding to just tell Angular that an input is a control
+   * One-way binding to give that control a default value 
+   * Two-way binding to instantly output it or do whatever you want to do with that value.
 
 ***
 
