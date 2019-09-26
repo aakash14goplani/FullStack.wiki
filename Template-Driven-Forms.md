@@ -13,7 +13,7 @@
 
 * With this imported, Angular will actually automatically create a JavaScript representations of the form when it detects a form element in HTML code.
 
-* Topics Covered
+* Topics Covered:
    * [Registering the controls](#registering-the-controls)
    * [Submitting and Using the Form](#submitting-and-using-the-form)
    * [Form State](#form-state)
@@ -212,171 +212,50 @@
 
 #### Group Form Controls
 
-Now let's say that on the value object we get when we submit the form, we want to group some things,
+* We want to group some things, for example we want to group the secret and the question-answer and the username and e-mail to just have some structure in our object because for a very big form, we might want to have such a structure.
 
-for example we want to group the secret and the questionAnswer and the username and e-mail to just have
+* Here on our first group, the username and e-mail, I have a wrapping `div` with the ID userData here. You can simply place another directive on it, the `ngModelGroup` directive like this and this will now group this into a group of inputs. However `ngModelGroup` needs to be set equal to a string. So for example, the userData, this will be the key name for this group.
 
-some structure in our object because for a very big form,
+* You can also get access to the JavaScript representation by again adding a local reference to the element which holds the `ngModelGroup` directive, here for example userData would be a fitting name and then setting this equal to `ngModelGroup` i.e. `#userData="ngModelGroup"`. So just like we did before with e-mail which was equal to ngModel, we get access to this JavaScript object and this would allow us to for example output a message if this whole group is not valid.
+   ```html
+   <div id="user-data" ngModelGroup="userData" #userData="ngModelGroup">
+      <div class="form-group">
+         <label for="username">Username</label>
+         <input type="text" id="username" class="form-control" ngModel name="username" required #nameInput="ngModel">
+         <span class="help-block" *ngIf="!nameInput.valid && nameInput.touched">Please enter a valid username</span>
+      </div>
+      <button class="btn btn-default" (click)="suggestUserName()" type="button">Suggest an Username</button>
+      <div class="form-group">
+         <label for="email">Mail</label>
+         <input type="email" id="email" class="form-control" ngModel name="email" required email #emailInput="ngModel">
+         <span class="help-block" *ngIf="!emailInput.valid && emailInput.touched">Please enter a valid email</span>
+      </div>
+   </div>
+   ```
 
-we might want to have such a structure.
+* So now if I save this with `ngModelGroup` added, If I enter value here and here and hit submit and we have a look at the value of the form, you'll now see that we have a userData field here which holds another object where we now have e-mail and username. Now not only did we add this extra field in our value, we also now have a different set up here in controls, here we also now have a userData control with all the properties you know on those controls, like valid and so on.
 
-This would also be nice if we could then validate the validity, the status of our individual groups of
-
-inputs,
-
-turns out that's easy to do with the template driven approach. Here
-
-on our first group, the username and e-mail, I already have a wrapping div with the ID userData here.
-
-Now you can simply place another directive on it,
-
-the ngModelGroup directive like this and this will now group this into,
-
-well you guessed it, a group of inputs,
-
-however ngModelGroup needs to be set equal to a string.
-
-So for example, the userData,
-
-this will be the key name for this group.
-
-So now if I save this with ngModelGroup added, If I enter value here and here and hit submit and we
-
-have a look at the value of the form, you'll now see that we have a userData field here which holds
-
-another object where we now have e-mail and username.
-
-Now not only did we add this extra field in our value, we also now have a different set up here in controls,
-
-here
-
-we also now have a userData control with all the properties you know on those controls, like valid and
-
-so on.
-
-So if we now simply inspect our HTML code and this div with the ID userData, you'll see that there also
-
-we got the ng-dirty, touched and valid classes added.
-
-So you can now also check the validity of this overall control here for example
-
-which might be a nice feature in your form.
-
-You can also get access to the Javascript representation by again adding a local reference to
-
-the element which holds the ngModelGroup directive,
-
-here for example userData would be a fitting name and then setting this equal to ngModelGroup.
-
-So just like we did before with e-mail which was equal to ngModel, I'm now setting this reference
-
-equal to ngModel group to get access to this Javascript object
-
-and this would allow us to for example output a message if this whole group is not valid.
-
-So we could simply output a paragraph here, userData is invalid which we add if userData, this is the local
-
-reference created here,
-
-if userData is not valid
-
-and let's say it has been touched,
-
-so userData touched is true. With that if this reloads,
-
-you see that we don't see any message
-
-but as soon as I click into one of the fields and then leave it,
-
-you'll see userData is invalid was shown.
-
-So now you really got a very finegrained control over your form with all these tools.
+* If we now simply inspect our HTML code and this div with the ID userData, you'll see that there we got the `ng-dirty`, `ng-touched` and `valid` classes added. So you can now also check the validity of this overall control here.
 
 ***
 
 #### Handling Radio buttons
 
-We're nearing the end of the first part of this section, the template driven approach,
+```ts
+games: string[] = ['indoor', 'outdoor', 'not interested'];
+defaultGame: string = 'outdoor';
+```
+```html
+<div class="form-group">
+   <label for="game">Select Game</label>
+   <div class="radio" *ngFor="let game of games">
+      <input type="radio" name="game" [value]="game" [ngModel]="defaultGame">
+         <label>{{ game }}</label>
+   </div>
+</div>
+```
 
-there are still some things I want to show you, for example how to work with radio buttons.
-
-We don't have any radio buttons in our form as of now, so let's add some. Let's add a property in the app
-
-component first with some genders.
-
-So this is simply an array where I have male and female and I don't want to insult anyone, I know there
-
-are more genders nowadays, I'm going to go with the classic approach here just to keep it simple.
-
-We have this genders array and now with that array, I want to output genders here,
-
-so let's say below our
-
-your reply paragraph here, I'll add a new div with a class of radio
-
-and this div should be replicated for all the genders.
-
-So I'm going to loop through my genders, maybe bind it to a gender variable and this is just a setup
-
-of Bootstrap uses to give this some nice styling, of course
-
-use any other setup to style your radio buttons here. I'm looping through all the genders
-
-and now again in the bootstrap world, to create a nice looking radio button,
-
-I'm going to wrap it in a label, this input here which is of type radio
-
-and I'm going to wrap this over multiple lines too, just to make it all super simple to read and to understand
-
-and here I will give it a name of gender because in a radio button, I can only select one of them in a group,
-
-so
-
-the name should be gender for whichever button is selected and I will place ngModel on it to make
-
-it a control
-
-and I will prepopulate or I set the value of this button equal to gender,
-
-so this variable of my ngFor loop.
-
-Now with that if we save this, we should see that we have some gender buttons, to output a text,
-
-I need to add it here after my input.
-
-So again, gender here
-
-like that
-
-and now we have male and female here
-
-and if I just enter something so that I can submit the form and I pick male here, you will see that on
-
-the value object here,
-
-we got gender which is male and of course if I pick female, this will, you guessed it. be set to female.
-
-So this is how you can easily incorporate radio buttons by binding or by placing ngModel on the
-
-input as always, setting the value, of course you could also hardcode the value and that well makes
-
-it usable just like any other input.
-
-And if you want to set it to a default gender of course, you can use one-way binding again to make sure
-
-that one of the two buttons is selected by default at the start
-
-when you load the form. You can also of course add the required directive or attribute to that input
-
-here to make sure that now the form will not be valid until one of the two has been selected,
-
-so that works just like on any other input.
-
-So I just want to highlight this because radio buttons can look like a very special case,
-
-they aren't, they are used like any other input when using the template driven approach in your Angular
-
-app.
+* With each input type we should be having `ngModel` on it to make it a control and we can pre-populate one option i.e. default option selected using one-way binding.
 
 ***
 
@@ -618,43 +497,10 @@ One more thing before we move on to reactive forms though.
 
 #### Resetting form values
 
-In the last lecture, we saw how we can finally submit the form, extract the data we want to extract, just
-
-so that you saw this too, that you can access the value property on your form.
-
-Now let's say we did extract all the data and now we want to reset the form,
-
-well turns out this is super simple. On our form, signupForm in this case which again is just fetched
-
-directly from our template with @ViewChild, on this form,
-
-we can call reset like this and this will reset the form and what this means is it will not only empty
-
-all the inputs,
-
-you could do this with setValue too as you learned,
-
-it will also reset the state like the valid, the touched and so on, these properties.
-
-So now if I enter something here again like this and I hit submit, you'll see everything is empty and
-
-if we inspect it, you'll see that also the classes have been reset to pristine and valid and so on,
-
-so it's really like the page was loaded again, very helpful to know this, how to reset the forms. With that,
-
-you got a great overview over how you can quickly create powerful forms with Angular, with the template
-
-driven approach,
-
-this approach might be well-suited for the majority of your use cases, during the rest of the module
-
-though, we're going to have a look at the other approach, the reactive approach which gives us even
-
-more control over our forms and which allows you to create more powerful forms, your own validators
-
-and much more.
-
-So let's dive into this in the next lectures.
+* To reset the form, we can call `reset()` method that will reset the form i.e. empty all the inputs and reset the state like the valid, touched etc.
+   ```ts
+   this.formData.reset();
+   ```
 
 ***
 
