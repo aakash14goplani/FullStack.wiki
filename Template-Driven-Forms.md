@@ -46,6 +46,8 @@
 
 * Here `name` is nothing Angular 2 specific, `name` is the default attribute you can add to any HTML control. And with this, this control will be registered in this JavaScript representation of the form.
 
+***
+
 #### Submitting and Using the Form
 
 * You might think that a good place would be on a click listener on submit button because this is a button we click when we want to submit the form, however this is not the best place to do it. 
@@ -88,6 +90,8 @@
 
 * This is how we can submit such a form and how we can also get access to the form object created by Angular.
 
+***
+
 #### Form State
 
 * Now we had a look at the **value** property which stores the input of the user in key-value pairs, we have a lot of other properties that allows us to really understand the state of our form.
@@ -104,6 +108,8 @@
 
 * **Touched** property is for example to see did we click into some of the fields.
    * The difference to dirty would be that for dirty, we have to change the field, have to change the value of a field, for touch we simply have to click into it and now it would be touched
+
+***
 
 #### Adding Validations
 
@@ -160,5 +166,37 @@
    <input type="email" id="email" class="form-control" ngModel name="email" required email #emailInput="ngModel">
    <span class="help-block" *ngIf="!emailInput.valid && emailInput.touched">Please enter a valid email</span>
    ```
+***
+
+#### Set default values in Forms
 
 ***
+
+#### Two way data binding in Forms
+
+***
+
+#### Group Form Controls
+
+***
+
+#### Handling Radio buttons
+
+***
+
+#### Setting and Patching form values
+
+***
+
+#### Using form data
+
+***
+
+#### Resetting form values
+
+***
+
+#### Related Topics
+
+1. [Angular Forms]()
+2. [Reactive Forms]()
