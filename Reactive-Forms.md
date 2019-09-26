@@ -11,13 +11,13 @@
 
 * Topics Covered:
    * [Creating Form in Code](#creating-form-in-code)
-   * [Sync HTML and Form]()
-   * [Submitting Form]()
+   * [Sync HTML and Form](#sync-html-and-form)
+   * [Submitting Form](#submitting-form)
    * [Adding Validations](#adding-validations)
-   * [Getting access to controls]()
+   * [Getting access to controls](#getting-access-to-controls)
    * [Group Form Controls](#group-form-controls)
-   * [Array of Form Control]()
-   * [Custom Validators]()
+   * [Array of Form Control](#array-of-form-control)
+   * [Custom Validators](#custom-validators)
    * [Setting and Patching form values](#setting-and-patching-form-values)
    * [Example](#example)
 
@@ -82,6 +82,22 @@
 ***
 
 ### Submitting Form
+
+* In the template driven approach, we used `ngSubmit()` directive on form element. We still do the same here because we still want to react to this default submit event which is fired by HTML, by JavaScript. So we still add `ngSubmit()` here and we could execute an `onSubmit()` method.
+   ```html
+   <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+   ```
+   ```js
+   onSubmit(): void {
+    console.log('signupForm: ', this.signupForm);
+   }
+   ```
+
+* The difference to the template driven approach is that we don't need to get the form via local reference, that actually wouldn't work anymore because we're not using Angular's auto-creation mechanism and we don't need to get this reference because we created the form on our own, we already got access to it here in our TypeScript code,
+
+* This is the cool thing about the reactive approach, whatever you set up here as an object you pass to the FormGroup which makes up your form, that is what you get out as a value of the form. So you can bind it to your own model of your application and easily make sure that the form structure matches the structure of your model.
+
+* This is how you can submit the form, you can still access the value as you did before (using `value` property) but now using your own form, the form you created in TypeScript.
 
 ***
 
