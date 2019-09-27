@@ -120,85 +120,121 @@
 
 * As in a template driven approach, we can now use this form status to display helper/error messages but it works a bit differently because we access the controls differently.
 
-* In the template driven approach, we would use `NgModel` to get the reference., but this doesn't work here because form is not set up via `NgModel`.
+* In the template driven approach, we would use `NgModel` to get the reference but this doesn't work here because form is not set up via `NgModel`.
 
-this is not registered via NgModel but it's still very easy.
+* Here we have a `get()` method that allows us to get access to our controls easily, here you can either specify the control name (e.g. username) or the path to the control (e.g. objA.objB.username). 
 
-We can simply add ngIf of course because we want to determine whether to display this or not
-
-and then we can get access to this by accessing our overall form
-
-and here, we have a get method. The get method allows us to get access to our controls easily, here
-
-you can either specify the control name or I will come back to this later,
-
-the path to the control. Now for now the path is the name because we only have one level of nesting
-
-in our form object and here, the name is username.
-
-So this gives us access to this username control and now valid holds whether this control is valid
-
-or not.
-
-So if it's not valid, I want to output this
-
-and of course again to give the user the chance to change it, I'll also check if signupForm
-
-get username actually was touched.
-
-So by adding this, we should see no messages displayed, if I click in there and click out of there,
-
-we see the error and if I enter something valid, it's gone again.
-
-So this is how easy you can get access to a control in your form with this get helper method.
-
-Now I will repeat this for the e-mail here,
-
-so we load the input here,
-
-I will simply exchange username for e-mail and I will do it for the overall form,
-
-here I can simply remove this get access here and just execute valid untouched on the overall
-
-form which of course also has these properties.
-
-So please enter validator might be the right message here and up here for the e-mail, it should be please enter
-
-a valid e-mail.
-
-So with this in place, we should see nothing right now, if I click in here and out of there, we see the
-
-message for the username as before and for the overall form which is still there because e-mail is invalid
-
-but now if I enter something valid there, we don't see it, if I remove this, we see the message for the
-
-field here
-
-and for the overall form again.
-
-So now we're using the forms date again
-
-and of course keep in mind, these CSS classes ng-touched, ng-invalid are still added.
-
-So you can still go to your CSS code and say an input with ng-invalid and ng-touched should still
-
-receive a border which is red for example.
-
-So that is still possible,
-
-the classes are the same as in the template driven approach,
-
-so now if I click in there and leave it,
-
-you see it now has a red border which disappears as soon as the value becomes valid.
-
-So this is how you can still use the form state, important takeaway, you access your elements differently
-
-with this get helper method to conveniently get access to them.
+* Along with `get()` method we use CSS classes `ng-touched`, `ng-invalid` etc to display error/helper messages:
+   ```html
+   <span *ngIf="!signupForm.get('username').valid && signupForm.get('username').touched" class="help-block">
+      Please enter valid username!
+   </span>
+   ```
+   ```css
+   input.ng-invalid.ng-touched {
+      border: 1px solid red;
+   }
+   ```
 
 ***
 
 ### Group Form Controls
+
+* In the last lecture, I was already mentioning that
+
+get also takes the path to an element.
+
+What did I mean with that?
+
+It's very simple,
+
+you can specify a path here because you might have a nested form. Let's say username and e-mail should
+
+be inside a FormGroup,
+
+we used such forms in the template driven approach too.
+
+So here, we could create a FormGroup named userData
+
+and now this is a new FormGroup again. FormGroup is not only there to be used on the overall form, that
+
+just happens to be a FormGroup too but you can still have form groups in the form groups.
+
+So here we could have a FormGroup which of course like the outer FormGroup for the overall form, also
+
+takes a Javascript object
+
+and now we can add our form controls inside of this group,
+
+so now we have a nested form.
+
+We need to reflect this in our HTML template because right now if we have a look at our form, it
+
+will break,
+
+you'll see this in the console.
+
+We get an error because correctly, it cannot find a control with the name username because on the overall
+
+form, there is no such control,
+
+it's nested in the userData FormGroup.
+
+So first of all, we need to update our synchronization and we easily do this by wrapping our form controls
+
+here in another element like a div for example,
+
+so the e-mail and username would be the two controls we wrap in there to replicate the structure
+
+we have in the TypeScript object
+
+and on this div, we place the formGroupName directive.
+
+So you kind of could see the schema here, formControlName to tell Angular which property in our
+
+TypeScript object representing the form relates to which input and formGroupName to tell it the same
+
+for a FormGroup,
+
+so depending on whether you have a new FormGroup or new FormControl here.
+
+So here, the formGroupName is userData with a capital D
+
+and now with this tiny addition, I don't need to change anything else,
+
+it's almost working again but we still get this error
+
+here or a different error but still related to the topic, that valid cannot be read on null.
+
+Well that makes sense because get username still fails because what are we trying to do here?
+
+We try to get a form control with the name username on our signupForm, we don't have that here,
+
+we have it nested in userData but that's not the same.
+
+So we need to update get to point to the path or to contain the path to that username and that would be
+
+userData.username and it's as simple as this.
+
+You structure your path separated with dots,
+
+so if you have a new object, just place a dot in between.
+
+So let's paste it everywhere where we used one of these nested controls for e-mail as well
+
+therefore and if we now save this, it should update and not display any errors any more,
+
+instead we should see the behavior we saw before with the messages we get if we entered invalid data
+
+because now the form is working again taking into account form groups,
+
+so nesting inside of our form now.
+
+And as you saw, it was really easy to reflect this in our HTML code,
+
+IT's all about keeping that in sync
+
+in the end.
 
 ***
 
