@@ -214,81 +214,44 @@ this.signupForm = new FormGroup({
 
 * We've created this with no default value, you could also change this behavior to pass an argument to `onAddHobby()` and then pre-populate it in place of `null`.
 
-* We can also add validators. Finally we need to synchronize it with our HTML code.
+* We can also add validators. Finally we need to synchronize it with our HTML code. For this add a directive, `formArrayName` - this tells Angular that somewhere in this `div`, our array will live. 
 
-Therefore on this outer div here, I'll add a directive, formArrayName.
+* Now I now somehow need to loop through all the controls which are in this array. I will add an `ngFor` loop to loop through all my hobby controls and I also want to extract the index of the current iteration, I will need this to assign this input to one of these dynamically created controls because on this input I want to add the form-controls CSS class and very important, I need to add `formControlName` because we still need to synchronize this input with the dynamically created input.
 
-So again you see the pattern, we had formControlName to tell Angular that we want to connect the input
+* Now this dynamically created input will not have a name chosen by us but it is an array, so the name will simply be the index in this array, which is why I'm retrieving it here. So I can simply bind `formControlName`
+   ```html
+   <div class="form-group" *ngFor="let hobbyControl of controls; let i = index">
+       <input type="text" class="form-control" [formControlName]="i">
+   </div>
+   ```
 
-to a FormControl,
+#### Note
 
-we had formGroupName to do the same for FormGroup and now we have formArrayName to do the
-
-same for an array.
-
-So formArrayName and the name was hobbies, the name we chose in our TypeScript object, this tells
-
-Angular that somewhere in this div, our array will live. Now we can use this array here,
-
-so I will create a new div with the ID FormGroup for some Bootstrap styling
-
-and here I simply want to have an input which allows the user to enter the actual hobby.
-
-So this type text is all right,
-
-I now somehow need to loop through all the controls which are in this array.
-
-So on my FormGroup here, I will actually add an ngFor loop to loop through all my hobby controls,
-
-so in my sign-up form, that would be my hobbies which I can get like this and there, the controls. With
-
-that, I can loop through all of them and I also want to extract the index of the current iteration,
-
-I will need this to assign this input to one of these dynamically created controls because on this input,
-
-I of course want to add the form-controls CSS class
-
-but besides this, very important, I need to add formControlName because we still need to synchronize
-
-this input with the dynamically created input.
-
-Now this dynamically created input will not have a name chosen by us but it is an array,
-
-so the name will simply be the index in this array, which is why I'm retrieving it here. So I can simply
-
-bind formControlName and now I will need property binding because I'm now not passing a string,
-
-I'm instead passing this local variable I'm creating here, i, to pass this index.
-
-Let's save this and see if this works as expected.
-
-If we have a look at our console, no errors, let's click Add Hobby and we indeed see a new input,
-
-no errors
-
-still. Let's check it,
-
-it's invalid,
-
-this looks good,
-
-so if I enter a hobby here, now it becomes valid.
-
-And now if I enter the rest here and go to the console and hit submit,
-
-you will see that in the value of this form,
-
-we actually now have hobbies which is an array where we have cooking
-
-and of course, we could also add sports and this newly submitted form, you would now find that this
-
-array of course holds cooking and sports.
-
-So this is how you can use a FormArray with the reactive approach very easily.
-
-It's all about synchronizing it in the end and about knowing that you have to explicitly cast it to make
-
-this work.
+In the following code:
+```js
+*ngFor="let hobbyControl of signupForm.get('hobbies').controls; let i = index"
+```
+This code will fail as of the latest Angular version. You can fix it easily though. Outsource the "get the controls" logic into a method of your component code (the `.ts` file):
+```js
+getControls() {
+  return (<FormArray>this.signupForm.get('hobbies')).controls;
+}
+```
+In the template, you can then use:
+```html
+*ngFor="let hobbyControl of getControls(); let i = index"
+```
+Alternatively, you can set up a getter and use an alternative type casting syntax:
+```js
+get controls() {
+  return (this.signupForm.get('hobbies') as FormArray).controls;
+}
+```
+and then in the template:
+```html
+*ngFor="let hobbyControl of controls; let i = index"
+```
+This adjustment is required due to the way TS works and Angular parses your templates (it doesn't understand TS there).
 
 ***
 
@@ -298,9 +261,220 @@ this work.
 
 ### Setting and Patching form values
 
+* Not only can you listen to the updates in your form, you can also update the form on your own just like in the template driven approach, `setValue()` and `patchValue()` are there for you.
+
+* You can on your form as a whole call `setValue()` and pass a JavaScript object which should now resemble the object structure up here (e.g. userData)
+   ```js
+   this.signupForm.setValue({
+      userData: {
+        username: 'Aakash',
+        email: 'test@gmail.com'
+      },
+      gender: 'male',
+      hobbies: ['cooking']
+    });
+   ```
+* So if we do this, we should see that now our form is pre-populated with some values because we immediately call `setValue()` and of course you can also call this upon the click of a button.
+
+* And as in the template driven approach, you also have `patchValue()` if you only want to update a part of the form, like for example change the hobby values
+   ```js
+   (this.signupForm.get('hobbies') as FormArray).patchValue(['Game_1', 'Game_2']);
+   ```
+
+* Just like template driven approach, in Reactive approach, `patchValue()` and `setValue()` are also available and the same is true for `reset()`, so if we want to reset the form after submitting it, we can simply call `reset()`.
+   ```js
+   onSubmit(): void {
+     console.log('signupForm: ', this.signupForm);
+     this.signupForm.reset();
+   }
+   ```
+
 ***
 
 ### Example
+
+```html
+<div class="container">
+    <div class="row">
+        <div class="col-xs-12 col-sm-10 col-md-8 col-sm-offset-1 col-md-offset-2">
+            <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" #form="ngForm">
+                <div formGroupName="userData">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" formControlName="username" class="form-control">
+                        <span *ngIf="!signupForm.get('userData.username').valid && signupForm.get('userData.username').touched" class="help-block">
+                            <span *ngIf="signupForm.get('userData.username').errors['nameIsForbidden']" class="help-block">Invalid username!</span>
+                            <span *ngIf="signupForm.get('userData.username').errors['required']" class="help-block">Please enter valid username</span>
+                        </span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="text" id="email" [formControlName]="'email'" class="form-control">
+                        <span class="help-block-pending" *ngIf="signupForm.controls.userData.controls.email.pending">Checking Email Validity...</span>
+                        <span *ngIf="!signupForm.get('userData.email').valid && signupForm.get('userData.email').touched && !signupForm.controls.userData.controls.email.pending" class="help-block">Please enter valid email</span>
+                    </div>
+                </div>
+                <!-- <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" formControlName="username" class="form-control">
+                    <span *ngIf="!signupForm.get('username').valid && signupForm.get('username').touched" class="help-block">Please enter valid username</span>
+                </div>
+                <div class="form-group">
+                    <label for="email">email</label>
+                    <input type="text" id="email" [formControlName]="'email'" class="form-control">
+                    <span *ngIf="!signupForm.get('email').valid && signupForm.get('email').touched" class="help-block">Please enter valid email</span>
+                </div> -->
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <div class="radio" *ngFor="let item of genders">
+                        <input type="radio" formControlName="gender" [value]="item">
+                        <label>{{ item }}</label>
+                    </div>
+                </div>
+                <div formArrayName="hobbies">
+                    <h4>Your Hobbies</h4>
+                    <button class="btn btn-default" (click)="onHobby()" type="button">Add Hobby</button>
+                    <div class="form-group" *ngFor="let hobbyControl of controls; let i = index">
+                        <input type="text" class="form-control" [formControlName]="i">
+                    </div>
+                    <span *ngIf="!signupForm.get('hobbies').valid && signupForm.get('hobbies').touched" class="help-block">Please enter your hobbies</span>
+                </div>
+                <button class="btn btn-primary" type="submit" [disabled]="!signupForm.valid">Submit</button>
+            </form>
+        </div>
+    </div>
+</div>      
+```
+```js
+import { Component, OnInit, ViewChild, AfterViewChecked } from '@angular/core';
+import { FormGroup, FormControl, NgForm, Validators, FormArray, AbstractControl } from '@angular/forms';
+import { Observable } from 'rxjs';
+
+@Component({
+  selector: 'app-reactive-forms',
+  templateUrl: './reactive-forms.component.html',
+  styleUrls: ['./reactive-forms.component.css']
+})
+export class ReactiveFormsComponent implements AfterViewChecked, OnInit {
+
+  genders: string[] = ['male', 'female', 'others'];
+  nationalityArray = ['indian', 'american', 'african'];
+  signupForm: FormGroup;
+  @ViewChild('form', {static: false}) formData: NgForm;
+  forbiddenUserNames: string[] = ['Aakash', 'Goplani'];
+
+  constructor() {  }
+
+  ngAfterViewChecked(): void {
+    this.addCheckboxes();
+  }
+
+  ngOnInit() {
+    this.signupForm = new FormGroup({
+      userData: new FormGroup({
+        username: new FormControl(null, [Validators.required, this.forbiddenNames.bind(this)]),
+        email: new FormControl(null, [Validators.required, Validators.email], this.forbiddenEmails)
+      }),
+      gender: new FormControl('male'),
+      /*
+        username: new FormControl(null, Validators.required),
+        email: new FormControl(null, [Validators.required, Validators.email]),
+      */
+      hobbies: new FormArray([])
+    });
+
+    this.signupForm.get('userData.username').valueChanges.subscribe(
+      (value) => {
+        console.log('username value changed: ', value);
+      }
+    );
+
+    this.signupForm.get('userData.email').statusChanges.subscribe(
+      (status) => {
+        console.log('email status changed: ', status);
+      }
+    );
+
+    this.signupForm.setValue({
+      userData: {
+        username: 'Aakash',
+        email: 'test@gmail.com'
+      },
+      gender: 'male',
+      hobbies: ['cooking'],
+      nationality: []
+    });
+
+    (this.signupForm.get('hobbies') as FormArray).patchValue(['Game_1', 'Game_2']);
+  }
+
+  onHobby(): void {
+    const checkboxControl = new FormControl(null, Validators.required);
+    (this.signupForm.get('hobbies') as FormArray).push(checkboxControl);
+  }
+
+  get controls(): AbstractControl[] {
+    return (this.signupForm.get('hobbies') as FormArray).controls;
+  }
+
+  forbiddenNames(control: FormControl): {[s: string]: boolean} {
+    if (this.forbiddenUserNames.indexOf(control.value) !== -1) {
+      // tslint:disable-next-line: object-literal-key-quotes
+      return {'nameIsForbidden': true};
+    }
+    return null;
+  }
+
+  forbiddenEmails(control: FormControl): Promise<any> | Observable<any> {
+    const promise = new Promise<any>((resolve, reject) => {
+      setTimeout(() => {
+        if (control.value === 'goplaniaakash14@gmail.com') {
+          // tslint:disable-next-line: object-literal-key-quotes
+          resolve({'emailIsForbidden': true});
+        } else {
+          resolve(null);
+        }
+      }, 2000);
+    });
+    return promise;
+  }
+
+  onSubmit(): void {
+    console.log('signupForm: ', this.signupForm);
+    console.log('ngForm: ', this.formData);
+    this.signupForm.reset();
+  }
+
+}
+```
+```css
+.container {
+    margin-top: 30px;
+}
+
+.help-block {
+    color: red;
+}
+
+input.ng-invalid.ng-touched {
+    border: 1px solid red;
+}
+
+input.ng-pending {
+    border: 2px solid yellow; 
+}
+.help-block-pending {
+    color: blue;
+}
+
+input[type='radio'] {
+    margin-left: 0;
+}
+
+input[type="checkbox"] {
+    margin-right: 4px;
+}
+```
 
 ***
 
