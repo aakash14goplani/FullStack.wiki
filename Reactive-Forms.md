@@ -183,97 +183,38 @@
 
 ### Array of Form Control
 
-* We covered a lot about the reactive approach,
+**Allowing user to add dynamic input fields**   
 
-there is one other nice feature I want to show you though. Let's add a new area to our form, maybe below
+**Use Case:** When the user clicks the button, I want to dynamically add a control to my form.
 
-the radio buttons here,
+* The new field should be synonym to an array, for this we could use `FormArray`. `FormArray` holds an array of controls, so you pass an array here to initialize it. In this array, you could already initialize some form controls with new FormControl or leave it empty to not have any hobbies at the beginning.
+```js
+this.signupForm = new FormGroup({
+   ...
+   hobbies: new FormArray([])
+});
+```
+```html
+<div formArrayName="hobbies">
+   <h4>Your Hobbies</h4>
+   <button class="btn btn-default" (click)="onHobby()" type="button">Add Hobby</button>
+   <div class="form-group">
+      <!-- replicate this on every button click -->
+      <input type="text" class="form-control">
+   </div>
+</div>
+```
+* Now when we click `onAddHobby()`, I want to add a new hobby to that array. For that I need to access my form and I need to tell TypeScript that this is of type FormArray to not get an error and now I can push a new control on this array, if we would have not casted this, we would get an error.
+   ```js
+   onHobby(): void {
+    const hobbyControl = new FormControl(null, Validators.required);
+    (this.signupForm.get('hobbies') as FormArray).push(hobbyControl);
+   }
+   ```
 
-here I want to add a new div and in this div, I want to allow the user to dynamically add form controls.
+* We've created this with no default value, you could also change this behavior to pass an argument to `onAddHobby()` and then pre-populate it in place of `null`.
 
-Let's say I want to allow the user to add his hobbies, so your hobbies, something like that, then I'll add a
-
-button with some Bootstrap classes button and then maybe btn-default.
-
-Make it of type button, that's important so that this button doesn't accidentally submit the whole form
-
-and here I'll say add hobby.
-
-Now when the user clicks the button, I want to dynamically add a control to my form here and that's actually
-
-super simple to do,
-
-specifically I want to add this control to an array of controls because I might have multiple hobbies.
-
-So I'll add a click listener here, onAddHobby seems like an appropriate name for this
-
-method here
-
-and in there again, I want to add controls. So I'll add the method
-
-in my TypeScript code,
-
-onAddHobby like this
-
-and now I need to add a new control, type of control to my overall form.
-
-I'll name it hobbies because that is what I'll store in there in the end
-
-and as I said, this should be an array because it could be no hobbies or 10 or 100.
-
-So the type here is not FormControl and it is not FormGroup,
-
-instead it's a FormArray,
-
-make sure to import this from @angular/forms as well.
-
-Now a FormArray of course holds an array of controls, so you pass an array here to initialize it. In this array,
-
-you could already initialize some form controls with new FormControl or like I am doing it here,
-
-you leave it empty to not have any hobbies at the beginning.
-
-Now when we click onAddHobby, I want to add a new hobby to that array.
-
-So here, I need to access my form,
-
-now I want to get access to my hobbies array and I can do this by getting hobbies,
-
-it is a control in my overall form in the end
-
-and now I need to tell TypeScript that this is of type FormArray to not get an error,
-
-you rarely have to do this but here we have to explicitly cast this. So by placing a lower than sign,
-
-then FormArray, so the type and then a greater than sign and then placing this in parentheses, we're
-
-telling TypeScript
-
-this part here actually is a FormArray, so everything enclosed in these outer parentheses now is treated
-
-as FormArray,
-
-so now I can push a new control on this array, if we would have not casted this, we would get an error. So
-
-now we can push a new FormControl there but I will outsource this to keep this line short,
-
-so here the control is created and stored in a constant, formControl and the hobby,
-
-well that should be something the user can now enter, so we'll actually create it with no default value.
-
-Of course you could also change this behaviour to pass an argument to onAddHobby and then pre-populate it
-
-with this value.
-
-I want to add a validator though, so this still works because I'm creating a normal FormControl here,
-
-so the required validator seems appropriate because the hobby input should not be empty
-
-and now I can push this control on my array of controls.
-
-With this, we are creating this, we are able to add controls but we won't see it,
-
-we need to synchronize it with our HTML code.
+* We can also add validators. Finally we need to synchronize it with our HTML code.
 
 Therefore on this outer div here, I'll add a directive, formArrayName.
 
