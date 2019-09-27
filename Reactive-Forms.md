@@ -105,7 +105,7 @@
 
 * In the template driven approach, we would simply add `required` attribute to make this field required. In the reactive approach, it doesn't work like this because you're not configuring the form in the template, you're only synchronizing it with the directives `formControlName` and `formGroup`, but you're configuring it in the TypeScript code.
 
-* That is why `FormControl` takes more than one argument in the constructor that allows you to specify some validators. So you can either only pass one validator or multiple validators in Array of Validators.
+* That is why `FormControl` takes more than one argument in the constructor that allows you to specify some validators. So you can either only pass one validator or multiple validators in Array of Validators. Here `validators` is build-in object imported from `@angular/forms` which has couple of most frequently used validators.
    ```js
    this.signupForm = new FormGroup({
       username: new FormControl(null, Validators.required),
@@ -113,30 +113,14 @@
       gender: new FormControl('male')
     });
    ```
-* Here `validators` is build-in object imported from `@angular/forms` which has couple of most frequently used validators.
- 
 * **Note:** Make sure to not call it, to not execute it, (i.e. `Validators.required()`) because you don't want to execute this method, it is a static method made available by validators, you only want to pass the reference to this method. Angular will execute the method whenever it detects that the input of this `FormControl` changed, it just needs to have a reference on what it should execute at this point of time.
 ***
 
 ### Getting access to controls
 
-* So in the last lectures, we added validation,
+* As in a template driven approach, we can now use this form status to display helper/error messages but it works a bit differently because we access the controls differently.
 
-now as in a template driven approach, we can now use this form status to display messages
-
-but it works a bit differently because we access the controls differently.
-
-Let's say we want to display a message below the input here for the username
-
-if that is incorrect.
-
-So I'll add a span with a class of help-block again, the Bootstrap class and I'll say please enter a
-
-valid username, like this.
-
-Now in the template driven approach, we would place username on this and I say NgModel to get
-
-the reference. This doesn't work here because again, this is not set up via NgModel,
+* In the template driven approach, we would use `NgModel` to get the reference., but this doesn't work here because form is not set up via `NgModel`.
 
 this is not registered via NgModel but it's still very easy.
 
