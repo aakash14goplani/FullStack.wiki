@@ -257,6 +257,412 @@ This adjustment is required due to the way TS works and Angular parses your temp
 
 ### Custom Validators
 
+* So in the last lectures, we learned a lot about the creation and configuration and usage of our own forms.
+
+Now let's use another cool feature we can easily implement when using the reactive approach, adding our
+
+own validators.
+
+Thus far, we always used the built-in ones and to be honest, with all the built-in ones,
+
+you should be able to cover most of your use cases
+
+but let's say we have some usernames we don't want to allow the user to use.
+
+In this case, I will go to my TypeScript file and here I'll add a new property, forbiddenUsernames
+
+for example and in this array,
+
+I'll add Chris and Anna as forbiddenUsernames if written like this.
+
+So now I want to create my own validator which checks whether the username the user entered is one of the
+
+two usernames it specified here,
+
+now a new validator can be added pretty easily.
+
+A validator in the end is just a function which gets executed by Angular automatically when it checks the
+
+validity of the FormControl and it checks that validity
+
+whenever you change that control.
+
+So a validator is just a function,
+
+let's name it forbiddenNames.
+
+Now a validator to work correctly needs to receive an argument which is the control it should check,
+
+so this will be of type FormControl, a validator also needs to return something for Angular to be
+
+able to handle the return value correctly.
+
+This something should be a Javascript object
+
+and now the following notation might look strange,
+
+it should have any key which can be interpreted as a string and this is just TypeScript syntax for saying hey
+
+we want to have a key-value pair where the key again can be interpreted as a string which is true for
+
+a key in an object in general.
+
+More importantly, the value of that key-value pair,
+
+that should be a boolean.
+
+So this function here should return something like let's say an object where we have name is forbidden,
+
+this would be the key name which is interpreted as a string and it could be true.
+
+So this is what this function should return in the end
+
+for example, the message itself, the key name is up to us and therefore we can now add the logic in this
+
+function. In our case here, I want to check if the value of the control is part of this
+
+forbiddenUsernames array.
+
+So I want to check if this forbiddenUsernames indexOf,
+
+so if it contains a certain element and the element is the value of our control we pass here, the control
+
+we're checking. If this is the case, I want to return an object
+
+where I say name is forbidden,
+
+any short error code you want, is true.
+
+Now in the other case,
+
+I want to return null
+
+and now this is important,
+
+if validation is successful, you have to pass nothing or null,
+
+you should not pass this object with false.
+
+This might sound counter-intuitive but that's just how it works,
+
+it should be null
+
+or you simply omit the return statement.
+
+This is how you tell Angular that the FormControl is valid.
+
+Well then this is all, we created our own form validator, our own validator here.
+
+Important, it receives the control and it returns this object with an error code and then true
+
+for example if it is invalid.
+
+So now to add this, I'll go to my username and actually we now want to assign an array of validators,
+
+so I'll change this appropriately and I will now add a reference to my forbiddenNames function again.
+
+Don't execute it,
+
+only pass a reference
+
+and now if we save this, we get an error.
+
+Now this can be a tough one to spot, what's going wrong here?
+
+This error has something to do with the way Javascript handles this. In forbiddenNames,
+
+I'm accessing this here.
+
+Now this might look all right because I'm in this class and I access this forbiddenUsernames
+
+but think about who is calling these forbiddenNames.
+
+We're not calling it from inside this class, Angular will call it when it checks the validity,
+
+at this point of time, this will not refer to our class here.
+
+So to fix this, I actually need to bind this, the good old Javascript trick to make sure that this refers
+
+to what we want it to refer to.
+
+So with this in place, if we now let this recompile,
+
+the error is gone.
+
+Let's now check the validity of this input
+
+here, it is invalid
+
+but if I enter test here, it stays invalid.
+
+The reason for this is that right now I'm checking
+
+if control value is part of this array, this will return -1
+
+if it is not part, well -1 is interpreted as true though.
+
+So we need to check if this is not equal to -1.
+
+So if this is not equal to -1, that means we did find it,
+
+that means it is invalid.
+
+So now with this in place, if we go back, inspect this again and type test here, you see it becomes valid,
+
+if I type Anna here, it becomes invalid,
+
+so our own validation here is working fine. Now
+
+in the next lecture, I will have a look at this strange error code and how we can use that.
+
+#### Error Codes
+
+* In the last lecture, we added our own validator and we saw this strange error code, let's see what it
+
+is up with this error code.
+
+So right now, this form is invalid,
+
+this field is invalid and the overall form is invalid,
+
+I can still submit it though because I haven't disabled the button.
+
+So if we have a look at this,
+
+we see the errors property on our form,
+
+if we open this, it's null though.
+
+The interesting part is if we have a look at our controls here,
+
+for example the userData and then there on the controls, the username, here if we have a look at the errors,
+
+you see the name is forbidden
+
+true key-value pair.
+
+So this is where Angular actually adds the error codes on the individual controls on the errors object,
+
+so we could take advantage of this by going back to the HTML code and finetuning this error message.
+
+Let's say we want to say the username is required if the field is empty
+
+and we want to say this is an invalid username if it is invalid.
+
+So we could say this field is required here, our current check will not suffice though because here we
+
+only check if it's valid in general,
+
+so here we could simply wrap another span in there
+
+and check if
+
+signupForm get userData username errors,
+
+if this has the name is forbidden error. If it does have this, I want to say this name is invalid.
+
+I'll also add another span
+
+and here we need to find out what the actual message is
+
+if the field is required, so I'll enter the text here for now but then we need to check what the error
+
+message would be.
+
+So let's quickly submit this form here and check on our controls, userData and there on the controls,
+
+the username
+
+and there again, the errors, we see here the code will just be required,
+
+so we can now check if it contains the required error.
+
+With that in place,
+
+if I now click in here and out of there, we see the field is required,
+
+if I type Anna in there, we see the name is invalid
+
+and if we type something valid, we don't see anything.
+
+So this is how we can use these error codes
+
+and of course you could also use ngSwitch here or any other set up.
+
+The key thing is to understand that these error codes can be used to show the right error messages
+
+and of course you can come up with even more complex set ups where you have TypeScript objects in your
+
+TypeScript code where you map error codes to specific messages and dynamically output that here.
+
+This is the basic example, the basic way of using these codes.
+
+#### Async Validator
+
+In the last lecture we saw how we can use these error codes and we also saw that we can add our own
+
+validator,
+
+we checked if the name is invalid, the username but typically, you might need to reach out to a web server
+
+to check this.
+
+That however is an asynchronous operation because the response is not coming back instantly,
+
+instead it just takes a couple of seconds.
+
+So we also kind of need asynchronous validators which are able to wait for a response before
+
+returning true or false,
+
+is it valid or not,
+
+turns out we can create such asynchronous validators. So let's create one here in the app component,
+
+I'll name it
+
+forbiddenEmails, this asynchronous validator also takes the control as an argument.
+
+Now we also need to return something here but this will not be an object with an error code and a boolean,
+
+instead this will be a promise which wraps anything or an observable which wraps anything. For the observable,
+
+you need to import it from rxjs/observable
+
+and these are of course two constructs which handle asynchronous data, that's exactly what this validator
+
+is about.
+
+So here, I now want to create a promise in this validator, a new promise it will be which returns us anything
+
+and as all promises, this receives a function with resolve and reject as arguments we can execute in that
+
+function
+
+and in that function, I now want to set a timeout, after one and a half seconds I one to return a response
+
+to simulate the fact that we have an asynchronous task like reaching out to a server.
+
+So this will be the function which gets executed after one and a half seconds, this anonymous function
+
+here and here I will simply check if control value equals test@test.com.
+
+Of course you could also check if it's part of an array,
+
+I will simply check for this single e-mail address.
+
+If this is the case, validation failed and as in the synchronous validator case, this is when I will return
+
+an object with a key-value pair with this error code.
+
+Here of course since we are in a promise, I don't return, I resolve
+
+and again I resolve this object where I say emailIsForbidden, like this,
+
+set this to true
+
+and if we pass this check here,
+
+so in the else case that we have a valid input, that we have a valid e-mail address, I will simply
+
+resolve null.
+
+Now of course, we need to return this promise in the end.
+
+So with this, we set up our asynchronous validator,
+
+now we can add it, let's add it to the e-mail and here you don't add it in this array of normal validators,
+
+instead we use the third argument we can pass to FormControl,
+
+this is an asynchronous validator or an array of such validators, just like the normal validators but reserved
+
+for the asynchronous ones.
+
+So here I will use my forbiddenEmails validator,
+
+again don't execute it, simply pass the reference and you need to bind this if you plan on using this in
+
+there,
+
+I don't so I don't need to do it here,
+
+now let's check if it works. If we compile this and we inspect the e-mail,
+
+it's invalid, if I enter something here,
+
+you see it stays invalid, if I enter test2, closely watch ngInvalid.
+
+Did you see that? It changed to ngPending
+
+because it was evaluating the input, then it changed to ngValid.
+
+Now if I remove the two and therefore I will enter an invalid e-mail address because that's the one we're
+
+checking for, it again switches to pending and then to invalid.
+
+So this is now how the asynchronous validator works
+
+and of course this would work with code where you reach out to the web for example and we correctly
+
+therefore of course see our error message.
+
+So these are asynchronous validators, really easy to add when using the reactive approach as you saw.
+
+#### Status Change
+
+* We're almost done with this section,
+
+we worked a lot with reactive forms now and in the last lecture, at the end of it with the asynchronous
+
+validator, you saw that the status of this input switched from invalid to pending to valid for example.
+
+There actually is a form state you can track
+
+in general, I'll do this here in ngOnInit. On my signupForm
+
+and on each control of this form, so on get any control too, you have two observables you can listen to,
+
+statusChanges
+
+and valueChanges.
+
+So let's listen to valueChanges.
+
+As mentioned, this is an observable so we can subscribe to it
+
+and as the first argument we passed a callback which is executed when new data arrives, so this will
+
+be the value because we're listening to valueChanges and we can log the value here.
+
+So if we do this, have a look at our form, if I type something here, you see with every keystroke,
+
+the object here is printed, the value of the form actually. This make sense because the valueChanges
+
+fired whenever we change something about the form,
+
+so whenever we type into any input.
+
+So this is valueChanges
+
+and again you can also call this on an individual form control. I'm going to copy this and then comment it
+
+out because we also have statusChanges.
+
+So here, we receive the status
+
+now, let's view this. Here
+
+if I type something, you see invalid because the form is invalid.
+
+If I type something in here where we have an asynchronous validator, you'll see it switched to pending
+
+and then after 1 and a half seconds, to valid. So statusChanges and valueChanges, two nice hooks, observables
+
+you can listen to or you can subscribe to if you really want to closely watch what happens in your form
+
+or again on an individual control and want to react to that.
+
 ***
 
 ### Setting and Patching form values
