@@ -9,7 +9,7 @@
 ### [Routing](Routing-&-Navigation)
 ### [Observables](Observables)
 ### [Forms](Angular-Forms)
-### [Pipes]()
+### [Pipes](Angular-Pipes)
 ### [HTTP]()
 ### [Authentication]()
 ### [Optimizations and NgModules]()
