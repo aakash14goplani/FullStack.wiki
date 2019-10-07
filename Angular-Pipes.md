@@ -168,7 +168,7 @@ Topics Covered:
 
 * With this in place, we apply it here in the `ngFor` loop. And this might sound strange because before we only used it in string interpolation but keep in mind that pipes transform your output and an `ngFor` loop is simply part of your output.
    ```js
-   <li class="list-group-item" *ngFor="let server of servers | filter: filterInput: 'status'" [ngClass]="getStatusClasses(server)">
+   <li class="list-group-item" *ngFor="let server of servers | filter: filterInput: 'status'">
       <span class="badge">{{ server.status }}</span>
       <strong>{{ server.name | camelcase: true }}</strong> | 
       {{ server.instanceType | uppercase }} | 
