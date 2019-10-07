@@ -1,12 +1,12 @@
 Topics Covered:   
-[Introduction]()   
-[Using Pipes]()   
-[Passing parameters to Pipes]()   
-[Chaining multiple Pipes]()   
-[Custom Pipes]()   
-[Passing parameters to Custom Pipes]()   
-[Filters]()   
-[Pure and Async Pipes]()   
+[Introduction](#introduction)   
+[Using Pipes](#using-pipes)   
+[Passing parameters to Pipes](#passing-parameters-to-pipes)   
+[Chaining multiple Pipes](#chaining-multiple-pipes)   
+[Custom Pipes](#custom-pipes)   
+[Passing parameters to Custom Pipes](#passing-parameters-to-custom-pipes)   
+[Filters](#filters)   
+[Pure and Async Pipes](#pure-and-async-pipes)   
 
 ### Introduction
 
