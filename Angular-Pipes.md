@@ -28,121 +28,26 @@ Topics Covered:
 
 ### Passing parameters to Pipes
 
-In the last video, we added a couple of pipes, the uppercase pipe to transform the instance type and the
+* We can add a parameter to configure the pipe by adding a colon and this is the case for any pipe, you configure it, you pass a parameter to it by adding a colon.
 
-date type to transform the type
+* E.g. the date pipe can take a parameter and we simply add it after colon: `{{ server.started | date: 'dd MMMM, yyyy' }}`
 
-but as I mentioned at the end of the last video, it would be nice if we could configure a pipe because
-
-this layout here, this way of displaying the date might not be the layout, the format of the data you
-
-want to output. So it would be nice if we could parameterize a pipe
-
-and we can. For example on the date here, we can add a parameter to configure the pipe by adding a
-
-colon
-
-and this is the case for any pipe, you configure it, you pass a parameter to it by adding a colon,
-
-of course the pipe needs to be able to handle a parameter
-
-and again I will come back to where to find out how these pipes work or what the built-in pipes do,
-
-how they can be configured in a second. The date pipe can take a parameter and we simply add it
-
-after this colon.
-
-Now the date pipe expects to receive a string parameter,
-
-so let's pass a string and there, you basically set up the date.
-
-I'll come back to the options you have in a second,
-
-now for the moment let's just enter fullDate, camel case,
-
-so a capital D.
-
-Let's save this and go back to our application and you see, now we get a better formatted date.
-
-Now might still not be what you want but again I will come back to other options in a second,
-
-it is what I like to see here and this is how easy you can parameterize a pipe. You can pass parameters
-
-by simply adding a colon and then the parameter. As a side note, if you would have multiple parameters
-
-here, you simply separate them with additional colons.
-
-So the date pipe doesn't take an additional parameter but if it would, you could pass it by adding another
-
-colon and then the second parameter.
-
-Now with this basic functionality set, let's have a look at where you can learn more about the built-in
-
-pipes and how you can configure them.
-
-Let's dive into this in the next lecture.
+* If you would have multiple parameters, you simply separate them with additional colons. `{{ property | pipe_name: param_1: param_2: param_n }}`
 
 ***
 
 ### Chaining multiple Pipes
 
-Now with our pipes being added and parameterized, it's also important to know that you can combine pipes
+* Now with our pipes being added and parameterized, it's also important to know that you can combine pipes in Angular. You can simply chain pipes by adding a pipe symbol after a pipe. e.g. `{{ server.started | date: 'dd MMMM, yyyy' | lowercase }}`
 
-in Angular.
+* Now the order might be important, generally it will be parsed from left to right.
+   * `server.started` property gets into this pipe.
+   * the date pipe gets applied to our `server.started` property output.
+   * the lowercase pipe then gets applied to the result of this operation
 
-So far, we only use pipes on their own, so we added the date pipe to our server started output here
+* Now if I switch positions here and put the lowercase pipe first and then parse the date, we will get an error that this argument here is not correct for the lowercase pipe, it doesn't know how to parse it because it is a date and not a string!
 
-and we added the uppercase pipe to the instance type.
-
-Now what if we wanted to yes, format the date like this
-
-but then for some reason, also make it all uppercase?
-
-Now you can simply chain pipes by adding a pipe symbol after a pipe, so we could add uppercase here.
-
-Now the order might be important,
-
-generally it will be parsed from left to right.
-
-So server started gets into this pipe here,
-
-so the date pipe gets applied to our server started property output here, to the string interpolation.
-
-The uppercase pipe then gets applied to the result of this operation
-
-and I can show this if I save it like this,
-
-you see that the date indeed is uppercase.
-
-Now if I switch positions here and put the uppercase pipe first and then parse the date, you see we get
-
-an error
-
-and if we open up the console and view this error, you see that this argument here is not correct
-
-for the uppercase pipe,
-
-it doesn't know how to parse it because it is a date and not a string
-
-and there are elements which can't be turned into uppercase.
-
-So this is why it's important to watch the order,
-
-you should apply the pipes in the order you want to transform your input. So transforming the date into
-
-something which can be parsed first is absolutely fine
-
-and as you will see, will work correctly, you see it here but the other way around wouldn't work in this
-
-example.
-
-So again always keep this order in mind, from left to right,
-
-this is how it gets executed and how pipes get applied. With that out of the way,
-
-let's create our own pipe in case there is some functionality we need which is not available in one
-
-of the built-in pipes.
+* So this is why it's important to watch the order, you should apply the pipes in the order you want to transform your input. **Keep this order in mind, from left to right, this is how it gets executed and how pipes get applied**.
 
 ***
 
