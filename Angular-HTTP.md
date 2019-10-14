@@ -1,6 +1,6 @@
 Topics Covered:
-#### [Sending POST Request](#sending-post-request)
-#### [GET Request](#get-request)
+[Sending POST Request](#sending-post-request)   
+[GET Request](#get-request)   
 
 ### Sending POST Request
 
