@@ -1,1 +1,47 @@
-Topics Covered
+Topics Covered:
+#### [Sending POST Request](#sending-post-request)
+#### [GET Request](#get-request)
+
+### Sending POST Request
+
+* In the `app.module` file, add a new core Angular module `HttpClientModule` which is found in `@angular/common/http`.
+   ```js
+   imports: [
+     BrowserModule,
+     FormsModule,
+     ReactiveFormsModule,
+     AppRoutingModule,
+     HttpClientModule
+   ],
+   ```
+* This now unlocks the HTTP client and with that, we can now start sending requests in our app component here.
+
+* Now inject our `HttpClient` in the component where you want to POST the request,
+   ```js
+   constructor(private http: HttpClient) {}
+   ```
+* We can use that injected HTTP service that offers couple of methods: GET, POST, PUT and DELETE
+
+* We can call POST method the API endpoint and data that needs to be send:
+   ```js
+   this.http
+      .post<{name: string}>('https://angular-practice-166c4.firebaseio.com/posts.json', postData)
+   ```
+* Note: **it is important to keep in mind that you never communicate directly with a database from inside your Angular app.** You always connect with an API hosted in backend which in turns communicate with database.
+
+* You normally send JSON data when interacting with a RESTful API and actually, that will happen here as well, the Angular `HttpClient` will take our JavaScript object and automatically convert it to JSON data.
+
+* If you try to submit the request here, it won't work. Angular heavily uses observable. HTTP requests are also managed via observable, so we have to `subscribe` to them to get informed about the response and to handle errors and so on.
+   ```js
+   this.http
+      .post<{name: string}>('https://angular-practice-166c4.firebaseio.com/posts.json', postData)
+      .subscribe(responseData => {
+        console.log(responseData);
+      });
+   ```
+
+* Let's have a look at the network tab, we actually see two requests send to the post endpoint. Now that's just a characteristic of browsers when sending post requests. 
+   * The first one is of type options, that will first of all check whether the post request is allowed to be sent and if that gets a success response, it will send the actual request 
+   * The second one is the actual request which will be send/cancelled based on response of first request
+
+### GET Request
