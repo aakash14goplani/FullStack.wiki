@@ -45,3 +45,22 @@ Topics Covered:
    * The second one is the actual request which will be send/cancelled based on response of first request
 
 ### GET Request
+
+* We will use GET method to fetch data from API. We need just one argument which is URI of endpoint.
+   ```js
+   this.http
+      .get<{[key: string]: Post}>('https://angular-practice-166c4.firebaseio.com/posts.json')
+   ```
+
+* All four methods of HTTP are generic, you can specify them what type of data is to be send/fetched. In example above, we receive data in key-value pair where key is of type string and value is of type Object (here POST is not the POST method but a custom obj. with name and id property).
+
+* Like POST request, you need to subscribe to this request else it won't work
+   ```js
+   this.http
+      .get<{[key: string]: Post}>('https://angular-practice-166c4.firebaseio.com/posts.json')
+      .subscribe(posts => {
+        console.log('data: ', posts);
+      });
+   ```
+
+###
