@@ -4,6 +4,7 @@ Topics Covered:
 [Transforming Output](#transforming-output)   
 [Creating a Loading Spinner](#creating-a-loading-spinner)   
 [Using service for HTTP Request](#using-service-for-http-request)   
+[DELETE Request](#delete-request)
 
 ### Sending POST Request
 
@@ -131,3 +132,16 @@ Topics Covered:
 
 * So services are the parts in your Angular application that do the heavy lifting work and your components are relatively lean and are mostly concerned with template related work.
 
+* We have two ways to process response data that is fetched from service
+
+   1. The first alternative is that we use a `subject` in the service where we `next(responseData)` our response data when we got them and we subscribe to that subject in the component. This scenario would be perfect if we have multiple components interested in the response data.
+
+   2. The second alternative is to simply return the result of our request (e.g. result from `get()`method) and that would be our observable. So I don't want to subscribe here in service, instead I only return the prepared observable here from service I have to subscribe in the app component. 
+
+* So now we moved the result handling into the component but the more heavy lifting, the part detached from the template and from the UI which is the sending of the request and the transformation of the data, that now lives in the service. 
+
+* This is a best practice when working with Angular and HTTP requests - **Move the part that is related to your template,  into the component and be informed about the result of your HTTP request by subscribing in the component but move the rest into the service and simply return the observable there so that you set up everything in the service but you can subscribe in the component**. 
+
+* If your component doesn't care about the response and about whether the request is done or not, then there is no reason to subscribe in the component, then you can just subscribe in the service. But if it does care about the response and the response status, then having that service component split is great.
+
+### DELETE Request
