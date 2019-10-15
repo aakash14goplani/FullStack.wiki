@@ -145,3 +145,20 @@ Topics Covered:
 * If your component doesn't care about the response and about whether the request is done or not, then there is no reason to subscribe in the component, then you can just subscribe in the service. But if it does care about the response and the response status, then having that service component split is great.
 
 ### DELETE Request
+
+* This method requires a URL to which it should send the request:
+   ```js
+   this.http
+   .delete('https://angular-practice-166c4.firebaseio.com/posts.json')
+   .subscribe(responseData => {...});
+   ```
+   OR
+   ```js
+   return this.http
+   .delete('https://angular-practice-166c4.firebaseio.com/posts.json');
+   
+   // IN COMPONENT
+   deleteServiceMethod().subscribe(responseData => {...});
+   ```
+
+* Now if I want to be informed about that deletion process in the component, I will return my observable and I will not subscribe here in the service but instead now in the app component. Else we can simply subscribe that in service.
