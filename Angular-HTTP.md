@@ -1,6 +1,7 @@
 Topics Covered:   
 [Sending POST Request](#sending-post-request)   
 [GET Request](#get-request)   
+[Transforming Output](#transforming-output)   
 
 ### Sending POST Request
 
@@ -63,4 +64,33 @@ Topics Covered:
       });
    ```
 
-###
+### Transforming Output
+
+* Transforming data would generally not be a problem but it is a good practice to use observable operators because it simply allows us to write cleaner code with different steps we funnel our data through that can easily be swapped or adjusted, so that you have a lean subscribe function here and have other steps that focus on other parts. 
+
+* Before we `subscribe()`, we can call `pipe()` because `pipe()` allows you to funnel your observable data through multiple operators before they reach the `subscribe()` method.
+
+* We can use `map()` operator that allows us to get some data and return new data which is then automatically re-wrapped into an observable so that we can still subscribe to it, if it would not be wrapped into an observable again, we could not subscribe.
+
+* Here the idea is that we return an array of posts instead of an object:
+   ```js
+   this.http
+      .get<{[key: string]: Post}>('https://angular-practice-166c4.firebaseio.com/posts.json')
+      .pipe(
+        map(responseData => {
+          console.log('data: ', responseData); //object
+          const postArray: Post[] = [];
+          for (const key in responseData) {
+            if (responseData.hasOwnProperty(key)) {
+              postArray.push({ id: key, ...responseData[key] });
+            }
+          }
+          return postArray;
+        })
+      )
+      .subscribe(posts => {
+      console.log('data: ', posts); //array
+   });
+   ```
+
+### 
