@@ -75,20 +75,20 @@ Topics Covered:
 * Here the idea is that we return an array of posts instead of an object:
    ```js
    this.http
-      .get<{[key: string]: Post}>('https://angular-practice-166c4.firebaseio.com/posts.json')
-      .pipe(
-        map(responseData => {
-          console.log('data: ', responseData); //object
-          const postArray: Post[] = [];
-          for (const key in responseData) {
-            if (responseData.hasOwnProperty(key)) {
-              postArray.push({ id: key, ...responseData[key] });
-            }
-          }
-          return postArray;
-        })
-      )
-      .subscribe(posts => {
+   .get<{[key: string]: Post}>('https://angular-practice-166c4.firebaseio.com/posts.json')
+   .pipe(
+     map(responseData => {
+       console.log('data: ', responseData); //object
+       const postArray: Post[] = [];
+       for (const key in responseData) {
+         if (responseData.hasOwnProperty(key)) {
+           postArray.push({ id: key, ...responseData[key] });
+         }
+       }
+       return postArray;
+     })
+   )
+   .subscribe(posts => {
       console.log('data: ', posts); //array
    });
    ```
