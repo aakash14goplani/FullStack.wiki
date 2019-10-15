@@ -124,3 +124,10 @@ Topics Covered:
    ```
 
 ### Using service for HTTP Request
+
+* In bigger applications, we already have a quite big component with a lot of code that is only indirectly related to the user interface.
+
+* Of course, we want to send a request when a button is clicked then we want to display that response data but for example, transforming the result, transforming the data, we can do it here, it's not inherently bad but it is a nice practice to outsource that into services.
+
+* So services are the parts in your Angular application that do the heavy lifting work and your components are relatively lean and are mostly concerned with template related work.
+
