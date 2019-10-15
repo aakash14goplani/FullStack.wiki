@@ -2,6 +2,8 @@ Topics Covered:
 [Sending POST Request](#sending-post-request)   
 [GET Request](#get-request)   
 [Transforming Output](#transforming-output)   
+[Creating a Loading Spinner](#creating-a-loading-spinner)   
+[Using service for HTTP Request](#using-service-for-http-request)   
 
 ### Sending POST Request
 
@@ -93,4 +95,32 @@ Topics Covered:
    });
    ```
 
-### 
+### Creating a Loading Spinner
+
+* Create a property `isLoading` which initially is `false` i.e data fetching from service is off and as soon as we start fetching data from service, set it to `true`. We could have other logic running parallel which will keep track of this property which if set to `true` will display some loading message and as soon it switches to `false`, loading message will be overridden by actual response data.
+   ```js
+   loadedPosts: Post[] = []; // array to store and display data
+   isFetching: boolean = false;
+
+   fetchRequest() {
+      this.http
+      .get<{[key: string]: Post}>('https://angular-practice-166c4.firebaseio.com/posts.json')
+      .pipe(
+        map(responseData => {
+          this.isFetching = true; // message is loading, show loading message
+          ...
+         })
+      )
+      .subscribe(posts => {
+        this.isFetching = false; // message loaded successfully, show response data
+        this.loadedPosts = posts; // store response in array, loop this in template
+      },
+      error => {
+        this.errorMessage = error.message;
+        this.isFetching = false; // message loaded unsuccessfully, show error data
+        console.log('GET Error: ', this.errorMessage);
+      });
+   }
+   ```
+
+### Using service for HTTP Request
