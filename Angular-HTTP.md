@@ -322,6 +322,25 @@
  
 ### Adding Query Params
 
+* You set parameters by adding the `params` key here in that same config object where you added `headers` and you set `params` equal to `new HttpParams()`. Just as HTTP headers, you import `HttpParams` from `@angular/common/http`. 
+   ```js
+   return this.http
+   .get<{[key: string]: Post}>('https://angular-practice-166c4.firebaseio.com/posts.json', {
+      params: new HttpParams().set('print', 'pretty').set('custom-param', 'aakash')
+      /* same as: https://angular-practice-166c4.firebaseio.com/posts.json?print=pretty&custom-param=aakash */
+   });
+   OR
+   let searchParams = new HttpParams();
+   searchParams = searchParams.append('print', 'pretty');
+   searchParams = searchParams.append('custom-param', 'aakash');
+   return this.http
+   .get<{[key: string]: Post}>('https://angular-practice-166c4.firebaseio.com/posts.json', {
+      params: searchParams
+      /* same as: https://angular-practice-166c4.firebaseio.com/posts.json?print=pretty&custom-param=aakash */
+   });
+   ```
+* Important, `searchParams`, this object is immutable, so you actually need to append the results using `append()` method.
+
 ***
 
 ### Response Types
