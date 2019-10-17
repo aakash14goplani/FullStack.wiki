@@ -327,17 +327,19 @@
    return this.http
    .get<{[key: string]: Post}>('https://angular-practice-166c4.firebaseio.com/posts.json', {
       params: new HttpParams().set('print', 'pretty').set('custom-param', 'aakash')
-      /* same as: https://angular-practice-166c4.firebaseio.com/posts.json?print=pretty&custom-param=aakash */
    });
+   /* same as: https://angular-practice-166c4.firebaseio.com/posts.json?print=pretty&custom-param=aakash */
+   ```
    OR
+   ```js
    let searchParams = new HttpParams();
    searchParams = searchParams.append('print', 'pretty');
    searchParams = searchParams.append('custom-param', 'aakash');
    return this.http
    .get<{[key: string]: Post}>('https://angular-practice-166c4.firebaseio.com/posts.json', {
       params: searchParams
-      /* same as: https://angular-practice-166c4.firebaseio.com/posts.json?print=pretty&custom-param=aakash */
    });
+   /* same as: https://angular-practice-166c4.firebaseio.com/posts.json?print=pretty&custom-param=aakash */
    ```
 * Important, `searchParams`, this object is immutable, so you actually need to append the results using `append()` method.
 
@@ -345,22 +347,491 @@
 
 ### Response Types
 
+* There can be scenarios where you need access to the entire response object and not just to the extracted body data, sometimes you need to find out which status code was attached or you need some response headers and in such cases, you can change the way the Angular `HttpClient` parses that response and you can basically tell Angular, "hey, please don't give me the unpacked, the extracted response data you found in the body, give me the full response instead" 
+
+* One such example is the `observe` that takes a couple of values (`body`, `response`, `events` etc.)
+   * the default and `body` means that you get that response data extracted and converted to a JavaScript object automatically.
+   * `response` option gets back the full HTTP response object.
+      ```js
+      this.http
+      .post<{name: string}>('https://angular-practice-166c4.firebaseio.com/posts.json',
+        post, {
+          headers: new HttpHeaders({ 'Custom-Header': 'Aakash', 'Access-Control-Allow-Origin': '*'}),
+          observe: 'response'
+      })
+      ```
+   *  With observe set to `events`, it gives you very granular control over how you update the UI and in which phase your request currently is!
+
+* **Working with events**
+
+* Let's simply have a look at this events thing by using one other operator which we can chain in here and we import that from `rxjs/operators` and that's the `tab()` operator and that simply allows us to execute some code without altering the response, so that we basically just can do something with the response but not disturb our subscribe function and the functions we passed as arguments to subscribe.
+
+   ```js
+   return this.http
+   .delete('https://angular-practice-166c4.firebaseio.com/posts.json',
+   {
+      observe: 'events',
+      responseType: 'text'
+   }).pipe(
+      tap(events => {
+        console.log('Events from delete request: ', events);
+        if (events.type === HttpEventType.Response) {
+          console.log('tap response: ', events.body);
+        }
+        if (events.type === HttpEventType.Sent) {
+          // update UI
+        }
+      })
+   );
+   ```
+
+* If we console log events, we get two outputs - the first one logs an empty object or an almost empty object where we have type 0 and the second one is the HTTP response object. In the end, you have different type of events and they are encoded with numbers.
+
+* However here in code, you don't have to use these numbers, you have a more convenient way. We can check event type and compare this to `HttpEventType` which is an `enum` you can import from `@angular/common/http`. 
+
+* More on this [topic](https://angular.io/api/common/http/HttpEventType)
+
 ***
 
 ### Changing Response Body
+
+* You can not only configure the observe mode here, you can also configure the response type. The default is JSON. You could however configure response type to be text or blob etc.
+   ```js
+   return this.http
+   .get<{[key: string]: Post}>('https://angular-practice-166c4.firebaseio.com/posts.json', {
+      responseType: 'json',
+      params: new HttpParams().set('print', 'pretty').set('custom-param', 'aakash')
+   })
+   ```
 
 ***
 
 ### Interceptors
 
+* We're nearing the end but I won't leave this module without touching on one very important and very
+
+useful concept or feature that is also supported by the Angular HttpClient
+
+and that would be interceptors.
+
+Now what our interceptors?
+
+We're sending our HTTP requests here and whenever we want to configure something like search params,
+
+we're doing this on a per request basis
+
+and oftentimes, this is the way it should be because every request might need different headers.
+
+But let's imagine we want to attach this custom header to all our outgoing requests and a more realistic
+
+scenario would be that you want to authenticate your user and you need to add a certain param or a certain
+
+header to every outgoing request therefore
+
+so that the back-end can read that, you don't want to manually configure every request because that is
+
+very cumbersome and for that, you can add interceptors.
+
+Now how do interceptors work though? Let's create a new interceptor by adding a new file and I will
+
+name this the auth interceptor because I kind of want to simulate that we there attach some header to every
+
+request that is required for authentication on our back-end.
+
+Of course, we're not really using authorization here but that's just an example.
+
+So here, I will add a file and I'll name it auth-interceptor.ts or auth-interceptor.service
+
+because it actually is basically an Angular service
+
+and in there, you create such an interceptor by exporting a class and you give that a name which probably
+
+should be auth interceptor service,
+
+you can name it however you want but I will keep that general file naming convention which we also used
+
+in the rest of the course and this will implement a certain interface and that is the HttpInterceptor
+
+interface, which you need to import from @angular/common/http.
+
+Now this interface forces us to add a intercept method and that intercept method here will actually
+
+get two arguments and that will get that automatically by Angular when it applies our interceptor and
+
+I'll show you how to apply it in just a second.
+
+So here, we get two arguments and the first one is a request object, which is of type HTTP request
+
+which you need to import from @angular/common/http as well.
+
+This is a generic type, a generic object, so you can use the angled brackets to basically inform Angular
+
+about the kind of data this request will yield
+
+and I want to write a generic interceptor here, so I will use any because this will work for any data
+
+that might be retrieved by a request and you have a second argument which is passed to intercept and
+
+that is typically called next,
+
+you could of course rename these arguments but the first one is a request object,
+
+so req makes sense and this is a function which will forward the request because the interceptor will
+
+basically run code before your request leaves your app, so before it really is sent and right before the
+
+response is forwarded to subscribe,
+
+so it steps into that request flow and next is a function you need to call to let the request continue
+
+its journey but more on that in a second too.
+
+Next is of type HttpHandler which also needs to be imported from @angular/common/http.
+
+Now this intercept method now allows us to run code, that as I just mentioned, will run right before
+
+the request leaves our application.
+
+So for example here, we could for now just log request is on its way and thereafter we should return
+
+the result that next yields us. Next
+
+as I mentioned is a function or actually an object but an object with an important method that will
+
+allow us to let the request continue its journey, to be precise
+
+that's the handle method which you have to call to which you should pass that request object and by
+
+calling this, you let the request continue and you should actually return the result to really let it
+
+continue.
+
+So that is the setup you need to use to have some code that is run right before the request leaves the
+
+app and to still let the request leave the app.
+
+If you don't return next handle and pass the request, then the request will not continue and therefore
+
+your app will basically break,
+
+you definitely have to return this here.
+
+Now with that, we have to provide that service and we have to provide this in a special way.
+
+So let's go to the app module and in there, add a new element to the providers array and that should
+
+be a Javascript object now and not the name of that service where you have three keys -
+
+the first key is the provide key and there, you have to use HTTP_INTERCEPTORS, all capital cases,
+
+that is a type that is imported from @angular/common/http. So import that from this package
+
+and use it here as a value for provide.
+
+This is the token by which this injection can later be identified by Angular, so it will basically
+
+know that all the classes you provide on that token,
+
+so by using that identifier, should be treated as HTTP interceptors and should therefore run their
+
+intercept method whenever a request leaves the application.
+
+The second key you pass to that object is the use class key where you now point at your interceptor
+
+class you want to add as an interceptor and here, that would be the auth interceptor service
+
+which you of course also need to import.
+
+And last but not least, you can have more than one interceptor and you inform Angular about that and
+
+that it should not replace the existing interceptors with this one by adding multi and setting this
+
+to true.
+
+So this is just a dependency injection syntax supported by Angular that allows it to register a service
+
+under a different identifier and to have actually multiple services under that identifier, which will
+
+then all be provided and injected. Now Angular will do the rest, it will automatically grab all your
+
+HTTP interceptors and run their intercept method whenever a request leaves the application. And
+
+therefore with this setup, we should now be able to reload and we see request is on its way and if I
+
+click fetch posts, you see it again and if I send a different request, like sending a new post, you see
+
+it too because this code now runs for every request that leaves
+
+the app
+
+and if you want to restrict the requests for which this executes, you have to do that here in the interceptor.
+
+You got that request object in the end and that request object has information like the URL to which
+
+it sent.
+
+So if you know you don't want a send this to a certain URL, then you can use the URL here
+
+in an if check and compare it and so on,
+
+so you can control that all in here in the interceptor.
+
 ***
 
 ### Request Interceptors
+
+* Inside of an interceptor, you can not only log data,
+
+you can also modify the request object.
+
+However, the request object itself is immutable, so you can't set request URL to a new URL, that
+
+will not work and you also get an error here.
+
+Instead if you want to modify the request, you have to create a new one, like modified request sounds
+
+like a fitting name for the constant, where you call request clone and inside of clone, you pass in
+
+a Javascript object where you now can overwrite all the core things. You could set a new URL here
+
+or you could add new headers, if you want to keep the old headers by the way, then you simply do that
+
+by using the request headers and calling append or you add new params or whatever you want.
+
+Now, I wanted to add a header here, so indeed I will access my headers and I will access the old headers
+
+on the original request object and then simply call append and as you learned, this will return a new headers
+
+object where I then have all the old headers but also the new headers and these will then be set here as
+
+headers for this modified request. And here, I'll have my auth key
+
+let's say, with xyz as a value, of course this just some made up header which doesn't really do anything.
+
+And now the important thing here is, I do not forward the original request but my modified request and
+
+that of course is a typical use case for an interceptor,
+
+you change the request and then you forward that modified request and if you only wanted to append the
+
+auth header for certain URLs, then you could use an if check with the request URL key for
+
+example. Here I will indeed log request URL, so that we really see for which request the interceptor
+
+ran
+
+and now let's go back and let's fetch some posts for example,
+
+you see the URL is being logged. If we have a look at the network, we fetch again and we inspect that request,
+
+you'll see that there on the request headers, auth
+
+xyz was indeed added and we should see the same if I now add a post. There
+
+if we have a look at the request headers, we also see this.
+
+So our interceptor is adding that for all outgoing requests and therefore, interceptors are a super important
+
+and useful feature.
 
 ***
 
 ### Response Interceptors
 
+* You're also not limited to interacting with the request in an interceptor,
+
+you can also interact with the response.
+
+You do this by adding something here to handle because handle actually gives you an observable, which
+
+I guess makes sense because in the end, your request is an observable to which you subscribe in the end.
+
+So this in the end is the request with the response in it
+
+you could say, wrapped into an observable and therefore here, you can of course add pipe and do something
+
+with the response if you want to.
+
+You could add the map operator here, to change the response for example, of course you should be careful
+
+with that and not change it in a way that the rest of your application breaks
+
+or what I'll do here,
+
+you use tap which you need to import from rxjs/operators to simply look into the response. Now here
+
+in tap, you get an event and that's important,
+
+you always get events here.
+
+Remember I showed you that you can observe different kinds of responses with the Angular
+
+HttpClient, no matter what you chose there,
+
+here in the interceptor,
+
+you always get an event so that you have the most granular access to the response you could possibly
+
+have.
+
+So here for example, we could check if the event type is equal to the HTTP event type which you
+
+also need to import, of response, because here maybe I only care about that response,
+
+I will log the event before that however, so that we can see all events
+
+we got and then in here, we could say response arrived, body data and then simply console log the event body
+
+which here is the response body of course.
+
+Now here again, I'm just doing some logging but as I just mentioned, you could use other operators like
+
+map here and even transform the response, that would be possible.
+
+So now if we save that and we go back and we have a look at the console, we see a bunch of output there.
+
+Let me clear that to make it a bit easier and fetch posts again
+
+and now you see request is on its way,
+
+then we have type 0 which is this,
+
+the request is now sent event.
+
+Then we got the response,
+
+therefore we now got that response arrived log and there indeed, we now see the response body being
+
+log because that is what I'm doing here.
+
+So this is possible too,
+
+you can not just interact with the request inside of your interceptor,
+
+you can also interact with the response if you want to.
+
+You can log it, you can manipulate it, whatever your requirements are.
+
 ***
 
 ### Multiple Interceptors
+
+* Now to finish up this topic on interceptors
+
+and by the way, we'll see interceptors again in the authentication section of this course
+
+but to wrap it up for now, let's add a second interceptor because you're not limited to one, you can add
+
+as many as you want.
+
+I'll name this one logging interceptor because I only want to do some logging here
+
+and therefore the file name is logging-interceptor.service.ts and
+
+there
+
+we now will create a new interceptor,
+
+feel free to pause the video at this point and try it on your own of course.
+
+You do create it by exporting a class, which you should name appropriately like logging interceptor
+
+service,
+
+this has to implement the HttpInterceptor interface which you import from @angular/common/http,
+
+this forces you to add an intercept method which then in turn gets a request which is of type
+
+HTTP request and which gets this next object function thing which is of type HTTP handler
+
+and there, you should return next handle as you learned
+
+and since HTTP request is generic, you should also add angled brackets there and define the type of data
+
+it will eventually wrap.
+
+Now to next handle, you also have to pass your request in.
+
+This is a basic interceptor but of course, it's not doing any logging which it should if we have a look
+
+at the name.
+
+So here, I will now do some logging and of course log whatever you want here.
+
+So here, I'll just log outgoing request and maybe also the URL, though you could of course also
+
+log the headers or whatever you want
+
+and on the response, I will now again pipe the tap operator which is imported from
+
+rxjs/operators where I got the event
+
+and here, we could now log all events again
+
+but I only care about the response
+
+so I'll compare the event type to HTTP event type response
+
+and in there, we can console log incoming response and also console log the event body, so the response
+
+body if you want to. Now it's a very simple logging interceptor. In the auth interceptor, I'll therefore
+
+get rid of that extra logging I'm doing here,
+
+so I'll get rid of that pipe method and just return the modified request,
+
+I'll also not log these two statements here, so that I have a leaner interceptor here.
+
+So this interceptor is now only attaching the auth header and the other interceptor is responsible
+
+for logging,
+
+now we just need to add them both
+
+and now here it comes something super important, the order in which you provide them matters because
+
+that will be the order in which they are executed.
+
+So in the app module here, of course we provide the other interceptor, the logging interceptor by simply
+
+repeating this object in that providers array
+
+and here you now point at that logging interceptor service which you have to import
+
+but now this auth interceptor will run first and thereafter comes the logging interceptor.
+
+Now often, the order might not matter but if it does, be aware of that order and order your interceptors
+
+accordingly so that the order in which they execute fits your use case and whatever you're doing in
+
+your interceptors and to prove that order thing, in the logging interceptor, I'll actually also console
+
+log the request headers because there, since the logging interceptor comes second, we should see that
+
+custom key, this auth key being added.
+
+So now if that if we save that, let me clear the console and fetch again, we see outgoing request
+
+and URL, we see the headers and in there,
+
+indeed we have that auth thing with the value of xyz and we have incoming response and we see the response
+
+body and now to really prove that order thing, remember that
+
+here we see auth xyz,
+
+now I guess you can already imagine what will happen if I switch the order here and we log first and
+
+thereafter, we add the key.
+
+Well if we do that and I clear that and then I fetch, then of course you see we still log the same as
+
+before
+
+but if we inspect our headers, here we only got that custom header which we're not setting in an interceptor,
+
+we're missing the auth header though.
+
+So the order matters
+
+but other than that, providing multiple interceptors is extremely simple as you can tell.
