@@ -304,6 +304,20 @@
 
 ### Setting Headers
 
+* When configuring these HTTP requests, you set things like the URL you send the request, set the data you want to attach to your request, set some special headers, for example when you have a back-end that requires authorization and looks for an authorization header or if you want to set your own content type or you need to attach a custom header because your API you are sending the request to needs it.
+
+* Now setting your own headers is extremely simple, any HTTP request method, no matter if it's POST or GET or DELETE or PUT or whatever, any of these methods has an extra last argument, which is an object where you can configure that request.
+
+* To configure headers, you need to import a HTTP headers object from `@angular/common/http`, and this allows you to create a new instance of this object with the `new` keyword and to this object, you can pass a JavaScript object here with the object literal notation where you can have key-value pairs of your headers and headers are of course key-value pairs.
+   ```js
+   this.http
+   .post<{name: string}>('https://angular-practice-166c4.firebaseio.com/posts.json',
+      post, {
+         headers: new HttpHeaders({ 'Custom-Header': 'Aakash', 'Access-Control-Allow-Origin': '*'})
+      }
+   )
+   ```
+
 ***
  
 ### Adding Query Params
