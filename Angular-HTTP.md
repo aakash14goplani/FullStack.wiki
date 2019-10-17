@@ -14,6 +14,7 @@
 [Request Interceptors](#request-interceptors)   
 [Response Interceptors](#response-interceptors)   
 [Multiple Interceptors](#multiple-interceptors)   
+[Summary](#summary)   
 
 ***
 
@@ -488,170 +489,32 @@ very cumbersome and for that, you can add interceptors.
 
 ### Multiple Interceptors
 
-* Now to finish up this topic on interceptors
+* **The order in which you provide multiple interceptors matters because that will be the order in which they are executed**.
 
-and by the way, we'll see interceptors again in the authentication section of this course
-
-but to wrap it up for now, let's add a second interceptor because you're not limited to one, you can add
-
-as many as you want.
-
-I'll name this one logging interceptor because I only want to do some logging here
-
-and therefore the file name is logging-interceptor.service.ts and
-
-there
-
-we now will create a new interceptor,
-
-feel free to pause the video at this point and try it on your own of course.
-
-You do create it by exporting a class, which you should name appropriately like logging interceptor
-
-service,
-
-this has to implement the HttpInterceptor interface which you import from @angular/common/http,
-
-this forces you to add an intercept method which then in turn gets a request which is of type
-
-HTTP request and which gets this next object function thing which is of type HTTP handler
-
-and there, you should return next handle as you learned
-
-and since HTTP request is generic, you should also add angled brackets there and define the type of data
-
-it will eventually wrap.
-
-Now to next handle, you also have to pass your request in.
-
-This is a basic interceptor but of course, it's not doing any logging which it should if we have a look
-
-at the name.
-
-So here, I will now do some logging and of course log whatever you want here.
-
-So here, I'll just log outgoing request and maybe also the URL, though you could of course also
-
-log the headers or whatever you want
-
-and on the response, I will now again pipe the tap operator which is imported from
-
-rxjs/operators where I got the event
-
-and here, we could now log all events again
-
-but I only care about the response
-
-so I'll compare the event type to HTTP event type response
-
-and in there, we can console log incoming response and also console log the event body, so the response
-
-body if you want to. Now it's a very simple logging interceptor. In the auth interceptor, I'll therefore
-
-get rid of that extra logging I'm doing here,
-
-so I'll get rid of that pipe method and just return the modified request,
-
-I'll also not log these two statements here, so that I have a leaner interceptor here.
-
-So this interceptor is now only attaching the auth header and the other interceptor is responsible
-
-for logging,
-
-now we just need to add them both
-
-and now here it comes something super important, the order in which you provide them matters because
-
-that will be the order in which they are executed.
-
-So in the app module here, of course we provide the other interceptor, the logging interceptor by simply
-
-repeating this object in that providers array
-
-and here you now point at that logging interceptor service which you have to import
-
-but now this auth interceptor will run first and thereafter comes the logging interceptor.
-
-Now often, the order might not matter but if it does, be aware of that order and order your interceptors
-
-accordingly so that the order in which they execute fits your use case and whatever you're doing in
-
-your interceptors and to prove that order thing, in the logging interceptor, I'll actually also console
-
-log the request headers because there, since the logging interceptor comes second, we should see that
-
-custom key, this auth key being added.
-
-So now if that if we save that, let me clear the console and fetch again, we see outgoing request
-
-and URL, we see the headers and in there,
-
-indeed we have that auth thing with the value of xyz and we have incoming response and we see the response
-
-body and now to really prove that order thing, remember that
-
-here we see auth xyz,
-
-now I guess you can already imagine what will happen if I switch the order here and we log first and
-
-thereafter, we add the key.
-
-Well if we do that and I clear that and then I fetch, then of course you see we still log the same as
-
-before
-
-but if we inspect our headers, here we only got that custom header which we're not setting in an interceptor,
-
-we're missing the auth header though.
-
-So the order matters
-
-but other than that, providing multiple interceptors is extremely simple as you can tell.
+* Now this `AuthInterceptorService` will run first and thereafter comes the `LoggingInterceptorService`. Now often, the order might not matter but if it does, be aware of that order and order your interceptors accordingly so that the order in which they execute fits your use case and whatever you're doing in your interceptors.
+   ```js
+   providers: [Service_1, Service_2,
+      {
+         provide: HTTP_INTERCEPTORS,
+         useClass: AuthInterceptorService,
+         multi: true
+      },
+      {
+         provide: HTTP_INTERCEPTORS,
+         useClass: LoggingInterceptorService,
+         multi: true
+      }
+   ],
+   ```
 
 ***
 
 ### Summary 
 
-So that's it for the HTTP module,
+* The most common task you will do is to send requests by using POST, GET and so on by adding a URL, possibly a request body and maybe some request headers.
 
-quite a long module where you learned a lot about the Angular HttpClient.
+* Always remember that these methods, like POST and GET give you back an observable to which you have to subscribe to actually kick of the request and to send it. Since it is an observable, you can use operators to transform the data, log data, catch errors or whatever you want to do but ultimately, you need to subscribe and you can do this in a service or in a component depending on where you need to work with the response and in the subscribe method, you pass in a function to handle the data you get back and possibly also an error handling function.
 
-Now the most common task you will do is of course that you send requests by using post, get
+* Now you've got advanced features, like the possibility of setting what you want to `observe` if you are interested in the response or just the body of the response or all the events, which type of data should be returned,
 
-and so on by adding a URL, possibly a request body and maybe some request headers.
-
-This will be your bread and butter thing and therefore this is the task you should practice and you
-
-should feel confident about. Always remember that these methods, like get and post give you back an
-
-observable to which you have to subscribe to actually kick of the request and to send it. Since it
-
-is an observable, you can use operators, rxjs/operators to transform the data, log data, catch
-
-errors or whatever you want to do but ultimately, you need to subscribe and you can do this in a service
-
-or in a component depending on where you need to work with the response and in the subscribe method,
-
-you pass in a function to handle the data you get back and possibly also an error handling function,
-
-like this one.
-
-This is how you generally work with HTTP requests.
-
-Now you've got advanced features, like the possibility of setting what you want to observe if you are
-
-interested in the response or just the body of the response or all the events, which type of data should
-
-be returned,
-
-you can set query params and you have that very useful features, auth interceptors which can really help
-
-you save time and code if you have some header that needs to be appended to every outgoing request for
-
-example
-
-and as I already mentioned, we'll see interceptors in action again later in the course
-
-once we add authentication. For now, this is it,
-
-let's now move on to the course project and practice using these HTTP requests there.
+* You can set query params and you have that very useful features, interceptors which can really help you save time and code if you have some header that needs to be appended to every outgoing request.
