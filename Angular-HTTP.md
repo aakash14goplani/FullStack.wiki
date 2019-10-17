@@ -1,10 +1,13 @@
-Topics Covered:   
+**Topics Covered**:   
 [Sending POST Request](#sending-post-request)   
 [GET Request](#get-request)   
 [Transforming Output](#transforming-output)   
 [Creating a Loading Spinner](#creating-a-loading-spinner)   
 [Using service for HTTP Request](#using-service-for-http-request)   
-[DELETE Request](#delete-request)
+[DELETE Request](#delete-request)   
+[Handling Errors](#handling-errors)   
+
+***
 
 ### Sending POST Request
 
@@ -67,6 +70,8 @@ Topics Covered:
       });
    ```
 
+***
+
 ### Transforming Output
 
 * Transforming data would generally not be a problem but it is a good practice to use observable operators because it simply allows us to write cleaner code with different steps we funnel our data through that can easily be swapped or adjusted, so that you have a lean subscribe function here and have other steps that focus on other parts. 
@@ -96,6 +101,8 @@ Topics Covered:
    });
    ```
 
+***
+
 ### Creating a Loading Spinner
 
 * Create a property `isLoading` which initially is `false` i.e data fetching from service is off and as soon as we start fetching data from service, set it to `true`. We could have other logic running parallel which will keep track of this property which if set to `true` will display some loading message and as soon it switches to `false`, loading message will be overridden by actual response data.
@@ -124,6 +131,8 @@ Topics Covered:
    }
    ```
 
+***
+
 ### Using service for HTTP Request
 
 * In bigger applications, we already have a quite big component with a lot of code that is only indirectly related to the user interface.
@@ -144,6 +153,8 @@ Topics Covered:
 
 * If your component doesn't care about the response and about whether the request is done or not, then there is no reason to subscribe in the component, then you can just subscribe in the service. But if it does care about the response and the response status, then having that service component split is great.
 
+***
+
 ### DELETE Request
 
 * This method requires a URL to which it should send the request:
@@ -162,3 +173,53 @@ Topics Covered:
    ```
 
 * Now if I want to be informed about that deletion process in the component, I will return my observable and I will not subscribe here in the service but instead now in the app component. Else we can simply subscribe that in service.
+
+***
+
+### Handling Errors
+
+* **Scenario:** You're not allowed to read, you can still write.
+
+* If you make a GET request now, you will have multiple console errors. It is good practice to handle errors so that users will know that something went wrong, usually they don't check console for any errors or delay in response, so it is us to handle error and display error/descriptive message. 
+
+* **Approach 1**: Handle error after subscription:
+   ```js
+   errorMessage = null;
+   ...
+   private fetchPost(): void {
+      this.isFetching = true;
+      this.postService.fetchPost()
+      .subscribe(
+      posts => {
+         this.isFetching = false;
+         this.loadedPosts = posts;
+      },
+      error => {
+         this.errorMessage = error.message;
+         this.isFetching = false;
+      });
+   }
+   ```
+   * We can use this variable `errorMessage` to display message in UI
+      ```html
+      <div class="col-xs-12 col-md-6 col-md-offset-3">
+          <ul class="list-group" *ngIf="loadedPosts.length > 0 && !isFetching; else error">
+              <li class="list-group-item" *ngFor="let post of loadedPosts">
+                  <h3>{{ post.title }}</h3>
+                  <p>{{ post.content }}</p>
+              </li>
+          </ul>
+          <ng-template #error>
+              <p *ngIf="loadedPosts.length < 1 && !isFetching">No posts available!</p>
+              <p *ngIf="isFetching && !errorMessage">Loading...</p>
+          </ng-template>
+          <div class="alert alert-danger" *ngIf="errorMessage">
+              <h3>Error Occured</h3>
+              <p>{{ errorMessage }}</p>
+          </div>
+      </div>
+      ```
+
+   * Note: I have used Firebase here, the Firebase server is sending back a customized error response. Now the important thing is you will get that HTTP error response object by Angular and it will have an error key but the detailed content of what's in there depends on the API you're talking to!
+   * Firebase gives you an object with another error key and that permission denied message. Your own API might not be sending this or might be sending different data, so it's always important to understand which API you're working with and what this API sends back in the case of a success message or in the case of an error. 
+   * If you need more information about the error and not just a generic message, then you can dive into that error object you're getting. You can also get information about the headers, exact status code that was thrown which can be very helpful in showing a more useful message and so on.
