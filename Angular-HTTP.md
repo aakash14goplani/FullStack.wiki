@@ -421,15 +421,12 @@ very cumbersome and for that, you can add interceptors.
    3. This function will forward the request because the interceptor will basically run code before your request leaves your app, so before it really is sent and right before the response is forwarded to subscribe, so it steps into that request flow and next is a function you need to call to let the request continue its journey but more on that in a second too.
    4. This intercept method now allows us to run code right before the request leaves our application.
 
-* If you don't return next handle and pass the request, then the request will not continue and therefore your app will basically break, you definitely have to return this here. Below example adds custom header and then appends params to URL. Finally returns the modified request
+* If you don't return next handle and pass the request, then the request will not continue and therefore your app will basically break, you definitely have to return this here:
    ```js
    export class AuthInterceptorService implements HttpInterceptor {
       intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
          console.log('intercepting request...');
-         const modifiedRequest = req.clone({
-            headers: req.headers.append('Access-Control-Allow-Origin', '*').append('Auth', 'aakash')
-         });
-         return next.handle(modifiedRequest);
+         return next.handle(req);
       }
    }
    ```
@@ -454,59 +451,18 @@ very cumbersome and for that, you can add interceptors.
 
 ### Request Interceptors
 
-* Inside of an interceptor, you can not only log data,
+* Inside of an interceptor, you can not only log data, you can also modify the request object. **However, the request object itself is immutable**, so you can't set request URL to a new URL, that will not work and you also get an error here.
 
-you can also modify the request object.
-
-However, the request object itself is immutable, so you can't set request URL to a new URL, that
-
-will not work and you also get an error here.
-
-Instead if you want to modify the request, you have to create a new one, like modified request sounds
-
-like a fitting name for the constant, where you call request clone and inside of clone, you pass in
-
-a Javascript object where you now can overwrite all the core things. You could set a new URL here
-
-or you could add new headers, if you want to keep the old headers by the way, then you simply do that
-
-by using the request headers and calling append or you add new params or whatever you want.
-
-Now, I wanted to add a header here, so indeed I will access my headers and I will access the old headers
-
-on the original request object and then simply call append and as you learned, this will return a new headers
-
-object where I then have all the old headers but also the new headers and these will then be set here as
-
-headers for this modified request. And here, I'll have my auth key
-
-let's say, with xyz as a value, of course this just some made up header which doesn't really do anything.
-
-And now the important thing here is, I do not forward the original request but my modified request and
-
-that of course is a typical use case for an interceptor,
-
-you change the request and then you forward that modified request and if you only wanted to append the
-
-auth header for certain URLs, then you could use an if check with the request URL key for
-
-example. Here I will indeed log request URL, so that we really see for which request the interceptor
-
-ran
-
-and now let's go back and let's fetch some posts for example,
-
-you see the URL is being logged. If we have a look at the network, we fetch again and we inspect that request,
-
-you'll see that there on the request headers, auth
-
-xyz was indeed added and we should see the same if I now add a post. There
-
-if we have a look at the request headers, we also see this.
-
-So our interceptor is adding that for all outgoing requests and therefore, interceptors are a super important
-
-and useful feature.
+* Instead if you want to modify the request, you have to create a new one and call request `clone()` method and inside of clone, you pass in a JavaScript object where you now can overwrite all the core things. You could set a new URL here or you could add new headers, if you want to keep the old headers by the way, then you simply do that by using the request headers and calling append or you add new params or whatever you want.
+   ```js
+   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+      const modifiedRequest = req.clone({
+         headers: req.headers.append('Access-Control-Allow-Origin', '*').append('Auth', 'aakash')
+      });
+      return next.handle(modifiedRequest);
+   }
+   ```
+* The important thing here is, I do not forward the original request but my `modifiedRequest` and that of course is a typical use case for an interceptor, you change the request and then you forward that modified request. 
 
 ***
 
