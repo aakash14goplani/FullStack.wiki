@@ -6,6 +6,14 @@
 [Using service for HTTP Request](#using-service-for-http-request)   
 [DELETE Request](#delete-request)   
 [Handling Errors](#handling-errors)   
+[Setting Headers](#setting-headers)   
+[Adding Query Params](#adding-query-params)   
+[Response Types](#response-types)   
+[Changing Response Body](#changing-response-body)   
+[Interceptors](#interceptors)   
+[Request Interceptors](#request-interceptors)   
+[Response Interceptors](#response-interceptors)   
+[Multiple Interceptors](#multiple-interceptors)   
 
 ***
 
@@ -276,6 +284,50 @@
       })
    );
    ```
+
+* **Exit From Error Message in UI**
+   * In the error message block, we could add a button, where we say OK or anything like this and this is simply there for the user to get rid of that error message
+   ```html
+   ...
+   <div class="alert alert-danger" *ngIf="errorMessage">
+      <h3>Error Occured</h3>
+      <p>{{ errorMessage }}</p>
+      <button class="btn btn-danger" (click)="handleError()">Exit</button>
+   </div>
+   ```
+   ```js
+   handleError(): void {
+      this.errorMessage = null;
+   }
+   ```
 ***
 
-### 
+### Setting Headers
+
+***
+ 
+### Adding Query Params
+
+***
+
+### Response Types
+
+***
+
+### Changing Response Body
+
+***
+
+### Interceptors
+
+***
+
+### Request Interceptors
+
+***
+
+### Response Interceptors
+
+***
+
+### Multiple Interceptors
