@@ -76,3 +76,6 @@
     );
    ```
    * FYI, pass by value v/s pass by reference [article](https://stackoverflow.com/questions/6605640/javascript-by-reference-vs-by-value)
+
+8. Returning Observable within an observable
+   * [Refer](Angular-Code-Snippets#subject-vs-behaviorsubject)
