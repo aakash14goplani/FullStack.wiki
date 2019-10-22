@@ -12,7 +12,8 @@
 ### [Pipes](Angular-Pipes)
 ### [HTTP](Angular-HTTP)
 ### [Authentication]()
-### [Optimizations and NgModules]()
+### [Modularization]()
+### [Optimization]()
 ### [Deployment]()
 ### [Testing]()
 
