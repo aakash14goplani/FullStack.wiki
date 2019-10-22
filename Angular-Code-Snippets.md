@@ -1,3 +1,8 @@
+[Subject vs BehaviorSubject](#subject-vs-behaviorsubject)   
+[URL TREE](#urltree)   
+
+***
+
 ### Subject vs BehaviorSubject
 
 * We have a user object with four properties:
@@ -73,7 +78,7 @@
    ```
 * Nothing wrong with this but in some edge cases, this could lead to race conditions with multiple redirects that kind of interfere with each other and therefore, instead of using this approach, you can now also use a different one and not return true or false here but return URL tree.
    ```js
-   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | UrlTree | Observable<boolean | UrlTree> | Promise<boolean | UrlTree> {
+   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> {
       return this.authService.user.pipe(
          map(userData => {
             const isAuth = !!userData;
@@ -88,7 +93,7 @@
 
 * The one issue we have here is that we essentially set up an ongoing subscription here though. This user subject of course can emit data more than once and I don't want that here, this can lead to strange side effects if our guard keeps on listening to that subject, instead we want to look inside the user value for one time only and then not care about it anymore unless we run the guard again and therefore here just as in other places too, we should use take one to make sure that we always just take the latest user value and then unsubscribe for this guard execution so that we don't have an ongoing listener
    ```js
-   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean | UrlTree | Observable<boolean | UrlTree> | Promise<boolean | UrlTree> {
+   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<boolean | UrlTree> {
       return this.authService.user.pipe(
          take(1),
          map(userData => {
