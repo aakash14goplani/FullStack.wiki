@@ -365,7 +365,7 @@
 
 * **Working with events**
 
-* Let's simply have a look at this events thing by using one other operator which we can chain in here and we import that from `rxjs/operators` and that's the `tab()` operator and that simply allows us to execute some code without altering the response, so that we basically just can do something with the response but not disturb our subscribe function and the functions we passed as arguments to subscribe.
+* Let's simply have a look at this events thing by using one other operator which we can chain in here and we import that from `rxjs/operators` and that's the `tap()` operator and that simply allows us to execute some code without altering the response, so that we basically just can do something with the response but not disturb our subscribe function and the functions we passed as arguments to subscribe.
 
    ```js
    return this.http
