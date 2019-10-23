@@ -71,7 +71,32 @@
 
 * Angular elements fixes this issue. It allows us to basically take our angular component and put it into a totally encapsulated self bootstrapping custom element which you can dump into your angular app.
 
-* 
+* We can use `createCustomElement()` method that ships with angular custom elements package. This method requires two arguments: The first is component name that we want to use and second is the injector that angular uses for dependency injection which we provided to this custom element so that the element behind the scenes is able to connect itself to our apps.
+   ```js
+   constructor(private injector: Injector) { }
+   const alertComponent = createCustomElement(CustomAlertElementComponent, { injector: this.injector });
+   ```
+
+* Now we can define the component. First of all define the task by which you want to select it and just doesn't have to be the same one as component selector `app-custom-alert-element`, we can use any name, e.g. `random-tag`. And we then pass-in our component instance.
+   ```js
+   customElements.define('random-tag', alertComponent);
+   ```
+
+* And now if we save this it compiles and if we go to our application nothing happens. But if we inspect the console we actually got an error that doesn't find a component factory. Angular elements are only available in angular apps. To make this component available, we need to define `entryComponent` to `app.module` file
+   ```js
+   entryComponents: [CustomAlertElementComponent]
+   ```
+
+* And now if we save the app and reload, we get at least a warning not an error: `Sanitizing HTML stripped some content`. Now the custom element is in the end a bunch of JavaScript code that is prevented to display just as a security mechanism to a avoid cross-site scripting attacks.
+
+* We wanted this mechanism but in this case we know our content is safe and therefore we want to be able to output it. We can do this with the help of the `DomSanitizer`.
+   ```js
+   constructor(private injector: Injector, private domSanitizer: DomSanitizer) { }
+   this.content = this.domSanitizer
+                     .bypassSecurityTrustHtml('<hr><random-tag message="Dynamic Content Update from Server!!!"></random-tag>');
+   ```
+
+* So now with that if we reload this we do see our alert after a second but this time it's loaded as custom element.
    ```js
    import { Component, OnInit, Injector } from '@angular/core';
    import { createCustomElement } from '@angular/elements';
@@ -96,133 +121,3 @@
       }
    }
    ```
-
-
-
-
-
-
-
-I want to do this on the alert element so you should make sure that you add the import to that.
-
-So import alert component from.
-
-And now it's alert component and of course it should also be alert component elements the name the constant
-
-but we pass in the component to create custom element create custom element also needs a second argument.
-
-This argument is used to configure this element and there we need to pass the injector we're using now
-
-angular uses dependency injection as you know and the injector is basically the tool which diasters
-
-injection and we provided to this custom element so that the element behind the scenes is able to connect
-
-itself to our apps so to say.
-
-Therefore we simply inject inject or so import injector from an Anglo cord and with it injected in that
-
-optic you're passing to create custom element you add the injector key.
-
-And as a value the inject or you're injecting That's a lot of injection going on I guess.
-
-So what we get it a custom element and design it already is a native web component.
-
-Now we can use custom elements API and important.
-
-This is not an angular feature.
-
-This is a feature provided by javascript and called the Finder.
-
-This allows us to register a custom web component and again Elford element is just such a component.
-
-It's the same as we could have built on our own.
-
-So therefore here we first of all define the task by which you want to select it and just doesn't have
-
-to be the same one as down here.
-
-So we could also use my dash alert for example and then you in the element so not the component but
-
-Alerta elements or a custom element.
-
-Now with this we can use that.
-
-So down there was my alert instead of app alert because I changed tack.
-
-And now if we save this it compiles and if we go to our application nothing happens.
-
-But if we inspect the console we actually got an error that we.
-
-Well that doesn't find a component factory.
-
-Now as I said Engler elements are only available in angular apps right now.
-
-So what we have to do at this point of time is we have to add the entry components array to our app
-
-module components essentially as an array of components which you don't use with selector or wire routing
-
-but where you want to tell angular that you're eventually going to use it.
-
-And this is exactly what will happen for de-lurk component.
-
-We declare it.
-
-That's important sort of dangler can find it but we also need to tell angular hey you won't see me use
-
-a selector for this.
-
-You won't see me loaded with routeing but eventually I will need it.
-
-So please be prepared to load it when I need it.
-
-And that is why we also have to load the angler component X using the alert component not our custom
-
-element but the angular component here into our entry components aere.
-
-And if we do that and we save the app will reload and we get at least a warning not an error.
-
-Sanitising h TMail stripped some content.
-
-Now the custom element is in the end a bunch of javascript code and does this sanitize So this can be
-
-rendered with enraged him.
-
-That's a security mechanism to a white cross-site scripting attacks.
-
-We wanted this mechanism but in this case we know our content is safe and therefore we want to be able
-
-to output it.
-
-We can do this with the help of the dom sanitiser.
-
-You can also uncheck this it's that Thoms sanitizer object or class which you need to import from at
-
-angular platform browser.
-
-And with that injected you can wrap this custom m HTL code which again behind the scenes will use a
-
-lot of javascript.
-
-You can wrap this with Dom sanitiser bypass security trust H.T. mail.
-
-So it does H.T. mail code and whatever is connected to it is trusted.
-
-So now with that if we reload this we do see our alert after a second but this time it's loaded as custom
-
-element.
-
-If we inspect that we see our template here and we see the styles we apply to it.
-
-But this now actually is loaded as native web component still only usable in angler projects.
-
-This will probably change in the future though.
-
-But already useful for dynamic content like this since we sanitize it you should of course make sure
-
-that you know that descanted is safe.
-
-But with that you've got a really great tool to load content into your app and control it as an angle
-
-angular component and do all the fun stuff you can do with components whilst getting it from another
-
-source which is not hard coded into your angular project code when you're compiling it.
