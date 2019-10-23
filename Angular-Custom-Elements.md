@@ -67,89 +67,41 @@
    `
    ```
 
-* So nothing gets rendered here.
+* So only div with `innerHTML` gets rendered and for our custom component, nothing gets rendered here. And the reason for this is that I rendered code as HTML but it's not recognized as an valid Angular Component. It will be considered as a normal native element, but since we don't have any native element that is named as "app-custom-alert-element", so this is ignored by browser parser as well. 
 
-And the reason for this is that this is rendered as h team l code but it's not recognized as an aged
+* Angular elements fixes this issue. It allows us to basically take our angular component and put it into a totally encapsulated self bootstrapping custom element which you can dump into your angular app.
 
-female element Appleford.
+* 
+   ```js
+   import { Component, OnInit, Injector } from '@angular/core';
+   import { createCustomElement } from '@angular/elements';
+   import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+   import { CustomAlertElementComponent } from './custom-alert-element';
+   @Component({
+      selector: 'app-custom-elements',
+      templateUrl: './custom-elements.component.html',
+      styleUrls: ['./custom-elements.component.css']
+   })
+   export class CustomElementsComponent implements OnInit {
+      constructor(private injector: Injector, private domSanitizer: DomSanitizer) { }
+      content: SafeHtml = '';
+      ngOnInit() {
+         const alertComponent = createCustomElement(CustomAlertElementComponent, { injector: this.injector });
+         customElements.define('random-tag', alertComponent);
+         setTimeout(() => {
+            // this.content = '<hr><div>Dynamic Content Update from Server!!!</div>';
+            this.content = this.domSanitizer
+                     .bypassSecurityTrustHtml('<hr><random-tag message="Dynamic Content Update from Server!!!"></random-tag>');
+         }, 1000);
+      }
+   }
+   ```
 
-Not a built in element.
 
-It's our own component but that exactly is what I meant.
 
-ENGLER will not consider this offer it has loaded our app because the compilation of the templates and
 
-therefore the part where it understands your component selectors is already done by that point of time.
 
-And this doesn't change if we removed this from said time out and executed right at the beginning of
 
-this component.
-
-So we don't see anything either.
-
-So this is not the reason the reason indeed is that angular doesn't compile this code and angular elements
-
-fixes this issue or this problem you could say.
-
-It allows us to basically take our angular component and put it into a totally encapsulated self bootstrapping
-
-aged female element which you can dump into your angular app in this way for example and which will
-
-still work.
-
-Now how do we create such a component.
-
-We need to install angular elements and you can already see that I added an import appear create custom
-
-element design has been lurking around for a while and it seems to be what we need.
-
-No make sure that you install dangler elements package with NPM install that stash safe at angular elements
-
-just in case this isn't installed already.
-
-No I'm recording this with a beta version but of course.
-
-But a point of time you're watching as it probably was released as part of the normal angular framework
-
-so once it is installed you should also ensure that especially for a beta version might not be a problem
-
-and later word is that you got our express compact because it is required for this to run at least right
-
-now and very important that you add this line to your package touch chase and fall.
-
-This is a Poley file which right now is required for this to run.
-
-This might also change in the future but right now you need to add this.
-
-So at this line with this person and rerun and given Stalder after to download it and add it to your
-
-project and with that POLLI full installed you can go to the POLLI filles TS file and there you should
-
-add these two lines.
-
-Import the Web Components slash custom Elon's slash custom elements Dodman and import add Web Components
-
-slash custom elements slash source slash native shim.
-
-This might all change in the future but we now need to enable custom elements to ensure that this works
-
-that the native element does custom elements package or dangler elements package spits out that this
-
-element works therefore does as needed.
-
-So with that all added with the POLLI fields added and with the package just added We can now try creating
-
-a custom element and for this in the constructor of app component you want to do doesn't replace that
-
-runs early in your project.
-
-I'll create a new element and I'll name it.
-
-Alert element.
-
-The name is up to you of stored non-constant which is named like this and I will use create custom element.
-
-And now I need to import my custom element.
 
 I want to do this on the alert element so you should make sure that you add the import to that.
 
