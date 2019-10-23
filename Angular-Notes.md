@@ -11,6 +11,7 @@
 ### [Forms](Angular-Forms)
 ### [Pipes](Angular-Pipes)
 ### [HTTP](Angular-HTTP)
+### [Custom Elements](Angular-Custom-Elements)
 ### [Dynamic Components](Angular-Dynamic-Components)
 ### [Modularization]()
 ### [Optimization]()
