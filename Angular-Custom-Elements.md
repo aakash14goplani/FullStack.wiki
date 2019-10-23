@@ -55,114 +55,19 @@
        @Input() message: string = '';
    }
    ```
+* Now if I try to use this from another component, I can't:
+   ```js
+   content: string = 'custom-elements works!';
+   ```
+   ```html
+   ...
+   template: `
+      <app-custom-alert-element message="content"></app-custom-alert-element>   <!--fails-->
+      <div [innerHTML]="content"></div>   <!--prints successfully-->
+   `
+   ```
 
-So in their expert class alert component like this.
-
-And of course we could create that with the Selye to all importante component decorator and then they're
-
-all defined by selector which is app alert let's say.
-
-And a template which could be of course an external too.
-
-But here I'll simply add a def and inside of the def all say this is an alert and then we all even output
-
-a message here.
-
-So I'm stringing for pollution now last but not least I'll add my Stout's array here with a string in
-
-there too to find some styles for this template and there I simply want to stumble.
-
-Def give it a border of one pixels solid and black background of let's say Salmen.
-
-So does this light red color and a padding of 10 pixels.
-
-Last but not least let me also define font family and Salmen by the way should not be a string.
-
-Let me to find the fun family of sincerity.
-
-Now this is my style for the 40 alert.
-
-Now the alert uses this message property so I have to add it here and I want to make this bind a bill
-
-from outside Salt decorated with an input which I have to import from angular core.
-
-And now with that decompiling it is finished and we can use it to use it.
-
-We have to add it to our declarations that are right there.
-
-I add my alert component and with it added here we can go to the app component to its H.T. mail file
-
-to be precise and then there we can use my newly created app alert component like this.
-
-And of course all to pass that message which since it's string can be passed like this without the square
-
-brackets.
-
-This is just a shortcut in case you are passing some text and there I could say this is normal and angular
-
-component.
-
-With that if we save all these files and we go back we see our computer in there now.
-
-The styling didn't work yes I should add more semi-colons instead of commas with that.
-
-Now we got this alert.
-
-So it is a normal angular component.
-
-Now let's say India apropos and we actually want to load this dynamically.
-
-I got this content property there.
-
-It's not initially.
-
-And now let's say instead of outputting this component like this we have a death.
-
-And on this Dith we use the inner HVM l property binding to bind to the content in the app component
-
-in the constructor for simplicity reasons.
-
-I can then add my timeout just to simulate that this is an asynchronous task and we're getting this
-
-from a server.
-
-We don't have to put it into a timeout.
-
-We can also run this code once does app support loads just adding this to well give us a little bit
-
-of time to prepare for the data to arrive I guess and then that function that executes here and set
-
-timeout.
-
-I now want to set this content to let's say a string that holds a female paragraph.
-
-So those are obviously not using our element.
-
-I just want to show you that this works.
-
-We're now rendering this paragraph.
-
-If we inspect that we see a paragraph is rendered to the Dom because we're using inner h mail.
-
-Now what if we could use our own element there.
-
-So if we could use an alert here like this app alert and now we also set a message of rendered dynamically
-
-dynamically because we don't include it in our component template.
-
-We are not including it in the app component h HTML.
-
-But here we're hard coding it into our code but we could easily imagine that this is coming from an
-
-API call that we're fetching this from a server.
-
-So if we do it like this and then we reload our app we can wait forever.
-
-We won't see anything here.
-
-And if we expect our app route we see that the day if indeed it's empty.
-
-So nothing gets rendered here.
+* So nothing gets rendered here.
 
 And the reason for this is that this is rendered as h team l code but it's not recognized as an aged
 
