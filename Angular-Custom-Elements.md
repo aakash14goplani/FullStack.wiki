@@ -30,35 +30,31 @@
 
 ### Implementation
 
-Let me show you what I mean.
-
-Here's a brand new angular project treated with the dangler Steeleye important.
-
-If we check the package to Jason full I'm using angular were 6 and I'm using R x Chance version 6 and
-
-I installed d r x as compact package to have no issues with our exchange.
-
-This might be needed at the point of time recording this I needed for the angular element's package
-
-which we'll use in the future you might not need this all angular pectus should by default support the.
-
-Yes syntax if you want to learn more about what changed with angular 6.
-
-And why does our exchange six thing is so important.
-
-Check out the separate videos I created on that.
-
-My English 6 update video a.r X-Trace 6 update video.
-
-But back to the angular components.
-
-Let's create a new component.
-
-Let's name it.
-
-Alert component baby.
-
-A normal angular component.
+* Assume we have a component which we want use in our CMS
+   ```js
+   import { Component, Input } from '@angular/core';
+   @Component({
+      selector: 'app-custom-alert-element',
+      template: `
+         <div class="row">
+             <div class="col-sm-12">
+                 This is an alert. {{ message }}
+             </div>
+         </div>`,
+      styles: [`
+         div {
+            border: 1px solid black;
+            background: salmon;
+            padding: 10px;
+            font-family: sans-sarif;
+            text-align: center;
+         }
+      `]
+   })
+   export class CustomAlertElementComponent {
+       @Input() message: string = '';
+   }
+   ```
 
 So in their expert class alert component like this.
 
