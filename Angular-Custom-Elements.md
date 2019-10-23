@@ -1,52 +1,13 @@
-This video will do just that will load and angular component.
+* Angular elements is a feature of the angular framework that allows you to turn your normal angular components into native web components.
 
-Well this would be pretty boring so we'll do it in an exciting way we're loaded dynamically as a custom
+* The Web Components build with angular can only be used in angular project. We can have question - what is the use of angular elements if you can only use these elements inside of an angular app. The answer is they are useful for loading dynamic content.
 
-element.
-
-As a native web component instead of normal angular component what's great about that and how does it
-
-work.
-
-Let's take a closer look at this and this video.
-
-So let's get started with angular elements.
-
-What is angular elements.
-
-It's a feature of the angular framework that allows you to turn your normal angular components which
-
-you use in your angular app into native web components Web Components are basically custom.
-
-Team l elements you could say they are part of the of the DOM of the JavaScript API.
-
-Are not related to angular and you can use them in vanilla javascript apps or it apps built with ABA
-
-frameworks so let's weap components and that is what you can create with angular elements.
-
-Now before you get too excited right now at the point of time I'm releasing this video when Engler 6
-
-was released the Web Components are building with angular can only be used to angular project still
-
-and the obvious question then is why would you build web components at all.
-
-What is the use of angular elements if you can only use these elements inside of an angular app.
-
-And the answer is they are useful for loading dynamic content.
-
-So let's say you got a content management system on your back and on a server and there your editors
-
-can create HTML code.
-
-They know how to write HDL code and therefore they create the content that gets loaded into your angular
-
-app.
-
-NHT mail now so far that is fine.
-
-But what if you actually want to enable them to also use some of your Angella components in th HTML
-
-code they prepare.
+* Example, let's say you got a content management system on your back and content editors can create HTML code that gets loaded into your angular app. As long as they are using plain HTML, it is fine. But what if you actually want to enable them to also use some of your Angular components in the HTML code they prepare. e.g.
+   ```html
+   <div>content</div>
+   <p>content</p>
+   <app-custom-component>content</app-custom-component>    <= fail
+   ```
 
 If they do that if they use your angular components selectors and you then load this content dynamically
 
