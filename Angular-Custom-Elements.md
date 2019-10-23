@@ -1,23 +1,34 @@
+### Introduction
+
 * Angular elements is a feature of the angular framework that allows you to turn your normal angular components into native web components.
 
 * The Web Components build with angular can only be used in angular project. We can have question - what is the use of angular elements if you can only use these elements inside of an angular app. The answer is they are useful for loading dynamic content.
 
-* Example, let's say you got a content management system on your back and content editors can create HTML code that gets loaded into your angular app. As long as they are using plain HTML, it is fine. But what if you actually want to enable them to also use some of your Angular components in the HTML code they prepare. e.g.
+* Example, let's say you got a content management system on your back and content editors can create HTML code that gets loaded into your angular app. As long as they are using plain HTML, it is fine. But what if you actually want to enable them to also use some of your Angular components in the HTML code they prepare.
+
+* If they do that if they use your angular components selectors and you then load this content dynamically in your angler's app it will actually not work because your angular app is compiled ahead of time or even with just in time compilation it's compiled before the content is loaded. So if the content contains the selector off angular element of angular component does will not work it will not recognize that.
    ```html
    <div>content</div>
    <p>content</p>
-   <app-custom-component>content</app-custom-component>    <= fail
+   <app-custom-component>content</app-custom-component>    <!-- <= fail -->
    ```
 
-If they do that if they use your angular components selectors and you then load this content dynamically
+***
 
-in your angler's app it will actually not work because your angular app is compiled ahead of time or
+### Installation
 
-even with just in time compilation it's compiled before the content is loaded.
+1. Install custom elements package: `npm install --save @angular/elements`
+2. Install rxjs-compat package: `npm install --save rxjs-compat`
+3. Install webcomponents elements package: `npm install --save @webcomponents/custom-elements`
+4. Add following imports to `polyfills.ts`
+   ```js
+   import '@webcomponents/custom-elements/custom-elements.min';
+   import '@webcomponents/custom-elements/src/native-shim';
+   ```
 
-So if the content contains the selector off angular element of angular component does will not work
+***
 
-it will not recognize that.
+### Implementation
 
 Let me show you what I mean.
 
