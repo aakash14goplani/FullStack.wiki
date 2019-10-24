@@ -2,7 +2,8 @@ Dynamic components are essentially components which you create dynamically at ru
 
 * Lets add an Alert pop-up that displays if we encounter any error in our app:   
 `AlertSharedComponent.ts`
-   ```js TypeScript
+   ```js 
+   TypeScript
    ...
    @Input() message: string = '';
    @Output() closePopUp = new EventEmitter<void>();
@@ -11,7 +12,8 @@ Dynamic components are essentially components which you create dynamically at ru
       this.closePopUp.emit();
    }
    ```
-   ```html HTML
+   ```html
+   HTML
    <div class="backdrop" (click)="closeAlertBox()">
       <div class="alert-box">
          <p>{{ message }}</p>
@@ -21,7 +23,8 @@ Dynamic components are essentially components which you create dynamically at ru
       </div>
    </div>
    ```
-   ```css CSS
+   ```css
+   CSS
    .backdrop {
       position: fixed;
       top: 0;
