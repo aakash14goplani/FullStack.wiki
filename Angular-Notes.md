@@ -15,7 +15,7 @@
 ### [Custom Elements](Angular-Custom-Elements)
 ### [Modules](Angular-Modules)
 ### [Optimization - Lazy Loading](Angular-App-Optimization)
-### [Deployment - Firebase & GitHub]()
+### [Deployment - Firebase & GitHub](Deploy-Angular-App)
 ### [Unit Testing - Jasmine]()
 
 ***
