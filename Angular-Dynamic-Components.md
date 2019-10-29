@@ -91,3 +91,71 @@ closePopUp(): void {
 ***
 
 **Approach 3:** Creating component programatically
+
+1. Create a placeholder/dummy directive
+   ```js
+   import { Directive, ViewContainerRef } from '@angular/core';
+   @Directive({
+      selector: '[appPlaceholder]'
+   })
+   export class PlaceholderDirective {
+      constructor(public viewContainerRef: ViewContainerRef) { }
+   }
+   ```
+
+2. Create component programatically
+   ```js
+   constructor(
+    private authService: UserAuthService, private router: Router, private componentFactoryResolver: ComponentFactoryResolver) { }
+   ...
+   @ViewChild(PlaceholderDirective, { static: false }) alertHost: PlaceholderDirective;
+   alertSubscription: Subscription;
+   ...
+   this.authObservable.subscribe(
+      responseData => {
+         this.errorMessage = '';
+         ...
+      },
+      errorMsg => {
+         this.errorMessage = errorMsg;
+         ...
+      }
+   );
+   private showAlertError(errorMessage: string): void {
+      const alertComponentFactory = this.componentFactoryResolver.resolveComponentFactory(AlertSharedComponent);
+      const hostViewContainerRef = this.alertHost.viewContainerRef;
+      hostViewContainerRef.clear();
+      const componentRef = hostViewContainerRef.createComponent(alertComponentFactory);
+      componentRef.instance.message = errorMessage;
+      this.alertSubscription = componentRef.instance.closePopUp.subscribe(() => {
+         this.alertSubscription.unsubscribe();
+         hostViewContainerRef.clear();
+      });
+   }
+
+   ngOnDestroy(): void {
+     if (this.alertSubscription) {
+        this.alertSubscription.unsubscribe();
+     }
+   }
+   ```
+
+3. Register Component in `app.module`
+   ```js
+   @NgModule({
+      declarations: [
+         ...
+         CustomAlertElementComponent
+      ],
+      imports: [...],
+      providers: [...],
+      bootstrap: [AppComponent],
+      entryComponents: [CustomAlertElementComponent]
+   })
+   ```
+
+4. Use this in template
+   ```html
+   <ng-template appPlaceholder></ng-template>
+   <!-- Adding ng-template anywhere in template won't work, it has to be at top of HTML file i.e. line # 1 -->
+   ```
