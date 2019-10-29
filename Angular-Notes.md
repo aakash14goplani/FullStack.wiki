@@ -14,8 +14,8 @@
 ### [Dynamic Components](Angular-Dynamic-Components)
 ### [Custom Elements](Angular-Custom-Elements)
 ### [Modules](Angular-Modules)
-### [Optimization]()
-### [Deployment]()
+### [Optimization - Lazy Loading](Angular-App-Optimization)
+### [Deployment - Firebase & GitHub]()
 ### [Unit Testing - Jasmine]()
 
 ***
