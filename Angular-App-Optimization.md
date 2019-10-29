@@ -75,6 +75,34 @@ lazily, so we should only have this route where we use `loadChildren`, we must n
       ...
    ],
    ```
+
+* **NOTE**: Please note, that you need to ensure that in your `tsconfig.json` file, you use `"module": "esnext",` instead of `"module": "es2015",`
+
 ***
+
+### Pre-loading lazy-loaded code
+
+* Right now, we load code whenever we need it, so as soon as we visit `/shopping-list`, for example after logging in, we bring in the Shopping List module. Now the downside of that of course is that this is downloaded and parsed just when we need it, leading to a very tiny delay in our application.
+
+* We might not see that here because the module maybe small and the internet connection maybe fast! But the bigger the module and the slower the internet connection, the longer that delay will be and therefore, we can actually tell Angular to pre-load lazy loaded modules to avoid this delay.
+
+* For this, we simply go to our root router module, so here we reconfigure our root routes and you can pass a second argument to that. This is an object where you can configure that root router and there, you can set up a `preloadingStrategy` and you can set this equal to `PreloadAllModules`. The default is `noPreloading`.
+   ```js
+   @NgModule({
+      imports: [
+         RouterModule.forRoot(recipesAppRoute, { preloadingStrategy: PreloadAllModules })
+      ],
+      exports: [ RouterModule ]
+   })
+   export class AppRoutingModule {}
+   ```
+
+* With `PreloadAllModules` imported and set here as a `preloading` strategy, you're telling Angular generally we're using lazy loading, so it will not put all that code into one bundle, it will split it as we saw it but it will preload the bundles as soon as possible, so when we are on the auth page, it will already preload recipes and shopping list so that these code bundles are already available when we need them.
+
+* The advantage is that the initial download bundles still is kept small because there, that code is not included and therefore the initial loading phase is fast but then when the user is browsing the page and we have some idle time anyways, then we preload these additional code bundles to make sure that subsequent navigation requests are faster!
+
+* Now you can even build your own preloading strategies here where you could have more refined logic, for example controlling that only certain routes should be preloaded.
+
+*** 
 
 ### 
