@@ -1,6 +1,6 @@
 [Subject vs BehaviorSubject](#subject-vs-behaviorsubject)   
 [URL TREE](#urltree)   
-[forChild() vs forRoot()](#)   
+[forChild() vs forRoot()](#forchild-vs-forroot)   
 
 ***
 
