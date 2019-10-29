@@ -1,5 +1,6 @@
 [Subject vs BehaviorSubject](#subject-vs-behaviorsubject)   
 [URL TREE](#urltree)   
+[forChild() vs forRoot()](#)   
 
 ***
 
@@ -105,4 +106,72 @@
          })
       );
    }
+   ```
+
+***
+
+### forChild() vs forRoot()
+
+* We can also move the feature components related route configuration away from the app (main) routing module. For that, in the router module for that feature component, you could add `forChild()`. 
+
+* Now `forRoot()` is only used once essentially, here in the app routing module where we use `forRoot()` to configure our root routes. In a feature module which you then plan on importing into your app module, you would use `forChild()` and this will automatically merge the child routing configuration with the root routes.
+
+* Feature Component
+   ```js
+   const appRoute: Routes = [
+      { path: '', component: ShoppingListComponent },
+      { path: '**', redirectTo: '/page-not-found' } */
+      { path: '**', component: PageNotFoundComponent, data: {message: 'Please double check the URL entered'} }
+   ];
+   @NgModule({
+      imports: [ RouterModule.forChild(appRoute) ],
+      exports: [ RouterModule ]
+   })
+   export class ShoppingListRouting {}
+   ```
+* Feature Module
+   ```js
+   @NgModule({
+      declarations: [
+         ShoppingListComponent,
+         ShoppingEditComponent
+      ],
+      imports: [
+         SharedModule,
+         FormsModule,
+         ShoppingListRouting
+      ]
+   })
+   export class ShoppingListModule {}
+   ```
+* App Routing
+   ```js
+   const recipesAppRoute: Routes = [
+      { path: '', redirectTo: '/recipes', pathMatch: 'full' },
+      // { path: 'recipes', loadChildren: './recipes/recipes.module#RecipesModule' }
+      { path: 'auth', loadChildren: () => import('./auth/auth.module').then((mod) => mod.AuthModule) },
+      { path: 'recipes', loadChildren: () => import('./recipes/recipes.module').then((mod) => mod.RecipesModule) },
+      { path: 'shopping-list', loadChildren: () => import('./shopping-list/shopping-list.module').then((mod) => mod.ShoppingListModule) },
+      { path: '**', component: PageNotFoundComponent, data: {message: 'Please double check the URL entered'} }
+   ];
+   @NgModule({
+      imports: [
+         RouterModule.forRoot(recipesAppRoute, { preloadingStrategy: PreloadAllModules })
+      ],
+      exports: [
+         RouterModule
+      ]
+   })
+   export class AppRoutingModule {}
+   ```
+* App Module
+   ```js
+   imports: [
+     BrowserModule,
+     FormsModule,
+     ReactiveFormsModule,
+     HttpClientModule,
+     AppRoutingModule,
+     SharedModule
+   ],
    ```
