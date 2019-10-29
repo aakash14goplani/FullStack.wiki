@@ -173,7 +173,7 @@ closePopUp(): void {
    ```
 
 4. Use this in template
+   * **Note**: Adding `ng-template` anywhere in template won't work, it has to be at top of HTML file i.e. line # 1
    ```html
    <ng-template appPlaceholder></ng-template>
-   <!-- Adding ng-template anywhere in template won't work, it has to be at top of HTML file i.e. line # 1 -->
    ```
