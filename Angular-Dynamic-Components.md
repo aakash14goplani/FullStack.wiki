@@ -85,7 +85,7 @@ closePopUp(): void {
 }
 ```
 ```html
-<app-alert-shared [message]="errorMessage" *ngIf="errorMessage.length > 0" (closePopUp)="closePopUp()"></app-alert-shared> -->
+<app-alert-shared [message]="errorMessage" *ngIf="errorMessage.length > 0" (closePopUp)="closePopUp()"></app-alert-shared>
 ```
 
 ***
@@ -103,7 +103,14 @@ closePopUp(): void {
    }
    ```
 
-2. Create component programatically
+2. Create component programatically:
+   * You need to use `ComponentFactoryResolver` to create component programatically and use `resolveComponentFactory(<component-name>)` method to create desired component.
+   * This method will return a component factory, not the component itself.
+   * Now with that factory, we can use that factory to create a concrete component but for this, we also need a place where we can attach it in our DOM.
+      * we can think of adding div with a local reference add here and with `@ViewChild`, we could get access to that but this is not how it works.
+      * Angular needs a `ViewContainerRef` which is essentially an object managed internally by Angular, which gives Angular a reference/pointer to a place in the DOM with which it can interact
+   * We can create a helper directive and now this directive needs to do one important thing, it needs to inject the `ViewContainerRef` and this automatically gives you access to the reference/pointer at the place where this directive is then used.
+      * **Note**: we need to turn this into a public property, so that we can access that `ViewContainerRef` from outside.
    ```js
    constructor(
     private authService: UserAuthService, private router: Router, private componentFactoryResolver: ComponentFactoryResolver) { }
