@@ -13,10 +13,10 @@
 ### [HTTP](Angular-HTTP)
 ### [Dynamic Components](Angular-Dynamic-Components)
 ### [Custom Elements](Angular-Custom-Elements)
-### [Modularization]()
+### [Modules](Angular-Modules)
 ### [Optimization]()
 ### [Deployment]()
-### [Testing]()
+### [Unit Testing - Jasmine]()
 
 ***
 
