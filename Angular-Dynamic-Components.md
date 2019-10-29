@@ -50,3 +50,44 @@ Dynamic components are essentially components which you create (programatically)
    ```
 
 * We can use this Alert functionality in 3 different ways:
+
+**Approach 1:** Not to use external component and display error message using local property variable
+
+```js
+errorMessage: string = '';
+...
+this.authObservable.subscribe(
+   responseData => {
+      this.errorMessage = '';
+      ...
+   },
+   errorMsg => {
+      this.errorMessage = errorMsg;
+      ...
+   }
+);
+```
+```html
+<div class="alert alert-danger center-align">
+    <p>An error occured:</p>
+    <span>{{ errorMessage }}</span>
+</div>
+```
+
+***
+
+**Approach 2:** Using `*ngif` to display dynamic components. RECOMMENDED.
+
+```js
+// same lines from approach-1 plus
+closePopUp(): void {
+    this.errorMessage = '';
+}
+```
+```html
+<app-alert-shared [message]="errorMessage" *ngIf="errorMessage.length > 0" (closePopUp)="closePopUp()"></app-alert-shared> -->
+```
+
+***
+
+**Approach 3:** Creating component programatically
