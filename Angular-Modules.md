@@ -50,7 +50,7 @@
    * So we can use the selector in our other components we declared here but if we would have another module with other components, then we could not use selectors of components defined here in components of that other module.
    * And therefore here, we have to export the router module with our route configuration, so that it really is not just available in this module which would not be helpful at all but that it is available in the app module.
 
-* For smaller applications, you can absolutely leave app the way it is, i.e. with just one module, it's certainly manageable but the bigger your application grows, you might want to split your code to have leaner modules that are easier to manage, easier to understand and also to enhance performance.
+For smaller applications, you can absolutely leave app the way it is, i.e. with just one module, it's certainly manageable but the bigger your application grows, you might want to split your code to have leaner modules that are easier to manage, easier to understand and also to enhance performance.
 
 ***
 
