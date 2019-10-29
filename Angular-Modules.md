@@ -1,9 +1,6 @@
 **Topics Covered**   
 [What are Modules](#what-are-modules)   
 [Analyzing App Module](#analyzing-app-module)   
-[](#)   
-[](#)   
-[](#)   
 
 ***
 
