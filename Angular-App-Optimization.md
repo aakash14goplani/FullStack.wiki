@@ -115,234 +115,28 @@ lazily, so we should only have this route where we use `loadChildren`, we must n
 
 ### Ahead of Time Compilation
 
-* We're nearing the end of this module and I want to concluded by diving into one of our optimization
+* Ahead of Time Compilation is the optimization technique we should perform before we ship our app to production.
 
-technique we can and should perform before we ship our app to production.
+* In our angular application we're of course writing some code in our templates that includes special angular syntax like `ngIf`, `ngFor` etc. which only angular understands.
 
-So before we deploy our built angular app onto a server and that is ahead of time where is this just
+* That's not a one to one snapshot that's going to get rendered into the real DOM instead angular will pass our templates and then update the real DOM based on the instructions we placed in our templates so all our components and our directives are in the end translated to commands that will be used to alter the real DOM JavaScript.
 
-in time compilation.
+* We make use of compilers to translate our angular code to JavaScript code, one such example is `ng serve` which is the angular compiler that is included in the angular framework.
 
-What's that.
+* It's a crucial part of the angular framework and it's actually quite big. The Angular compiler itself is written in JavaScript that reads your templates and actually translates all the logic there into concrete instructions that update the real DOM.
 
-Well in our angular application we're of course writing some code are angular code in our template code
+* This process is called **just in time compilation** because the angular templates are compiled just in time when the rendering occurs in your browser.
 
-and our templates of course include special angular syntax like energy f and g for NS on only angular
+* The obvious downside of this is that this compilation process takes time. The entire compiler is part of your angular application even though it has no purpose, it has nothing to do with your business logic other than bringing it onto the screen which arguably is important but still a bit annoying that it has to be part of your application.
 
-understands this D templates we're creating.
+* The good thing is it doesn't have to be part of your application since the angular compiler is responsible for converting your template code into your template instructions into JavaScript commands.
 
-That's not a one to one snapshot that's going to get rendered into the real Dom instead angular will
+* The browser understands we can do that during development as part of the build process and that process is called **ahead of time compilation** because we compile the angular templates ahead of the execution time. Then the angler template compiler runs during the build process before the app is deployed and not in the browser now.
 
-pass our templates and then update the real Dom based on the instructions we placed in our templates
+* The process by default uses the Just-in-Time compiler because that's better for debugging and fast updating of the running application and there's nothing wrong with that during development. We want to have a good development experience with rich error messages and so on but as soon as we're preparing ourselves for production we want to optimize our code as much as possible and shrink it to a small of a bunch less possible. And we do that with a command `ng build --prod`.
 
-so all our components and our directives are in the end translated to commands that will be used to
+* This command takes your angular application and now does not spin up a development server but it actually builds your entire app into a few files which you can then deploy. It uses ahead of time compilation.
 
-alter the real Dom javascript the browser doesn't understand our templates angular does.
-
-So we write our templates for angular because angular understands all these features so whilst we use
-
-the types of compiler to compile the types good code to JavaScript code which of course is understood
-
-by the browser we also have another compiler in that build process working behind the scenes as part
-
-of Angie's serve which is the angular compiler that is included in the angular framework.
-
-It's a crucial part of the angular framework and it's actually quite big.
-
-The Anglo compiler itself is written in Javascript.
-
-It's relatively large and it's part of the angular application you're seeing in the browser with N.G.
-
-serve so that angular compiler takes to compile javascript code and your templates and actually translates
-
-all the logic there into concrete instructions that update the real Dom D by default happens all in
-
-your browser because the angular compiler is part of the angler code you're shipping.
-
-This process is called just in time compilation because the angular templates are compiled just in time
-
-when the rendering occurs in your browser.
-
-So the angular compiler runs in the browser at runtime.
-
-The obvious downside of this is that this compilation process takes time.
-
-It's super fast but still it's a small performance hit anti angular compiler so the entire code that
-
-is just responsible for compiling your templates is not that small.
-
-It's actually quite large and it's part of your angular application even though it has no purpose it
-
-has nothing to do with your business logic other than bringing it onto the screen which arguably is
-
-important but still a bit annoying that it has to be part of your application.
-
-The good thing is it doesn't have to be part of your application since the angular compiler is responsible
-
-for converting your template code into your template instructions into javascript commands.
-
-The browser understands we can do that during development as part of the build process and that process
-
-is called ahead of time compilation because we compile the angular templates ahead of the execution
-
-time.
-
-Then the angler template compiler runs during the build process before the app is deployed and not in
-
-the browser now.
-
-The energy Cerf process as of now by default uses the Justin Time compiler because that's better for
-
-debugging and fast updating of the running application and there's nothing wrong with that during development.
-
-We have no problem with shipping a too big application where the compiler is part of the code because
-
-we're not optimizing the code size during development.
-
-We want to have a good development experience with rich error messages and so on but as soon as we're
-
-preparing ourselves for production and for building our angular app for production to then upload it
-
-on a server we want to optimize our code as much as possible and shrink it to a small of a bunch less
-
-possible.
-
-And we do that with a command you'll also see in the deployment section I quit.
-
-And you serve here.
-
-We do it with energy build but there you actually add dash dash profit for production.
-
-This command takes your angular application and now does not spin up a development server where you
-
-can see it but it actually builds your entire app into a few files which you can then deploy.
-
-Now showed the deployment process in a separate module but let's already execute this command because
-
-this automatically does an important optimization for you.
-
-It uses ahead of time compilation.
-
-You don't need to configure anything special.
-
-That's the great thing.
-
-It works out of the box but it does it for you.
-
-And here we now get an error.
-
-Property control does not exist on time.
-
-Abstract control in your recipe added component.
-
-This error didn't occur earlier because it just in time compiler is a bit more forgiving than the ahead
-
-of time compiler does ahead of time compiler does some extra checks.
-
-And here it found code it didn't understand.
-
-So let's have a look at the recipe component H timeout file.
-
-There the problem is this part this part works with the just in time compiler but the ahead of time.
-
-Compiler basically does not understand that disk part here recipe form get ingredients gives us back
-
-a form array that has a controls property it doesn't know what we get back here it knows we get back
-
-an abstract control form array is an abstract control but basically an extended version with this extra
-
-controls property Abra controls don't have a controls property and that is the problem ahead of time
-
-compiler has the solution is to remove that code from the template and move it into the typescript code
-
-there we can add a new getter property let's say here with the Get keyword and then we named as ingredients
-
-controls a getter property is like a function which you can use like a property in a template you can
-
-set a value to it though you can only read it that's a achieved by using to get key word here in front
-
-of the property name the signature then looks like the function signature with the parentheses in it
-
-curly races and then there we return this recipe form get ingredients and now to inform typescript about
-
-the type of this and that we know that it will be a form array we wrap this part here into an extra
-
-pair of parentheses and add s form array here form array needs to be imported from add a lot forms.
-
-This is a typescript instruction that tells typescript all is good.
-
-This term here or this expression here will resolve to a form array and therefore it does not complain
-
-about us using controls here.
-
-Now we're returning this and therefore the only thing we did is we made this more type secure might
-
-seem redundant but it is important for the ahead of time compiler to not fail anymore.
-
-Now we can use ingredient controls to scatter property here in the place where we previously had that
-
-code snippet.
-
-And now if we save that and we rerun energy bill brought now this will actually work.
-
-Let's wait for this to finish and hear this.
-
-Now before we have a look at what this generated let's all the rerun energy serve here to see whether
-
-Dad all works and to again have a look at the development filed sizes which were quite big if you remember.
-
-Let's wait for this to build.
-
-Here it is.
-
-Let's log in real quick here.
-
-Go to the recipes module fetch the recipes and then maybe also added one to see that the edit page really
-
-still works.
-
-That looks good.
-
-Let's create a new recipe where we add an ingredient.
-
-So this all works without errors.
-
-Now that is good of course.
-
-Let's now have a look at what this energy built command generated
-
-it generated a new dist folder.
-
-This folder control contains a folder with your project name.
-
-And then there you got multiple files which are basically which basically contain the content of your
-
-application so your code files.
-
-But now bundled and optimized and decreased in size as much as possible to be as small as possible.
-
-Let me actually inspect this here in the my finder or in the Windows Explorer.
-
-We have a look at this.
-
-And there you see these files are much smaller.
-
-Remember that in development we can see it here actually in the network tab.
-
-If I reload this page we do have files which are free Dot.
-
-Eight megabytes big and one megabyte.
-
-Now here if we have a look at these files they're way smaller they shrank significantly in size because
-
-of all these optimizations and ahead of time compilation is one important optimization because it removes
-
-the angular compiler from the final bundle which is super important and huge of course.
-
-So definitely always build your application with energy build dashes broad before you want to deploy
-
-it somewhere.
-
-But speaking off that deployment is also something we'll focus on next in this course.
+* You don't need to configure anything special. That's the great thing. It works out of the box but it does it for you. It generates a new `dist` folder. This folder control contains a folder with your project name and then there you got multiple files which are basically which basically contain the content of your application so your code files, bundled and optimized and decreased in size as much as possible to be as small as possible.
 
 ![Aot vs JIY](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/ahead_of_time_compilation.png)
