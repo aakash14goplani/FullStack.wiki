@@ -6,17 +6,9 @@
 
 
 
-01:20.670 --> 01:26.810
-Now I've simplified the code here but basically we have this property total votes and this method that
+Now I've simplified the code here but basically we have this property total votes and this method that would change the value of this property.
 
-01:26.810 --> 01:29.130
-would change the value of this property.
-
-01:29.180 --> 01:32.000
-Now we can test this component in isolation.
-
-01:32.000 --> 01:36.560
-So we think of it as a plain typescript class another an angular component.
+Now we can test this component in isolation. So we think of it as a plain typescript class another an angular component.
 
 01:36.560 --> 01:38.290
 So we don't care that it has a template.
