@@ -1,7 +1,4 @@
 * In general we have three types of tests:
-   1. unit tests
-   2. integration test
-   3. end to end testing.
 
 ### Unit Testing
 
