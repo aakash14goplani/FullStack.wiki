@@ -301,100 +301,14 @@
 
 ### Spies
 
-WEBVTT
+* In this section we're going to take a look at an example of a component that uses a service to make calls to the backend. This is a simplified implementation wherein we fetch property values by calling the server and getting the list of to-do items.
 
-00:02.400 --> 00:07.450
-OK in this lecture we're going to take a look at an example of a component that uses a service to make
+* So what should we test here. Let's see what's happening in this matter. You're calling service that `getTodo()` method which returns an observable & subscribes to the observable and then initialize the to-do's property. So in our unit test we want to call this method and then we want to assert that the two those properties initialized.
 
-00:07.450 --> 00:08.940
-calls to the backend.
+* However you're not going to use this service here because the service is going to make calls to the backend and this is against a definition of a unit test because in unit tests we don't want to touch the file system or a database or call back on services. We want to isolate a component from external resources. 
 
-00:09.360 --> 00:14.680
-So in the services folder open up to those component.
+* You test if you're going to give this component a fake service. This service is not going to make back on calls it's just going to return as simple observable.
 
-00:14.770 --> 00:22.790
-So this is a simplified implementation of a two component in N-G on any method we initialize to reduce
-
-00:22.800 --> 00:27.120
-property by calling the server and getting the list of to do items.
-
-00:27.210 --> 00:35.650
-We also have an Add method and a delimiter in this lecture we're going to focus only on energy on it.
-
-00:35.650 --> 00:37.400
-So what should we test here.
-
-00:37.600 --> 00:39.530
-Let's see what's happening in this matter.
-
-00:39.740 --> 00:45.580
-You're calling service that get to do method which returns an observable that subscribes to the observable
-
-00:46.210 --> 00:49.090
-and then initialize the Tutu's property.
-
-00:49.390 --> 00:55.120
-So in our unit test we want to call this method engine in it and then we want to assert that the two
-
-00:55.120 --> 00:56.800
-those properties initialized.
-
-00:57.130 --> 01:01.870
-However you're not going to use this service here because the service is going to make calls to the
-
-01:01.870 --> 01:02.590
-backend.
-
-01:02.740 --> 01:07.990
-And this is against a definition of a unit test because in unit tests we don't want to touch the file
-
-01:07.990 --> 01:11.790
-system or a database or call back on services.
-
-01:11.980 --> 01:15.650
-We want to isolate a component from external resources.
-
-01:16.120 --> 01:21.010
-So you know you test if you're going to give this component a fake service.
-
-01:21.060 --> 01:26.470
-This service is not going to make back on calls it's just going to return as simple observable.
-
-01:26.470 --> 01:35.380
-So let's go ahead and do it open up our spec file first I'm going to declare our service here to do
-
-01:35.380 --> 01:38.220
-a service.
-
-01:38.270 --> 01:45.750
-Now listen shall is a service to a new instance of to do service here in the constructor.
-
-01:45.750 --> 01:49.820
-We need to pass an instance of the age to Tupas service and angular.
-
-01:50.160 --> 01:55.440
-I'm not going to import this class here because the constructor of this class would require additional
-
-01:55.440 --> 01:56.380
-arguments.
-
-01:56.580 --> 01:59.730
-So it's going to make our tests that are very complicated.
-
-02:00.180 --> 02:01.890
-So I'm just going to cheat here and pass.
-
-02:01.890 --> 02:02.430
-No.
-
-02:02.690 --> 02:07.150
-And it doesn't really matter because we're not going to use that a deeper service anyway.
-
-02:07.260 --> 02:12.010
-I'm going to change the implementation of get to use method in the service.
-
-02:12.150 --> 02:14.440
-You're going to see that in a second.
 
 02:14.460 --> 02:21.690
 So here is our service and now this initialized our component new to Dewes component and pass the service
