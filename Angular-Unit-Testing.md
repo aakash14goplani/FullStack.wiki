@@ -136,6 +136,98 @@
 
 ### Setup and Tear down
 
+* We have vote component that has a property `totalVotes` and methods that modify the value of this property. The pattern we have here is state change. So in a lot of components we have methods that modify the state of the components. 
+   ```js
+   @Component({
+      selector: 'app-vote',
+      templateUrl: './vote.component.html',
+      styleUrls: ['./vote.component.css']
+   })
+   export class VoteComponent {
+      totalVotes = 0;
+      voteChanged = new EventEmitter<number>();
+
+      upVote() {
+         this.totalVotes++;
+         this.voteChanged.emit(this.totalVotes);
+      }
+
+      downVote() {
+         this.totalVotes--;
+      }
+   }
+   ```
+
+* Note that the name of our suite is `VoteComponent`, that's the system under test. Now let's write a couple of specs. So this `VoteComponent` should increment totalVotes when up voted.
+
+* So here I am going to create an instance of the `VoteComponent`, call the `upVote()` method and then expect that component that total votes to be 1.
+   ```js
+   describe('VoteComponent', () => {
+      let component: VoteComponent;
+
+      it('should increment vote counter when upvoted', () => {
+         component.upVote();
+         expect(component.totalVotes).toBe(1);
+      });
+   });
+   ```
+
+* This is how we test this method. Now this really is you see here represent a structure that you see in a lot of unit tests we call the structure Triple A which stands for **Arrange-Act-Assert**.
+
+* So the first line here is there any part where we initialize the system under test. In this case we are creating an instance of the vote component.
+   ```js
+   let component: VoteComponent;
+   ```
+
+* The second part is the act which often involves calling a method or a function.
+   ```js
+   component.upVote();
+   ```
+
+* And the third part is the assertion.
+   ```js
+   expect(component.totalVotes).toBe(1);
+   ```
+
+* Now let's write the second test. So it should decrement `totalVotes` went down voted
+   ```js
+   it('should decrement vote counter when downvoted', () => {
+     component.downVote();
+     expect(component.totalVotes).toBe(-1);
+   });
+   ``` 
+
+* However there is a problem with this test. If you run this test the second one is going to fail because in the first one we're up voting. So the value of total votes is going to be 1.  And this means in the second test the value of total votes is going to be zero not negative one.
+
+* So the problem we have here is that our tests have side effect the execution of one test can impact the execution of other tests. And with this our test will break quite often which is really painful. We don't want fragile tests remember. So how can we solve this problem.
+
+* These two tests these two tests have something in common - The initialization of our vote components and this initialization is only one line of code so it's not a big deal but sometimes when working with more complex objects the initialization may involve a few lines of code.
+
+* We can refactor these tests and move this initialization to a single place so we are not duplicating it in each test. The solution is to use the `beforeEach()` function. So in Jasmine We have another function called `beforeEach()` as the argument we pass a function here and our test runner is going to call this function before each test.
+   ```js
+   describe('VoteComponent', () => {
+      let component: VoteComponent;
+
+      beforeEach(() => {
+         component = new VoteComponent();
+      });
+
+      it('should increment vote counter when upvoted', () => {
+         component.upVote();
+         expect(component.totalVotes).toBe(1);
+      });
+
+      it('should decrement vote counter when downvoted', () => {
+         component.downVote();
+         expect(component.totalVotes).toBe(-1);
+      });
+   });
+   ```
+
+* We also have `afterEach()` and it has the same signature. It takes a function that will be called after each test and this is a place where you do cleanup.
+
+* So in automated testing terms we refer to what we write in the `beforeEach()` function as the set up and what we write in the `afterEach()` function as the tear down.
+
 ***
 
 ### Forms
