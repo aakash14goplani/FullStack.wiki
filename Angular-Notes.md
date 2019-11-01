@@ -16,7 +16,7 @@
 ### [Modules](Angular-Modules)
 ### [Optimization - Lazy Loading](Angular-App-Optimization)
 ### [Deployment - Firebase & GitHub](Deploy-Angular-App)
-### [Unit Testing - Jasmine](Angular-Unit-Testing-using-Jasmine)
+### [Unit Testing - Jasmine](Angular-Testing:-Overview)
 
 ***
 
