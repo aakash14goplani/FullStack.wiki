@@ -232,149 +232,165 @@
 
 ### Forms
 
-WEBVTT
+* Now let's take a look and an example of a form.
+   ```js
+   export class FormsComponent {
+      form: FormGroup;
+      constructor() {
+         this.form = new FormGroup({
+            name: new FormControl(null, Validators.required),
+            email: new FormControl(null, [Validators.required, Validators.email])
+         });
+      }
+   }
+   ```
 
-00:02.810 --> 00:03.020
-All right.
+* Now what should we test here, well there are two things that we need to assert.
+   * One is then when this component is initialized we'll have a form group with to form control objects and they should be called name and email because this is what our template expects.
+   * The second test is around the validator for this name & email control. We want to ensure that this name & email fields or this name control is required.
 
-00:03.020 --> 00:05.710
-Now let's take a look and an example of a form.
+* Now the first test: form component should create a form with two controls. So we should expect this to be true or we can use another function here `toBeTruthy()`.
+   ```js
+   describe('FormsComponent', () => {
+      let component: FormsComponent;
 
-00:06.050 --> 00:08.450
-So open this folder.
+      beforeEach(async(() => {
+         component = new FormsComponent();
+      }));
 
-00:08.570 --> 00:09.000
-Look at this.
+      it('should create a form with two controls', () => {
+         expect(component.form.contains('name')).toBeTruthy();
+         expect(component.form.contains('email')).toBeTruthy();
+      });
+   });
+   ```
 
-00:09.060 --> 00:15.930
-To do foreign component again this is another pattern that you see and a lot of real world applications.
-
-00:15.960 --> 00:22.790
-So in the constructor they're using the form builder object to create a form group with to form controls.
-
-00:23.040 --> 00:27.630
-And we're assuming the template for this component is going to use this form object.
-
-00:27.630 --> 00:29.640
-Now what should we test here.
-
-00:29.640 --> 00:32.660
-Well there are two things that we need to assert.
-
-00:32.670 --> 00:38.850
-One is then when this component is initialized we'll have a form group with to form control objects
-
-00:39.020 --> 00:45.250
-and they should be called name and email because this is what our template expects.
-
-00:45.310 --> 00:50.100
-The second test is around the validator for this name control.
-
-00:50.440 --> 00:55.090
-We want to ensure that this name field or this name control is required.
-
-00:55.120 --> 01:02.200
-So the right to test here open up the spec file in the before each function you're going to initialize
-
-01:02.200 --> 01:03.490
-our component.
-
-01:03.490 --> 01:06.580
-So new to form component.
-
-01:06.580 --> 01:10.790
-Now here we need to pass an instance of the form builder class.
-
-01:10.900 --> 01:24.850
-So on a top gameport form builder from any of our forms and then pass that here.
-
-01:24.890 --> 01:32.820
-Now the first test so to do form component should create a form with two controls.
-
-01:32.870 --> 01:38.750
-Now in this test we're not going to have a range act an assert because we are very fine the initial
-
-01:38.750 --> 01:40.270
-state of this component.
-
-01:40.430 --> 01:42.380
-You're not acting on it.
-
-01:42.440 --> 01:44.980
-So let's go straight to the assertion part.
-
-01:44.970 --> 01:48.480
-Expect component that form.
-
-01:48.480 --> 01:50.370
-This is a form group.
-
-01:50.370 --> 01:57.380
-And here we have a method called contains which takes the name and it returns true if you have a control
-
-01:57.380 --> 01:58.620
-with that thing.
-
-01:58.670 --> 02:09.180
-So we should expect this to be true or we can use another function here to be truthy.
-
-02:09.220 --> 02:13.720
-Now in this particular case it doesn't make a difference which one of these methods you use.
-
-02:13.920 --> 02:15.800
-So it's more of your personal preference.
-
-02:16.670 --> 02:21.980
-Now I'm going to duplicate this line and change the name of the second control to e-mail.
-
-02:22.400 --> 02:24.020
-That's our first test.
-
-02:24.080 --> 02:31.580
-Now do a second test this component should make the name control required.
-
-02:31.590 --> 02:33.550
-See how my tests are descriptive.
-
-02:33.720 --> 02:37.790
-Each test clearly explains what you're testing for.
-
-02:38.100 --> 02:42.640
-Now the implementation so component that form.
-
-02:43.050 --> 02:52.240
-Here we have another method get and with this we can get a form control inside this form group.
-
-02:52.340 --> 02:55.430
-So let's control that.
-
-02:55.450 --> 02:59.830
-Now I'm going to act on Schwall that set value.
-
-02:59.920 --> 03:03.040
-I'm going to give it an empty string at this point.
-
-03:03.040 --> 03:11.880
-This control should be invalid so we can expect that control that valid to be faulty.
-
-03:11.890 --> 03:13.410
-Simple as that.
-
-03:13.410 --> 03:17.100
-Now if instead of required we have a different validator.
-
-03:17.130 --> 03:23.070
-Something more complex we could potentially have more than one test and test that control with different
-
-03:23.070 --> 03:24.300
-inputs.
-
-03:24.300 --> 03:28.710
-Next we're going to take a look at another example that involves using an even emitter.
+* Now for second test this component should make the name & email control required.
+   ```js
+   it('should make name control required', () => {
+      expect(component.form.get('name').setValue('')).toBeFalsy();
+   });
+   ```
 
 ***
 
 ### Event Emitters
+
+WEBVTT
+
+00:02.040 --> 00:06.640
+OK now let's take a look and an example of a component that uses an event meter.
+
+00:06.770 --> 00:11.450
+So open up this folder and look at the vote component.
+
+00:11.620 --> 00:15.800
+And here's a slightly modified version of the vote component from The Last Lecture.
+
+00:15.880 --> 00:20.580
+So we have this property here vote change which is an event ometer.
+
+00:20.770 --> 00:26.000
+So often we use that as an output property in angular components.
+
+00:26.010 --> 00:30.610
+But in this section we don't worry about this decorator because we're not working with templates so
+
+00:31.270 --> 00:32.980
+let's simplify the code.
+
+00:33.040 --> 00:38.140
+Now when we vote this component should raise an event called for change.
+
+00:38.290 --> 00:41.490
+And in the event data we should have the total votes.
+
+00:41.800 --> 00:42.560
+Let's test it.
+
+00:43.930 --> 00:46.530
+So let's go to the spec file.
+
+00:46.670 --> 00:50.860
+I've initialized the component in the before each function.
+
+00:50.910 --> 00:53.080
+So let's go straight to the test.
+
+00:53.130 --> 00:59.980
+This component should raise vote changed event when a voter.
+
+01:00.080 --> 01:01.100
+How do we do that.
+
+01:01.550 --> 01:04.310
+Well component that vote changed.
+
+01:04.340 --> 01:09.320
+This is an event S-meter and even amateurs are observables.
+
+01:09.320 --> 01:10.780
+So we can subscribe to them.
+
+01:12.140 --> 01:17.710
+And here we can get the event that is raised in the event we have the total votes.
+
+01:17.780 --> 01:19.100
+So here we can add a function.
+
+01:19.100 --> 01:24.930
+TV as in total votes goes to that we can declare a variable here.
+
+01:26.880 --> 01:29.400
+And initialize it to No.
+
+01:29.470 --> 01:36.380
+Now when you subscribe to this observable we can set this total vote variable to what we get from the
+
+01:36.380 --> 01:38.290
+event.
+
+01:38.300 --> 01:40.770
+So this is our arr. part.
+
+01:40.970 --> 01:47.410
+Now this act component darte a vote and analysts assert.
+
+01:47.640 --> 01:53.860
+So one way to do that is to expect total votes dot.
+
+01:54.030 --> 02:00.540
+Now here we have a property called not and all the functions you have seen so far like to be to be falsie
+
+02:00.540 --> 02:05.230
+to be true to be greater than and so on all of them are available here as well.
+
+02:05.250 --> 02:15.450
+So here we can use to be no so expect total vote not to be not that this is a little bit generic and
+
+02:15.450 --> 02:20.310
+sometimes I prefer it to be a little bit more specific because there might be a bug in our component
+
+02:20.730 --> 02:23.050
+that would send the total votes in favor.
+
+02:23.120 --> 02:26.490
+It may send a different value with this assertion.
+
+02:26.490 --> 02:29.920
+This test would still pass even though we have a bug in our component.
+
+02:30.180 --> 02:32.570
+So I prefer it to be a little bit more specific here.
+
+02:33.560 --> 02:38.920
+So I'm going to change this assertion to expect total votes to be won.
+
+02:39.800 --> 02:44.440
+So this is how we test Outwood properties which are event ammeters.
+
+02:44.560 --> 02:49.920
+Next we're going to take a look and an example of a component that uses a service to call back an API.
 
 ***
 
