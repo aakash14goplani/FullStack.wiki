@@ -110,7 +110,7 @@
 
 * Now this test is a little bit more general and if I change the message from Welcome to hi in the future this test will still pass the same principle applies when testing arrays.
 
-** Testing Arrays**
+**Testing Arrays**
 
 * So here we have `getCurrencies()`, a simple function that returns an array of three strings.
    ```js
