@@ -232,6 +232,146 @@
 
 ### Forms
 
+WEBVTT
+
+00:02.810 --> 00:03.020
+All right.
+
+00:03.020 --> 00:05.710
+Now let's take a look and an example of a form.
+
+00:06.050 --> 00:08.450
+So open this folder.
+
+00:08.570 --> 00:09.000
+Look at this.
+
+00:09.060 --> 00:15.930
+To do foreign component again this is another pattern that you see and a lot of real world applications.
+
+00:15.960 --> 00:22.790
+So in the constructor they're using the form builder object to create a form group with to form controls.
+
+00:23.040 --> 00:27.630
+And we're assuming the template for this component is going to use this form object.
+
+00:27.630 --> 00:29.640
+Now what should we test here.
+
+00:29.640 --> 00:32.660
+Well there are two things that we need to assert.
+
+00:32.670 --> 00:38.850
+One is then when this component is initialized we'll have a form group with to form control objects
+
+00:39.020 --> 00:45.250
+and they should be called name and email because this is what our template expects.
+
+00:45.310 --> 00:50.100
+The second test is around the validator for this name control.
+
+00:50.440 --> 00:55.090
+We want to ensure that this name field or this name control is required.
+
+00:55.120 --> 01:02.200
+So the right to test here open up the spec file in the before each function you're going to initialize
+
+01:02.200 --> 01:03.490
+our component.
+
+01:03.490 --> 01:06.580
+So new to form component.
+
+01:06.580 --> 01:10.790
+Now here we need to pass an instance of the form builder class.
+
+01:10.900 --> 01:24.850
+So on a top gameport form builder from any of our forms and then pass that here.
+
+01:24.890 --> 01:32.820
+Now the first test so to do form component should create a form with two controls.
+
+01:32.870 --> 01:38.750
+Now in this test we're not going to have a range act an assert because we are very fine the initial
+
+01:38.750 --> 01:40.270
+state of this component.
+
+01:40.430 --> 01:42.380
+You're not acting on it.
+
+01:42.440 --> 01:44.980
+So let's go straight to the assertion part.
+
+01:44.970 --> 01:48.480
+Expect component that form.
+
+01:48.480 --> 01:50.370
+This is a form group.
+
+01:50.370 --> 01:57.380
+And here we have a method called contains which takes the name and it returns true if you have a control
+
+01:57.380 --> 01:58.620
+with that thing.
+
+01:58.670 --> 02:09.180
+So we should expect this to be true or we can use another function here to be truthy.
+
+02:09.220 --> 02:13.720
+Now in this particular case it doesn't make a difference which one of these methods you use.
+
+02:13.920 --> 02:15.800
+So it's more of your personal preference.
+
+02:16.670 --> 02:21.980
+Now I'm going to duplicate this line and change the name of the second control to e-mail.
+
+02:22.400 --> 02:24.020
+That's our first test.
+
+02:24.080 --> 02:31.580
+Now do a second test this component should make the name control required.
+
+02:31.590 --> 02:33.550
+See how my tests are descriptive.
+
+02:33.720 --> 02:37.790
+Each test clearly explains what you're testing for.
+
+02:38.100 --> 02:42.640
+Now the implementation so component that form.
+
+02:43.050 --> 02:52.240
+Here we have another method get and with this we can get a form control inside this form group.
+
+02:52.340 --> 02:55.430
+So let's control that.
+
+02:55.450 --> 02:59.830
+Now I'm going to act on Schwall that set value.
+
+02:59.920 --> 03:03.040
+I'm going to give it an empty string at this point.
+
+03:03.040 --> 03:11.880
+This control should be invalid so we can expect that control that valid to be faulty.
+
+03:11.890 --> 03:13.410
+Simple as that.
+
+03:13.410 --> 03:17.100
+Now if instead of required we have a different validator.
+
+03:17.130 --> 03:23.070
+Something more complex we could potentially have more than one test and test that control with different
+
+03:23.070 --> 03:24.300
+inputs.
+
+03:24.300 --> 03:28.710
+Next we're going to take a look at another example that involves using an even emitter.
+
 ***
 
 ### Event Emitters
