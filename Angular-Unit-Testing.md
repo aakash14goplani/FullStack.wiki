@@ -84,6 +84,137 @@
 
 ### Strings and Arrays
 
+WEBVTT
+
+00:02.270 --> 00:06.070
+Are now let's see how we can test strings and arrays.
+
+00:06.560 --> 00:09.740
+So in a second folder arrays and strings.
+
+00:09.740 --> 00:12.820
+Let's take a look at this great function.
+
+00:12.850 --> 00:16.640
+So a very simple function would give it a name and it returns.
+
+00:16.660 --> 00:18.200
+Welcome plus that name.
+
+00:19.320 --> 00:26.720
+So once again I'm going to create a new file greet that spec the Ts and to save time I'm going to copy
+
+00:26.720 --> 00:26.810
+it.
+
+00:26.810 --> 00:28.150
+Describe block here.
+
+00:29.550 --> 00:31.280
+Now what are we going to test here.
+
+00:32.470 --> 00:40.680
+Well we want to ensure that the name that we give to this function is in the outputs so it should include
+
+00:41.010 --> 00:47.330
+the name in the message or the output.
+
+00:47.360 --> 00:51.370
+Once again I'm going to import the function of the are OK.
+
+00:51.450 --> 01:03.770
+Now back here call greets KOS-MOS to it and then we expect the result to be Welkom Marsh.
+
+01:03.770 --> 01:05.820
+Now there is a problem with this test.
+
+01:05.900 --> 01:09.130
+This test is too specific.
+
+01:09.200 --> 01:13.940
+So if one day I come back here and I decide to add an exclamation mark here.
+
+01:15.980 --> 01:18.050
+This test is going to break.
+
+01:18.050 --> 01:21.740
+We don't want fragile tests that break often.
+
+01:21.760 --> 01:26.620
+So instead of checking for the exact message I'm going to check for the existence of my name in the
+
+01:26.620 --> 01:27.940
+output.
+
+01:27.940 --> 01:34.920
+So I'm going to replace this with to contain.
+
+01:35.100 --> 01:39.960
+Now this test is a little bit more general and if I change the message from Wellcome to high in the
+
+01:39.960 --> 01:46.540
+future this test will still pass the same principle applies when testing arrays.
+
+01:46.540 --> 01:48.580
+Let's take a look at another example.
+
+01:49.500 --> 01:52.140
+So here we have good currencies.
+
+01:52.370 --> 01:56.220
+A simple function that returns an array of three strings.
+
+01:56.220 --> 02:01.920
+If I want to write a test for this function I just want to assert that the result includes these items.
+
+02:01.920 --> 02:04.540
+U.S. dollars Australian dollars and euro.
+
+02:04.800 --> 02:10.440
+But I don't care about their exact position because if in the future I decide to change the order of
+
+02:10.440 --> 02:13.660
+these items in disarray and sort them alphabetically.
+
+02:13.710 --> 02:17.240
+I don't want my test to Brekke.
+
+02:17.270 --> 02:25.110
+So once again it currencies that spank the Ts.
+
+02:25.120 --> 02:28.810
+Now once again I'm going to copy paste some code from the next lecture.
+
+02:28.810 --> 02:31.060
+You're going to have a spec file ready for you.
+
+02:31.120 --> 02:32.990
+So you don't have to type it from scratch.
+
+02:34.500 --> 02:35.990
+Here's our test suite.
+
+02:35.990 --> 02:42.510
+Now almost right to test it should return the support to currencies
+
+02:46.440 --> 02:52.520
+I'm going to import to function on the top and then call it your get currencies.
+
+02:53.370 --> 02:54.620
+Store the results here.
+
+02:56.640 --> 03:07.840
+Now I'm going to expect this result to contain U.S. dollars duplicate Australian dollars and Euro order
+
+03:07.900 --> 03:09.420
+does not matter.
+
+03:09.440 --> 03:09.630
+All right.
+
+03:09.660 --> 03:13.210
+From the next lecture you're going to start testing angular components.
+
 ***
 
 ### Setup and Tear down
