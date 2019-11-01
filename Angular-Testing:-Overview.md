@@ -1,4 +1,4 @@
-* In general we have three types of tests:
+In general we have three types of tests:
 
 ### Unit Testing
 
