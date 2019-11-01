@@ -12,6 +12,8 @@
 
 * While unit testing, we think of code as a plain typescript class and not an angular component. So we don't care that it has a template. Example, if the method was responsible for changing the state of this class so we can call this method in our test and then inspect the value of the property if it's updated properly. That means this method is working.
 
+* [Deep Dive](Angular-Unit-Testing)
+
 ***
 
 ### Integration Testing
