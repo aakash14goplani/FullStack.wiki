@@ -276,19 +276,9 @@
 
 ### Event Emitters
 
-WEBVTT
+* Let's take a look and an example of a component that uses an event emitters. We will reuse `VoteComponent` from [last]() section
 
-00:02.040 --> 00:06.640
-OK now let's take a look and an example of a component that uses an event meter.
-
-00:06.770 --> 00:11.450
-So open up this folder and look at the vote component.
-
-00:11.620 --> 00:15.800
-And here's a slightly modified version of the vote component from The Last Lecture.
-
-00:15.880 --> 00:20.580
-So we have this property here vote change which is an event ometer.
+* We have this property here voteChange which is an event ometer.
 
 00:20.770 --> 00:26.000
 So often we use that as an output property in angular components.
