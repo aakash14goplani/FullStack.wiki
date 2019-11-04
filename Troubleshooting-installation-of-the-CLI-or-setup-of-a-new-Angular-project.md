@@ -2,7 +2,7 @@ A lot of problems are solved by making sure you're using the latest version of N
 
 **Updating NodeJS**: `wget https://nodejs.org/download/release/latest/win-x64/node.exe -OutFile 'C:\Program Files (x86)\nodejs\node.exe'`. Make sure `wget.exe` is placed under `C:\Windows\System32` folder   
 
-**Updating npm**: `npm install -g npm`   
+**Updating npm**: `npm install -g npm@latest`   
 
 **Installing Typescript** `npm install -g typescript`   
 
