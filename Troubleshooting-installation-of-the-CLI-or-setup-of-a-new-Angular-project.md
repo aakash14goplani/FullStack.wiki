@@ -4,7 +4,7 @@ A lot of problems are solved by making sure you're using the latest version of N
 
 **Updating npm**: `npm install -g npm@latest`   
 
-**Installing Typescript** `npm install -g typescript`   
+**Installing Typescript** `npm install -g typescript@latest`   
 
 **Updating the CLI**: 
 ```
