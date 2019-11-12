@@ -19,6 +19,7 @@
    [`resolve`](#resolve)   
    [`canLoad`](#canload)   
 [Location Strategies](#location-strategies)   
+[MISC: Routing Cycle and others](#miscellaneous)
 
 ***
 
@@ -915,6 +916,14 @@ URL | Pattern
    - Hash mode URL: `http://localhost:4200/#/servers`
 
 * What this hashtag will do is, it informs your web server, hey only care about the part in this URL before this hashtag, so all the parts thereafter will be ignored by your web server. Therefore this will run even on servers which don't return the `index.html` file in case of `404` errors because they will only care about the part in front of the hashtag. By default and the part after the hashtag can now be parsed by your client i.e. Angular.
+
+[^ Back to Top ^](#topics-covered)
+
+***
+
+### Miscellaneous
+
+[Article](https://blog.angularindepth.com/the-three-pillars-of-angular-routing-angular-router-series-introduction-fb34e4e8758e)   
 
 [^ Back to Top ^](#topics-covered)
 
