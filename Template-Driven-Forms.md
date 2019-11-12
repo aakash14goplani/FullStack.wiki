@@ -18,6 +18,7 @@
    * [Submitting and Using the Form](#submitting-and-using-the-form)
    * [Form State](#form-state)
    * [Adding Validations](#adding-validations)
+   * [Adding Custom Validations](#adding-custom-validations)
    * [Set default values in Forms](#set-default-values-in-forms)
    * [Two way data binding in Forms](#two-way-data-binding-in-forms)
    * [Group Form Controls](#group-form-controls)
@@ -170,6 +171,12 @@
    <input type="email" id="email" class="form-control" ngModel name="email" required email #emailInput="ngModel">
    <span class="help-block" *ngIf="!emailInput.valid && emailInput.touched">Please enter a valid email</span>
    ```
+***
+
+### Adding Custom Validations
+
+[Article](https://www.truecodex.com/course/angular-6/create-a-custom-validators-for-template-driven-forms-and-reactive-forms-in-angular-7)
+
 ***
 
 ### Set default values in Forms
