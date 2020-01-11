@@ -1,4 +1,4 @@
-**Topics Covered:**
+**Topics Covered:**   
 [Firebase](#firebase)   
 [GitHub](#gitHub)   
 
