@@ -1,3 +1,9 @@
+**Topics Covered:**
+[Firebase](#firebase)   
+[GitHub](#gitHub)   
+
+***
+
 ### Firebase
 
 1. Run `ng build --prod` and this builds the entire Angular application for production, optimizes everything and gives you an output which you can deploy onto a static server.
