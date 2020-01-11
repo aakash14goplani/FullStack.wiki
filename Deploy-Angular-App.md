@@ -27,13 +27,19 @@ URL: https://angular-practice-166c4.firebaseapp.com/
 
 1. `ng build --prod --base-href https://USERNAME.github.io/REPOSITORY_NAME/ --output-path docs`
 
-2. `git push origin`
+2. `git add docs/*`
 
-3. Login to GitHub > Repository > Settings > Publish GitHub Pages > branch: master branch/docs folder
+3. git commit -m "some_message"
 
-4. Install Git pages package: `npm i angular-cli-ghpages --save-dev`
+4. `git push`
 
-5. `npx ngh --dir=dist/[PROJECT-NAME]`
+5. Login to GitHub > Repository > Settings > Publish GitHub Pages > branch: master branch/docs folder
+
+6. Install Git pages package: `npm i angular-cli-ghpages --save-dev`
+
+7. `npx ngh --dir=dist/[PROJECT-NAME]`
+
+**Note** When deploying for first time, follow all steps and then on later deployments follow step 1 - 4 only.   
 
 URL: https://aakash14goplani.github.io/AngularPractice/   
 [Reference](https://codinglatte.com/posts/angular/deploying-angular-apps-github-pages/)
