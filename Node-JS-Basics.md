@@ -1,10 +1,11 @@
 ### Topics Covered
 
-[Introduction](#introduction)
+[Introduction](#introduction)   
+[REPL](#repl)   
 
 ***
 
-### Introduction
+#### Introduction
 
 * We have our users using a client computer with a browser, their mobile phone with a browser and there we can use html, css javascript in the browser to create webpages. Now they visit a page, mypage.com and they send a request to do so, for example by entering a url in the browser, a request is sent to that url. Now there, this server comes into play.
 
@@ -31,3 +32,19 @@
 * We also use it or we therefore also use it to run all our business logic, so not just to listen to incoming requests but to then work with the requests data, work with files, work with databases.
 
 * Alternatives to nodejs would be things like Python, also with frameworks like flask or Django or PHP with frameworks like laravel maybe or standalone vanilla PHP of course and more, asp.net, Ruby on Rails, all that stuff, these basically are all replacements for nodejs or nodejs can be a replacement for them.
+
+***
+
+#### REPL
+
+* There are two different ways of executing your node code.
+
+* One way of executing it is the REPL. The REPL is what you use if you just type node into your terminal. REPL stands for:
+   * Read => reading user input
+   * Eval => evaluating user input
+   * Print => outputting a result
+   * Loop => returning and waiting for new input
+
+* The alternative to running codes is that you execute files.
+
+* When you execute files, we write our code in advance and we can always execute it and when we build a real app, we want to save our code of course in files which we can then deploy in the end which we could share with other developers and where we can also pause our work and pick up later and where we never lose the code we write. But the REPL is a great playground because we can use that to run some commands, to try out certain things because we execute code as we write it.
