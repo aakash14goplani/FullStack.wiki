@@ -20,128 +20,14 @@
 
 ![Image_1](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Node/introduction_1.png)
 
-Now one important side note at this point of time, nodejs is not limited to running code on a server,
+* One important side note at this point of time, nodejs is not limited to running code on a server, we can execute any javascript code with nodejs and often that is code that runs on a server and is executed upon incoming requests but you also often use nodejs for other code, for example for local utility scripts or build tools.
 
-it's a javascript runtime and you even saw a first demo which did not do anything where we needed a
+* If you worked with let's say react or angular or vue or anything of that kind, you actually used nodejs indirectly a lot for all the build processes these languages or frameworks needed because nodejs is a great tool for writing utility scripts.
 
-browser right,
+* You have access to the file system so you can write and read and manipulate files and this allows you to do a lot of utility stuff on your computer that is never exposed to the public.
 
-we didn't spin up a server there,
+* In general and that is the most popular thing you do with nodejs though, you use it in the context of web development and server side code. So you use it to run a server and actually and that is an important difference to PHP for example, with nodejs you don't just write the code that is running on your server, you also write the server yourself, so the code that takes the incoming requests and routes them to your well other code. In PHP, you have extra tools like apache or nginx which run the servers which listen to incoming requests and then execute your php code, here nodejs does both.
 
-we didn't do anything which we would have reached through a browser.
+* We also use it or we therefore also use it to run all our business logic, so not just to listen to incoming requests but to then work with the requests data, work with files, work with databases.
 
-We'll do that a lot throughout the course but we haven't done it thus far because it's just a javascript runtime,
-
-we can execute any javascript code with nodejs and often that is code that runs on a server and is
-
-executed upon incoming requests
-
-but you also often use nodejs for other code, for example for local utility scripts or build tools.
-
-If you worked with let's say react or angular or vue or anything of that kind, you actually used nodejs
-
-indirectly a lot for all the build processes
-
-these languages or frameworks needed because nodejs is a great tool for writing utility
-
-scripts.
-
-You have access to the file system so you can write and read and manipulate files
-
-and this allows you to do a lot of utility stuff on your computer that is never exposed to the public
-
-and I just want you to know that
-
-and I'll even have a section this course where I dive a little bit more in such build tools and non
-
-server side language usages of nodejs.
-
-In general and that is the most popular thing you do with nodejs though, you use it in the context
-
-of web development and server side code.
-
-So you use it to run a server
-
-and actually and that is an important difference to PHP
-
-for example, with nodejs you don't just write the code that is running on your server,
-
-you also write the server yourself,
-
-so the code that takes the incoming requests and routes them to your well other code. In PHP,
-
-you have extra tools like apache or nginx which run the servers which listen to incoming requests and
-
-then execute your php code, here
-
-nodejs does both.
-
-It does
-
-that listening
-
-and it then also does whatever you want to do in your code,
-
-so that's important and that's something you'll see in action soon.
-
-We also use it or we therefore also use it to run all our business logic,
-
-so not just to listen to incoming requests but to then work with the requests data, work with files,
-
-work with databases, all that fun stuff
-
-nodejs is capable of and we'll do all that in this course obviously.
-
-And we also handle the response side not just incoming requests, you will also learn how you use nodejs
-
-to send back data to your clients,
-
-be that html pages,
-
-html pages with dynamic content or data only in the format of json or xml or even files.
-
-So this is what we use nodejs and what we will dive heavily into in this course.
-
-Alternatives to nodejs would be things like Python,
-
-also with frameworks like flask or Django or PHP with frameworks like laravel maybe or standalone vanilla
-
-PHP of course and more, asp.net, Ruby on Rails, all that stuff, these basically are all replacements
-
-for
-
-nodejs or nodejs can be a replacement for them and there is no clear winner.
-
-All these languages are capable of doing the same kind of stuff
-
-and of course they differ in some technical regards but in general, it's great to have that broad variety.
-
-The huge advantage or one huge advantage of nodejs is that it uses Javascript, a language which you
-
-need so much in modern web development
-
-for all the frontend, for some build tools and if you then can also use it on the server side,
-
-you don't need to learn a bunch of different languages,
-
-you can use one and the same language and then use that for your server side code too.
-
-This is why nodejs is a great language to learn,
-
-you get so much efficiency out of it,
-
-it's also a highly performant and popular language.
-
-There are so many jobs out there for nodejs,
-
-there never was a better time to learn it.
-
-It's used in so many environments,
-
-also for a lot of cutting edge stuff but in general, nodejs is a great solution,
-
-it's trending,
-
-it's fast, it's efficient and it makes sure that you only need to learn one language to write all the
-
-code you need in a modern web application.
+* Alternatives to nodejs would be things like Python, also with frameworks like flask or Django or PHP with frameworks like laravel maybe or standalone vanilla PHP of course and more, asp.net, Ruby on Rails, all that stuff, these basically are all replacements for nodejs or nodejs can be a replacement for them.
