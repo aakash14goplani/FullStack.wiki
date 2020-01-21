@@ -1,13 +1,16 @@
 ### Topics Covered
 
-[Introduction](#introduction)   
-[REPL](#repl)   
-[Creating Server](#creating-server)   
-[Life Cycle](#life-cycle)   
+* [Introduction](#introduction)   
+* [REPL](#repl)   
+* [Creating Server](#creating-server)   
+* [Life Cycle](#life-cycle)   
+* [Request](#request)
+   * [Request Structure and Methods]()
+   * []()
 
 ***
 
-#### Introduction
+### Introduction
 
 * We have our users using a client computer with a browser, their mobile phone with a browser and there we can use html, css javascript in the browser to create webpages. Now they visit a page, mypage.com and they send a request to do so, for example by entering a url in the browser, a request is sent to that url. Now there, this server comes into play.
 
@@ -37,7 +40,7 @@
 
 ***
 
-#### REPL
+### REPL
 
 * There are two different ways of executing your node code.
 
@@ -53,7 +56,7 @@
 
 ***
 
-#### Creating Server
+### Creating Server
 
 * Now I want to create a server through nodejs. We need to import some functionality because the way javascript works both for the browser and nodejs, there is a handful of functions and objects we can use globally without importing anything into the file but generally, most functionalities aren't available by default, to not pollute our global namespace with all these reserved keywords and names basically and also to make it very obvious in each file on which functionalities this file depends and thus far, this file does not depend on anything.
 
@@ -88,7 +91,7 @@ server.listen(4200, 'localhost');
 
 ***
 
-#### Life Cycle
+### Life Cycle
 
 * In the last lecture we wrote our first little nodejs server. nodejs went through the entire file, parsed the code, registered the variables and functions and so on, so it basically read our entire code and started executing it. But then something important happened, we never left that program.
 
@@ -119,4 +122,18 @@ server.listen(4200, 'localhost');
 
 ***
 
-#### Request
+### Request
+
+#### Request Structure and Methods
+   
+* Request object is the object nodejs generated for us with all the data of the incoming request. It has several methods, of which three are important: `method`, `url` and `headers`
+   ```js
+   const server = http.createServer((req, res) => {
+   console.log('req url :', req.url);
+   console.log('res headers :', req.headers);
+   console.log('req method :', req.method);
+   ```
+
+#### Sending Responses
+
+* 
