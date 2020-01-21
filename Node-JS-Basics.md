@@ -129,9 +129,10 @@ server.listen(4200, 'localhost');
 * Request object is the object nodejs generated for us with all the data of the incoming request. It has several methods, of which three are important: `method`, `url` and `headers`
    ```js
    const server = http.createServer((req, res) => {
-   console.log('req url :', req.url);
-   console.log('res headers :', req.headers);
-   console.log('req method :', req.method);
+      console.log('req url :', req.url);
+      console.log('res headers :', req.headers);
+      console.log('req method :', req.method);
+   });
    ```
 
 #### Sending Responses
