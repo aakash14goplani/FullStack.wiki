@@ -2,6 +2,8 @@
 
 [Introduction](#introduction)   
 [REPL](#repl)   
+[Creating Server](#creating-server)   
+[Life Cycle](#life-cycle)   
 
 ***
 
@@ -48,3 +50,42 @@
 * The alternative to running codes is that you execute files.
 
 * When you execute files, we write our code in advance and we can always execute it and when we build a real app, we want to save our code of course in files which we can then deploy in the end which we could share with other developers and where we can also pause our work and pick up later and where we never lose the code we write. But the REPL is a great playground because we can use that to run some commands, to try out certain things because we execute code as we write it.
+
+***
+
+#### Creating Server
+
+* Now I want to create a server through nodejs. We need to import some functionality because the way javascript works both for the browser and nodejs, there is a handful of functions and objects we can use globally without importing anything into the file but generally, most functionalities aren't available by default, to not pollute our global namespace with all these reserved keywords and names basically and also to make it very obvious in each file on which functionalities this file depends and thus far, this file does not depend on anything.
+
+* Now there are a couple of core modules nodejs ships with and as you can also install third party modules which do not ship with node. We'll use that http module and to use it, we need to import it. We do this by creating a new constant and you could create a var or use let too.
+```js
+const http = require('http');
+```
+* Now this is simply the way you import files in nodejs, `require` either takes a path to another file. By the way, a path to one of your files always has to start with `./` for relative path or `/` if it's an absolute path. Core module imports do not need slash. If you omit `./` or `/` at the beginning, it will not look for a local file, so even if you had a file named `http.js`, it would not import this file.
+
+* So now we got this imported and now we can start using functionalities from that global module
+```js
+const server = http.createServer();
+```
+
+* Most importantly, it has the `createServer()` method which creates a server. This method takes a `RequestListener` as an argument. A `RequestListener` simply is a function that will execute for every incoming request so let's define such a function. 
+```js
+const server = http.createServer((req, res) => {
+    console.log('req :', req);
+    console.log('res :', res);
+});
+```
+* The `RequestListener` receives a request which is of type incoming message and a response object, so in short nodejs automatically gives us some object that represents the incoming request and allows us to read data from that request and it gives us an object response which we can use to return a response to whoever sent that request.
+
+* We pass that function to create server and therefore, node will execute this function whenever a request reaches our server. **This is an event driven architecture** nodejs uses heavily.
+   * You work a lot with such setups or such code snippets where you tell node if X happens, do Y, so in this case if a request comes, please execute this function.
+
+* To reach that server, we can call and one method is `listen()` that actually starts a process where nodejs will not immediately exit our script but where nodejs will instead keep this running to listen, that's why the method is named like this for incoming requests.
+```js
+server.listen(4200, 'localhost');
+```
+* Now `listen()` as you can see takes a couple of arguments, optional arguments, the first one is the port on which you want to listen. Second one is a hostname, by default, this will be the name of the machine this is running on, so for our local machine, this is `localhost` by default.
+
+***
+
+#### Life Cycle
