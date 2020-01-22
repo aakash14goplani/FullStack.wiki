@@ -6,7 +6,7 @@
 * [Life Cycle](#life-cycle)   
 * [Request](#request)
    * [Request Structure and Methods]()
-   * []()
+   * [Sending Response]()
 
 ***
 
@@ -137,4 +137,21 @@ server.listen(4200, 'localhost');
 
 #### Sending Responses
 
-* 
+* We need to set headers to sent response:
+```js
+const server = http.createServer((req, res) => {
+    res.setHeader('Content-Type', 'text/html');
+    res.setHeader('Aakash', 'Goplani');
+    res.write('<html>');
+    res.write('<head><title>Node JS Basics</title></head>');
+    res.write('<body>');
+    res.write('<h1>Node JS Tutorial</h1>');
+    res.write('</body>');
+    res.write('</html>');
+    res.end();
+});
+server.listen(4200, 'localhost');
+```
+* Now if we go to `http://localhost:4200` we'll see the corresponding response.
+
+* Note: We now also need to tell node once we're done with creating that response and we do this by calling `end()`. We can still call write but this will result in an error because we must not change the response after we ended it because this is basically the part where we will send it back to the client, nodejs will send it back to the client.
