@@ -6,7 +6,7 @@
 * [Life Cycle](#life-cycle)   
 * [Request](#request)
    * [Request Structure and Methods]()
-   * [Sending Response]()
+   * [Sending Response](#sending-responses)
 
 ***
 
