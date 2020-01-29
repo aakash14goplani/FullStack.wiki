@@ -111,104 +111,27 @@ const server = http.createServer(req, res) => {
 * To work with these incoming chunks, you use a buffer which is simply a construct that allows you to hold multiple chunks and work with them. 
 
 * We do this by going to our request and registering an event listener. The event I want to listen to here is the **data event** that will be fired whenever a new chunk is ready to be read. The second argument here is a function that should be executed for every data event i.e. for every incoming data piece.
-   ```js
-     const body = [];
-     req.on('data', (chunk) => {
-         body.push(chunk);
-     });
-   ```
+```js
+const body = [];
+req.on('data', (chunk) => {
+   body.push(chunk);
+});
+```
 
 * Now we need to register another event listener and that is the **end listener**, this will be fired once it's done parsing the incoming requests data or the incoming requests in general. Here it will again execute a function we define as a second argument and in this function, we can now rely on all the chunks being read in and they're all stored in the body now.
-   ```js
-        return req.on('end', () => {
-            const parsedBody = Buffer.concat(body).toString();
-            fs.writeFile('message.txt', parsedBody.split('=')[1], (error) => {
-                if (!error) {
-                    res.statusCode = 302;
-                    res.setHeader('Location', '/');
-                    return res.end();
-                } else {
-                    console.log('error occurred: ', error);
-                }
-            });
-        });
-   ```
+```js
+return req.on('end', () => {
+   const parsedBody = Buffer.concat(body).toString();
+   fs.writeFile('message.txt', parsedBody.split('=')[1], (error) => {
+      if (!error) {
+         res.statusCode = 302;
+         res.setHeader('Location', '/');
+         return res.end();
+      } else {
+         console.log('error occurred: ', error);
+      }
+   });
+});
+```
 
 * Now to interact with this we now need to buffer them. So here I'll now create a new constant, `parsedBody` and there I will use the buffer object which is available globally, to concat my data chunks. So this will in the end create a new buffer and add all the chunks from inside my body to it.
-
-The first one is coming from this console log
-
-and you see that is a chunk, that is a chunk we can't work with
-
-but now the parsed body receives or yields this line and that is something we can work with and it's
-
-message equals something because we named our input here message
-
-and as I said, that form will automatically send the request where it takes all the input data and
-
-puts it into the request body as key value pairs where the names assigned to the inputs are the keys
-
-and the values are what the user entered and that is what we have here,
-
-a key value pair separating the key from the value with an equal sign.
-
-Now and with that, we can now work with that and finally store the input in our file and we can do that
-
-here in request on, request on
-
-end to be precise by creating a new constant, message, taking the parsed body and splitting it on the equal
-
-sign and then taking the element with the index one which is the second element in the resulting array
-
-which is the element on the right of the equal sign.
-
-And now we can move write file sync into the end function,
-
-we don't want to execute it here because this will actually run before this function is called
-
-because here we just register a function to be called in the future,
-
-it's not executed immediately,
-
-remember node doesn't wait and pause, it will not block the script execution,
-
-it just registers this as a to-be-executed action
-
-and then right away continues.
-
-So if we have something that depends on the incoming data, we have to move it into the event listener
-
-too so that it's also part of the to-be-executed code
-
-sometimes in the future and doesn't run too early
-
-and now we can write message to the message.txt file.
-
-Let's now restart this file one more time
-
-and enter
-
-hello here and hit send
-
-and now if you look into message text, we see hello, you see the exclamation mark was encoded.
-
-Now that is something we can worry about later
-
-but in general, this worked just fine.
-
-And if you're now totally frightened by how complex nodejs is, this is the raw logic, we'll later
-
-use expressjs which hides all that raw logic
-
-but to understand why we use that, you first of all need to understand what is happening and why using
-
-tools like expressjs which will make all of this much easier are great.
-
-So with that, we've got our basic logic down,
-
-let's now dive again into that event listener and writing files thing because there is something really
-
-important you have to understand.
-
-***
-
