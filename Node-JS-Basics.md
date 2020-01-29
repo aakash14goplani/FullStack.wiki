@@ -158,4 +158,91 @@ server.listen(4200, 'localhost');
 
 * [List of request and response headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers)
 
-#### 
+#### Routing Requests
+
+* Let's say for `/` or `/aakash`, we want to load a page and perform some action. We can do this by parsing the url.
+```js
+const server = http.createServer(req, res) => {
+   const url = req.url;
+   if (url === "/" || "/aakash") {
+        res.write('<html>');
+        ...
+        res.write('</html>');
+        return res.end();
+    }
+   ...
+}
+```
+to be precise
+
+and then we define the method,
+
+the http method that should be used and there we previously saw if we expand this, that we get a get request
+
+which is the default if we enter a url,
+
+well here we are not entering a url instead we want to send a so-called post request. There is a limited
+
+set of http words you can use, get and post are the two most important ones. A get request is automatically
+
+sent
+
+when you click a link or enter a url, a post request has to be set up by you by creating such a form,
+
+there also are some other ways by using javascript but we'll ignore them for now.
+
+So in html we create such a form and we defined that the method should be post and this will send a
+
+post request to /message and the cool thing about form is it will not just send such a request,
+
+it will also look into the form, detect any inputs or related elements like selects
+
+we might have
+
+and if we give that input a name which we should, message, it will also automatically put that message
+
+into the request it sends to our server.
+
+So now here when we visit just localhost 3000 slash nothing, we will return a response where
+
+we render this html code.
+
+Now let's also put a return statement in front of res end. This is not required to return a response
+
+but to return from this anonymous function and to not continue this code because we return prior to
+
+it
+
+and this will quit the function execution. And we must do this because I told you that after res end,
+
+we must not call any other res writes or res set headers
+
+but this what happens if we not return because then it would just continue execution with these lines.
+
+I don't want that,
+
+if we make it into the if statement,
+
+we should also quit here,
+
+we should exit out of this function. With this let's restart the server by quitting it with control c and
+
+restarting it with node app.js
+
+and let's reload this page on localhost 3000 slash nothing
+
+and we see my input and the send button here.
+
+Again not super pretty but it's working.
+
+Now let's make sure that if we enter something and we hit send,
+
+we see this, that we now not only see this but that something else happens.
+
+By the way we do see this because now the url is /message and /message does not make
+
+it into this if statement and therefore this code runs.
+
+But we want to do something else
+
+so let's do that in the next lectures.
