@@ -10,6 +10,7 @@
    * [Sending Response](#sending-responses)
    * [Routing Requests](#routing-requests)
    * [Redirecting Requests](#redirecting-requests)
+   * [Parsing Request Data](#parsing-request-data)
 
 ***
 
@@ -197,3 +198,19 @@ const server = http.createServer(req, res) => {
 
 #### Redirecting Requests
 
+* To redirecting a request, we set the response code to 302 and set the header `Location` to the target URL where the user should be redirected to, in this case, it is `/`.
+   ```js
+   const server = http.createServer(req, res) => {
+      const url = req.url;
+      const method = req.method;
+      if (url === "/" && method === "POST") {
+          res.statusCode = 302;
+          res.setHeader('Location', '/');
+          return res.end();
+       }
+      ...
+   }
+   ```
+* And important, as before return this so that we don't execute remaining lines otherwise we will get an error.
+
+#### Parsing Request Data
