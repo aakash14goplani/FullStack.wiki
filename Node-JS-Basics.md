@@ -4,13 +4,7 @@
 * [REPL](#repl)   
 * [Global Objects](#global-objects)
 * [Creating Server](#creating-server)   
-* [Event Loop](#event-loop)   
-* [Request](#request)
-   * [Request Structure and Methods](#request-structure-and-methods)
-   * [Sending Response](#sending-responses)
-   * [Routing Requests](#routing-requests)
-   * [Redirecting Requests](#redirecting-requests)
-   * [Parsing Request Data](#parsing-request-data)
+* [Event Loop](#event-loop)
 
 ***
 
