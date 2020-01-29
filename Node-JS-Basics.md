@@ -2,8 +2,9 @@
 
 * [Introduction](#introduction)   
 * [REPL](#repl)   
+* [Global Objects](#global-objects)
 * [Creating Server](#creating-server)   
-* [Life Cycle](#life-cycle)   
+* [Event Loop](#event-loop)   
 * [Request](#request)
    * [Request Structure and Methods](#request-structure-and-methods)
    * [Sending Response](#sending-responses)
@@ -49,22 +50,32 @@ There are two different ways of executing your node code:
 
 ***
 
-### Creating Server
+### Global Objects
 
-* Now I want to create a server through nodejs. We need to import some functionality because the way javascript works both for the browser and nodejs, there is a handful of functions and objects we can use globally without importing anything into the file but generally, most functionalities aren't available by default, to not pollute our global namespace with all these reserved keywords and names basically and also to make it very obvious in each file on which functionalities this file depends and thus far, this file does not depend on anything.
+* Nodejs provides handful of functions and objects we can use globally without importing. E.g. `require()`, `__dirname` etc. [complete list](https://nodejs.org/docs/latest-v11.x/api/globals.html)
 
-* Now there are a couple of core modules nodejs ships with and as you can also install third party modules which do not ship with node. We'll use that http module and to use it, we need to import it. We do this by creating a new constant and you could create a var or use let too.
+* If we need any other modules apart from global objects but those modules are part for core Node JS environment, we can always import them. This is how we import packages/modules in Node:
 ```js
 const http = require('http');
 ```
-* Now this is simply the way you import files in nodejs, `require` either takes a path to another file. By the way, a path to one of your files always has to start with `./` for relative path or `/` if it's an absolute path. Core module imports do not need slash. If you omit `./` or `/` at the beginning, it will not look for a local file, so even if you had a file named `http.js`, it would not import this file.
 
-* So now we got this imported and now we can start using functionalities from that global module
+* **For importing files**: Now a path to one of your files always has to start with `./` for relative path or `/` if it's an absolute path. Core module imports do not need slash. If you omit `./` or `/` at the beginning, it will not look for a local file, so even if you had a file named `http.js`, it would not import this file.
 ```js
+const http = require('http'); // importing core module
+const http = require('./http'); // importing a file name `http`
+```
+
+***
+
+### Creating Server
+
+*  We'll use that http module and to use it, we need to import it. We do this by creating a new constant and you could create a var or use let too.
+```js
+const http = require('http');
 const server = http.createServer();
 ```
 
-* Most importantly, it has the `createServer()` method which creates a server. This method takes a `RequestListener` as an argument. A `RequestListener` simply is a function that will execute for every incoming request so let's define such a function. 
+* `http` has the `createServer()` method which creates a server. This method takes a `RequestListener` as an argument. A `RequestListener` simply is a function that will execute for every incoming request so let's define such a function. 
 ```js
 const server = http.createServer((req, res) => {
     console.log('req :', req);
@@ -82,27 +93,7 @@ server.listen(4200, 'localhost');
 ```
 * Now `listen()` as you can see takes a couple of arguments, optional arguments, the first one is the port on which you want to listen. Second one is a hostname, by default, this will be the name of the machine this is running on, so for our local machine, this is `localhost` by default.
 
-***
-
-### Life Cycle
-
-* In the last lecture we wrote our first little nodejs server. nodejs went through the entire file, parsed the code, registered the variables and functions and so on, so it basically read our entire code and started executing it. But then something important happened, we never left that program.
-
-* The reason for this is an important concept in nodejs called the **event loop**, this is basically a loop process which is managed by nodejs which keeps on running as long as there is work to do you could say, it keeps on running as long as there are event listeners registered.
-
-* We did register one event listener and we never unregistered is that incoming request listener we passed or we set up with the help of create server.
-```js
-http.createServer((req, res) => { ... });
-```
-* We passed a function to create server and that is basically an ongoing event listener, one we didn't un-register from and we shouldn't because our server should of course stay up and running.
-
-* So our core node application basically is managed by this event loop. nodejs uses such an event driven approach for all kinds of stuff, for example when we later access a database, you will see that there we also basically send that please insert some data request and then we register some function that should be executed once it's done. 
-
-* nodejs uses this pattern because it actually executes single threaded javascript. So the entire node process basically uses one thread on our computer it's running on. Now as you might guess if we create a server with nodejs, it should of course be able to handle multiple, thousands, tens of thousands or hundreds of thousands of incoming requests and if it would always pause and then do something with that request, this would not be that great hence it uses this event loop concept where in the end it always keeps on running and just executes code when a certain event occurs so that in general it's always available. 
-
-* It is super fast in handling these requests and actually behind the scenes, it does some multi-threading by leveraging the operating system.
-
-* If you eventually were to unregister and you can do this with `process.exit()`, it would end and we can see that too.
+* By calling `createServer()` method we have registered an event and if you eventually were to unregister and you can do this with `process.exit()`, it would end and we can see that too.
 ```js
 const server = http.createServer((req, res) => {
     console.log('req :', req);
@@ -115,11 +106,27 @@ server.listen(4200, 'localhost');
 
 ***
 
+### Event Loop
+
+* The **event loop**, this is basically a loop process which is managed by nodejs which keeps on running as long as there is work to do you could say, it keeps on running as long as there are event listeners registered.
+
+* It uses such an event driven approach for all kinds of stuff because it actually executes single threaded javascript. So the entire node process basically uses one thread on our computer it's running on. Now as you might guess if we create a server with nodejs, it should of course be able to handle multiple, thousands, tens of thousands or hundreds of thousands of incoming requests and if it would always pause and then do something with that request, this would not be that great hence it uses this event loop concept where in the end it always keeps on running and just executes code when a certain event occurs so that in general it's always available. 
+
+* It is super fast in handling these requests and actually behind the scenes, it does some multi-threading by leveraging the operating system.
+
+* [Must read article on Event Loop](https://blog.risingstack.com/node-js-at-scale-understanding-node-js-event-loop/)
+
+* [Event Loop Phases](https://medium.com/the-node-js-collection/what-you-should-know-to-really-understand-the-node-js-event-loop-and-its-metrics-c4907b19da4c)
+
+***
+
 ### Request
+
+Request object is the object nodejs generated for us with all the data of the incoming request.
 
 #### Request Structure and Methods
    
-* Request object is the object nodejs generated for us with all the data of the incoming request. It has several methods, of which three are important: `method`, `url` and `headers`
+*  It has several methods, of which three are important: `method`, `url` and `headers`
    ```js
    const server = http.createServer((req, res) => {
       console.log('req url :', req.url);
@@ -148,3 +155,7 @@ server.listen(4200, 'localhost');
 * Now if we go to `http://localhost:4200` we'll see the corresponding response.
 
 * Note: We now also need to tell node once we're done with creating that response and we do this by calling `end()`. We can still call write but this will result in an error because we must not change the response after we ended it because this is basically the part where we will send it back to the client, nodejs will send it back to the client.
+
+* [List of request and response headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers)
+
+#### 
