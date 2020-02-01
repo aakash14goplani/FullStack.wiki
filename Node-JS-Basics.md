@@ -146,6 +146,8 @@ server.listen(4200, 'localhost');
    * Internally nodejs keeps track of its open event listeners and it basically has a counter, references which it increments by 1 for every new callback that is registered, it reduces that counter by 1 for every event listener that it doesn't need anymore.
    *  We can call the `process.exit()` function as well to exit from the loop/code.
 
+![Event Loop Phases](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Node/event_loop_phases.png)
+
 * [Event Loop Phases](https://medium.com/the-node-js-collection/what-you-should-know-to-really-understand-the-node-js-event-loop-and-its-metrics-c4907b19da4c)
 
 ***
@@ -170,6 +172,8 @@ server.listen(4200, 'localhost');
 * Worker pool is responsible for all the heavy lifting, it is kind of totally detached of your javascript code and it runs on different threads, it can spin up multiple threads, it's closely intervened with your operating system you're running the app on.
 
 * The only connection to the event loop is that once the worker is done executing is operation, it will trigger the callback for that read file operation and since the event loop is responsible for the events and the callbacks, this will in the end, end-up in the event loop, so there nodejs will then basically execute the appropriate callback.
+
+![node js internals](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Node/node_internal_working.png)
 
 * **Security Aspect with Node JS**
    * If we have two incoming request simultaneously, data between them would not be shared. It would be completely Atomic operation.
