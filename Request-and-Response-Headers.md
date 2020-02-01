@@ -7,6 +7,7 @@ Request object is the object nodejs generated for us with all the data of the in
 * [Routing Requests](#routing-requests)
 * [Redirecting Requests](#redirecting-requests)
 * [Parsing Request Data](#parsing-request-data)
+* [Exporting a Module](#exporting-a-module)
 
 ***
 
@@ -137,3 +138,26 @@ return req.on('end', () => {
 * Now to interact with this we now need to buffer them. So here I'll now create a new constant, `parsedBody` and there I will use the buffer object which is available globally, to concat my data chunks. So this will in the end create a new buffer and add all the chunks from inside my body to it.
 
 ***
+
+### Exporting a Module
+
+```js
+/* file 1 (routes.js): exporting */
+const routeHandling = (req, res) => {...});
+...
+module.exports = routeHandling;
+
+/* file 2 (app.js): importing */
+const routes = require('./routes');
+const server = http.createServer(routes);
+
+/* You can also export module as an Object */
+module.exports.handler = routeHandling
+module.exports.text = "text"
+module.exports.aakash = "goplani"
+
+...
+
+const server = http.createServer(routes.handler); // multiple export
+console.log(routes.text + ' ...' + routes.aakash);
+```
