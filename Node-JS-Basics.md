@@ -5,6 +5,7 @@
 * [Global Objects](#global-objects)
 * [Creating Server](#creating-server)   
 * [Event Loop](#event-loop)
+* [Blocking vs Non Blocking Process]()
 
 ***
 
@@ -114,3 +115,16 @@ server.listen(4200, 'localhost');
 * [Must read article on Event Loop](https://blog.risingstack.com/node-js-at-scale-understanding-node-js-event-loop/)
 
 * [Event Loop Phases](https://medium.com/the-node-js-collection/what-you-should-know-to-really-understand-the-node-js-event-loop-and-its-metrics-c4907b19da4c)
+
+* [Youtube video](https://www.youtube.com/watch?v=8aGhZQkoFbQ)
+
+***
+
+### Blocking vs Non Blocking Process
+
+* [Refer this Article](https://bytearcher.com/articles/blocking-vs-non-blocking-in-node.js/)
+* Also read about what are [worker threads](https://bytearcher.com/articles/not-everything-goes-to-worker-threads/) in node JS
+
+***
+
+### 
