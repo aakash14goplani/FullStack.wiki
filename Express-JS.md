@@ -2,19 +2,16 @@
 
 * [Express JS- Intro](#express-js-intro)
 * [Middleware](#middleware)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
+* [Listening to Request and Sending Response](#listening-to-request-and-sending-response)
+* [Handling different routes](#handling-different-routes)
+* [Parsing incoming requests](#parsing-incoming-requests)
+* [Conditional implementation of Middleware](#conditional-implementation-of-middleware)
+* [Express Routes](#express-routes)
+* [Add 404 Page](#add-404-page)
+* [Filter Path](#filter-path)
+* [Serving HTML pages](#serving-html-pages)
+* [Navigation](#navigation)
+* [Serving static files](#serving-static-files)
 
 ***
 
@@ -78,4 +75,75 @@
 
 ***
 
-### 
+### Listening to Request and Sending Response
+
+* Express has `send()` method to send response to end user. The `send()` method does couple of stuff behind the scenes:
+   * it set default header of `text/html`, only if we haven't set it, otherwise it would leave our default.
+   * it does a bunch of checks to see if we're using outdated versions of that function.
+   * it basically analyzes what kind of data you are sending. If it's a string data, it sets the `contentType` to html but only if we haven't set it yet, otherwise it would leave our default. If we have other values like a number, a boolean and so on, it would actually set it to binary or JSON data.
+
+*  We can pass app to that create server method but instead we can also just use app and call listen and this will do both these things for us, it calls `http.createServer()` and passes itself as handler.
+   ```js
+   const server = http.createServer(handler);
+   server.listen(4200, 'localhost');
+
+   /* CAN BE REPLACED  BY */
+   const app = express();
+   app.listen(4200, 'localhost');
+   ```
+
+***
+
+### Handling different routes
+
+* 
+
+***
+
+### Parsing incoming requests
+
+* 
+
+***
+
+### Conditional implementation of Middleware
+
+* 
+
+***
+
+### Express Routes
+
+* 
+
+***
+
+### Add 404 Page
+
+* 
+
+***
+
+### Filter Path
+
+* 
+
+***
+
+### Serving HTML pages
+
+*
+
+***
+
+### Navigation
+
+* 
+
+***
+
+### Serving static files
+
+*
+
+***
