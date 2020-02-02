@@ -163,7 +163,7 @@
    res.redirect('/');
    ```
 
-* Request doesn't try to parse the incoming request body. To do that, we need to register a parser and we do that by adding another middleware and you typically do that before your route handling middlewares because the parsing of the body should be done no matter where your request ends up. 
+* Request provides `body` property which is raw in nature as it doesn't try to parse the incoming request body. To do that, we need to register a parser and we do that by adding another middleware and you typically do that before your route handling middlewares because the parsing of the body should be done no matter where your request ends up. 
 
 * Now for that we can install a third party package **Body Parser**, `npm install --save body-parser`, and we can import that.
    ```js
