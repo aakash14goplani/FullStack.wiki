@@ -3,6 +3,7 @@
 * [What is NPM](#what-is-npm)
 * [Initializing and Running NPM scripts](#initializing-and-running-npm-scripts)
 * [Installing Third Party Packages](#installing-third-party-packages)
+* [Working with NODEMON](#working-with-nodemon)
 
 ***
 
@@ -61,3 +62,6 @@ npm install nodemon
       ```js
       npm install -g nodemon
       ```
+   * In package.json file, look for `script` section and update `start` key with `nodemon app.js`
+
+   * So if you now run `npm start`, this will simply start the nodemon.
