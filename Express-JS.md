@@ -96,13 +96,81 @@
 
 ### Handling different routes
 
-* 
+* Middleware to handle url `/`
+   ```js
+   app.use('/', (req, res, next) => {
+      console.log("handling `/` requests");
+   });
+   ```
+   * the first argument, which is optional, is path that we're looking for, this allows us to filter out certain requests. 
+   * then we have the callback.
+
+* Middleware to handle url `/add-product`
+   * we simply duplicate our middleware and  place it BEFORE the first middleware (i.e. the one with `/`) and replace the first argument with the required path:
+      ```js
+      app.use('/add-product', (req, res, next) => {
+         console.log("handling `/add-product` requests");
+      });
+      ```
+   * Now why before this middleware and not after it? Because the request goes through the file from top to bottom and if we don't call `next()`, it's not going to the next middleware.
+   * The `/` middleware handles all the request that starts with `/`, `/add-product` also starts with `/`. This means we'll never reach the middleware designed for `/add-product`.
+   * Only way to reach is to place `/add-product` above `/`.
+   * **ORDERING of middleware in your file is very crucial**  
+   * if we have a middleware that should be applied to all requests, we would simply add it on top of all the other middlewares, otherwise middleware's should be placed keeping in mind the order of execution
 
 ***
 
 ### Parsing incoming requests
 
-* 
+**Extract data from incoming requests**
+
+* Middleware that sends data via POST request:
+   ```js
+   app.use('/add-product', (req, res, next) => {
+      res.send(`
+        <html>
+            <head><title>Add Product</title></head>
+            <body>
+                <form method="POST" action="/product">
+                    Product Name: <input type="text" name="productName">
+                    <button type="submit">Submit</button>
+                </form>
+            </body>
+        </html>
+      `);
+   });
+   ```
+
+* Middleware that parses data from POST request
+   ```js
+   const bodyParser = require('body-parser');
+   
+   app.use(bodyParser.urlencoded({extended: false}));
+
+   app.use('/product', (req, res, next) => {
+     console.log('Product Added: ', req.body.productName);
+     res.redirect('/');
+   });
+   ```
+
+* The important part here is we can place `/product` middleware prior or after `/add-product`?- They won't clash because they have nothing in common regarding the path.
+
+* To redirect the request you can manually set the status code and location header OR  you can use `response.redirect()` method provided by express which internally sets status code and header for you! 
+   ```js
+   res.statusCode = 302;
+   res.setHeader('Location', '/');
+   OR
+   res.redirect('/');
+   ```
+
+* Request doesn't try to parse the incoming request body. To do that, we need to register a parser and we do that by adding another middleware and you typically do that before your route handling middlewares because the parsing of the body should be done no matter where your request ends up. 
+
+* Now for that we can install a third party package **Body Parser**, `npm install --save body-parser`, and we can import that.
+   ```js
+   const bodyParser = require('body-parser');
+   ```
+
+* We can call `urlEncoded({extended: false})` method on `bodyParser` and you should pass the config options here and set extended to false. This function registers a middleware, which call `next()` internally in the end, so that the request also reaches our middleware but before it does that, it will do that whole request body parsing.
 
 ***
 
