@@ -115,7 +115,7 @@
    ```
    * You can call Child component using newly assigned name 'childComponent'. Now the initial property name 'childExample' is suppressed and is no longer accessible, Calling child component now with 'childExample' will result in error
 
-2. `Outut() & EventEmitter`
+2. `@Outut() & EventEmitter`
 
    * With `@Output` and `EventEmitter`, you can pass data back from the child to the parent component. 
    * In the child, we declare a variable with the `@Output` decorator and a new `EventEmitter` and then we `emit` an event to the parent component by `emit()`. What we are doing here is that on every button click in the child component we are passing the `exampleOutput` to a parent component and storing those values in an array. 
