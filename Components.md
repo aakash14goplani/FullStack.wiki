@@ -48,7 +48,7 @@
 
 3. Selector as Class   
    `selector: '.app-root'` => `<div class="app-root"></div>`   
-   You cannot associate it with `id`
+   You **CANNOT** associate it with `id`
 
 #### Notes
 
