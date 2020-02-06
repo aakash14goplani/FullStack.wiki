@@ -260,6 +260,8 @@
 
 * Now one important note about subjects as a replacement for event emitters, this only counts if you're using them as cross component event emitters, where you manually call next or previously emit. You don't use subjects instead of event emitter when you're using `@Output`. So in a component if you're using `@Output` here with your own event, you still use the Angular event emitter, you're not using subject there because the subject is not suitable for that, there you need the Angular event emitter.
 
+* [Subject vs EventEmitter](https://stackoverflow.com/a/40238796)
+
 [^ Back to Top ^](#topics-covered)
 
 ***
