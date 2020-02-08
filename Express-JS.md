@@ -231,7 +231,22 @@ Like before, the order matters. You should be very thoughtful with placements of
 
 ### Add 404 Page
 
-* If the given request does not fits into any written middlewares, it will result in 404 error. To display 404 page, follow these steps:
+* The request goes from top to bottom so if it finds some middleware that handles it, it will go in there. But if we got no fitting middleware and we don't have one here, then we make it all the way to the bottom (of the file) and eventually we don't handle that request.
+
+* To send a 404 error page, we simply have to add a catch-all middleware at the bottom.
+   ```js
+   app.use('/', (req, res, next) => {
+      res.status(404).send(`
+        <html>
+            <head><title>404</title></head>
+            <body>
+                <h2>Page Not Found</h2>
+                <a href="/admin/add-product">Back to Shopping Page</a>
+            </body>
+        </html>
+      `);
+   });
+   ```
 
 ***
 
