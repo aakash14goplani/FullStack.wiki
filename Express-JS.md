@@ -235,6 +235,18 @@ Like before, the order matters. You should be very thoughtful with placements of
 
 * To send a 404 error page, we simply have to add a catch-all middleware at the bottom.
    ```js
+   router.get('/add-product', (req, res, next) => {
+    ...
+   });
+
+   router.use(bodyParser.urlencoded({extended: false}));
+
+   router.post('/product', (req, res, next) => {
+    ...
+   }); 
+
+   ...
+
    app.use('/', (req, res, next) => {
       res.status(404).send(`
         <html>
