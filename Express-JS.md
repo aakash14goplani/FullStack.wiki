@@ -361,80 +361,10 @@ Like before, the order matters. You should be very thoughtful with placements of
    ```
    * Important: Note we don't have reference `/public/css/main.css`. `/public` in the beginning would be wrong. Express will take any request that tries to find some file that has extension `.css` or a `.js` files, and it automatically forwards it to the `public` folder and therefore then the remaining path has to be everything but that `/public`
 
-so therefore we strip the public out of this path and just act as if we already are in the public
+* You could register multiple static folders and it will funnel the request through all of them until it has a first hit for the file it's looking for.
+   ```js
+   app.use(express.static(path.join(rootDirectory, 'public')));
+   app.use(express.static(path.join(rootDirectory, 'public_2')));
+   ```
 
-folder because this is where file requests will be forwarded to.
-
-So now if I reload here,
-
-this looks much better
-
-right, now we find that main.css file because now this path can be resolved because we request a file
-
-here and if I omit .css, it therefore will fail
-
-but if I add it again, this is handled by the static middleware and forwards the request to the
-
-public folder.
-
-And by the way, you could register multiple static folders and it will funnel the request through all of
-
-them until it has a first hit for the file
-
-it's looking for
-
-But here I'll just go with the public folder.
-
-Now with that, we can of course take that link and also add it in add product in our head section,
-
-now there we just have to watch out in the style text, I got more than what I set up in main.css so
-
-I'll also add a product.css file and move the extra styling code which begins here with product
-
-form, we'll move all that into product.css and the other part in the style tags here can now simply
-
-be removed and therefore I now also have to add an import here to css, product.css.
-
-And in the 404 page, I of course also want to import
-
-my main css code and there I got no extra code, so we can remove the style tags and simply import
-
-the link here.
-
-Now with that if we save that and we reload this page, it works,
-
-add product is looking good.
-
-Let's add a book here,
-
-looking good
-
-and let's visit a route that does not exist,
-
-also looking good
-
-regarding the styling at least. So this is now how we can serve files statically
-
-and you're not just limited to css and javascript files,
-
-you can also serve images and so on.
-
-So this is the last important piece for now,
-
-how you can serve content statically, in the next modules we'll then dive deeper into actually doing something
-
-with that user data
-
-we can submit there and we'll dive into a very interesting concept,
-
-the concept of templates because that will allow us to turn our static html code,
-
-so basically the code which is hardcoded which doesn't have any dynamic element into more dynamic elements
-
-where we can inject data we have in our javascript code in the html templates
-
-we return to the user.
-
-Pretty interesting, we'll dive into all of that in the next modules.
-
-***
+* This is now how we can serve files statically and you're not just limited to css and javascript files, you can also serve images and so on.
