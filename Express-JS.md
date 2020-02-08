@@ -355,25 +355,11 @@ Like before, the order matters. You should be very thoughtful with placements of
    app.use(express.static(path.join(rootDirectory, 'public')));
    ```
 
-* With this, user should be able to access the public path and
-
-now if I save this and I reload shop.html, still doesn't work.
-
-The reason for that is that the path with public at the beginning here is wrong.
-
-Instead here, we should omit this and directly act as if we are in the public folder already
-
-because this is basically what express will do here,
-
-it will take any request that tries to find some file and that's important,
-
-it looks at the extension,
-
-so anything that tries to find a .css or a .javascript files, if we have such a request, it automatically
-
-forwards it to the public folder and therefore then the remaining path has to be everything but that
-
-public,
+* In the main file we can have reference like:
+   ```html
+   <link rel="stylesheet" href="/css/main.css">
+   ```
+   * Important: Note we don't have reference `/public/css/main.css`. `/public` in the beginning would be wrong. Express will take any request that tries to find some file that has extension `.css` or a `.js` files, and it automatically forwards it to the `public` folder and therefore then the remaining path has to be everything but that `/public`
 
 so therefore we strip the public out of this path and just act as if we already are in the public
 
