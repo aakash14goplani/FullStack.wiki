@@ -294,7 +294,23 @@ Like before, the order matters. You should be very thoughtful with placements of
 
 ### Serving HTML pages
 
-*
+* Instead of sending some text as response using `send()` method, we can send file as a response using `sendFile()` method. It also automatically sets the `contentType` response header field.
+   ```js
+   router.post('/product', (req, res, next) => {
+      res.sendFile(file_name);
+   });
+   ```
+
+* Now we just need to point at that file we want to send, the question is how does the path look like? The file is in the other (views) folder. Well we could try using `../views/fie_name`, this won't work. The reason for this is - the slash i.e. `/`, refers to our root folder on our operating system not to this project folder.
+
+* So in order to construct the path to this directory, we can use a feature provided by nodejs, we can import the `path` core module and then send a file where we create a path with the help of `join()` method that yields us a path by concatenating the different segments.
+   ```js
+   const path = require('path');
+   res.sendFile(path.join(__dirname, '../', 'views', 'add-product.html'));
+   ```
+* The first segment passed here is a global variable made available by nodejs `__dirname` that holds the absolute path on our operating system to this project folder and now we can add a comma and simply add views here and then the third segment will be our file.
+
+* Important: we just write the file name without any slash e.g. `add-product.html` because we use `path.join()` method  detects the operating system you're running on and then it will automatically  build the path in a way that works on both Linux systems and Windows systems. As the paths on both systems are different e.g. on Linux systems you have paths like `/abc/pqr` and on Windows `\abc\pqr`, so if you manually construct this with slashes, it would not run across OS. 
 
 ***
 
