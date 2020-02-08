@@ -10,7 +10,7 @@
 * [Add 404 Page](#add-404-page)
 * [Filter Path](#filter-path)
 * [Serving HTML pages](#serving-html-pages)
-* [Navigation](#navigation)
+* [Navigation Utility](#navigation-utility)
 * [Serving static files](#serving-static-files)
 
 ***
@@ -316,7 +316,7 @@ Like before, the order matters. You should be very thoughtful with placements of
 
 ***
 
-### Navigation
+### Navigation Utility
 
 * We can create a utility that provides us the path for the file and we can then reference that path in our `sendFile()` method or other such operations.
    ```js
@@ -341,123 +341,21 @@ Like before, the order matters. You should be very thoughtful with placements of
 
 ### Serving static files
 
-* In the last lectures I added some styles and please just take these three html files which you find attached
+* Now typically, you would have some css or js files somewhere and would point at them when your app gets served, all your files here are not accessible by your users.
 
-to this lecture and replace your existing views with them because I don't just, I didn't just add some
+* If you ever tried to enter `http://localhost:4200/views/shop.html`, that will not work because this is simply accepted by express and it tries to find a route that matches this. It goes to `app.js` file and goes through each and every middleware function, and finally 404 gets invoked!
 
-styling,
+* For this to work we register a new middleware that handles static file requests. The `express` object has a `static()` method that serves static files. We just have to pass in a path to the folder which we want to serve statically, so basically a folder which we want to grant read access to.
+   ```js
+   const express = require('express');
+   const app = express();
+   const path = require('path');
+   const rootDirectory = require('./util/path');
+   ...
+   app.use(express.static(path.join(rootDirectory, 'public')));
+   ```
 
-I also added some css classes.
-
-Now the page will look something like this,
-
-you can tweak the styles if this is not your style, obviously this course is about the logic, the nodejs
-
-logic
-
-and we will continue working on this project, the html
-
-and the styling too.
-
-One issue we have though is right now all the styles are defined in the html files and I want to use
-
-external css files.
-
-Now the problem is right now we can't easily import them
-
-but let's see how we at least theoretically would want to do that.
-
-Now typically, you would have some css files somewhere and would point at them
-
-when your app gets served, now you can create a new subfolder and you can name it whatever you want but
-
-the convention is to call it public because you want to indicate that this is a folder that holds content
-
-which are always exposed to the public crowd or which is always exposed to the public,
-
-so where you don't need any permissions to access it and that's important.
-
-All your files here are not accessible by your users,
-
-if you ever tried to enter localhost and then something like views, shop.html, that will not work because
-
-this is simply accepted by express and it tries to find a route that matches this.
-
-It tries to find it here in app.js
-
-basically
-
-and also of course in shop routes and so on. It doesn't find that route and therefore it doesn't give
-
-you access, you can't access the file system here
-
-and that is of course good and what you want.
-
-But now I actually want to make an exception,
-
-I want that some requests
-
-can just access the file system because ultimately let's say in shop.html, I want to have something
-
-like a link in here where I simply point at something like css, main.css, anything like that
-
-and my imagination would be that in public, I have a css folder with a main.css file
-
-in there and that is the file I want to serve with this link.
-
-Now right now, this wouldn't work
-
-but let's take that code already,
-
-that style code, cut it out of shop.html and move it in there because that pretty much is the main
-
-styling we use in all our pages,
-
-the header and the body.
-
-Let's remove the style tags here
-
-and obviously if I now save and reload my main page, all the styling is gone now because it can't find
-
-the main css file as far as you can see here in the developer tools because we can't access the file system.
-
-Now you could say yeah the path is incorrect right,
-
-it's public
-
-css but even if I change it to this path, you will see that if I reload this file, it will never work
-
-and now it does look in the public folder. For this we need a feature
-
-expressjs offers us, we need to be able to serve files statically and statically simply means not handled
-
-by the express router or other middleware but instead directly forwarded to the file system.
-
-And for this, we register a new middleware with app use
-
-and this this one expressjs ships with,
-
-therefore we use the express object itself,
-
-so this object we're importing there and this does have a static method and this is a built-in middleware
-
-as you can read on the right,
-
-it serves static files. So we can execute this function.
-
-and now we just have to pass in a path to the folder which we want to serve statically,
-
-so basically a folder which we want to grant read access to,
-
-it's only read access but that's still more than what we normally have.
-
-And here again we can construct this path with path join and then simply our dir name,
-
-so our root folder and then public because I want to grant access to the public folder in our current
-
-folder here,
-
-so in the dir name, so in the root folder. With this, user should be able to access the public path and
+* With this, user should be able to access the public path and
 
 now if I save this and I reload shop.html, still doesn't work.
 
