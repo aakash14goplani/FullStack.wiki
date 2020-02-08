@@ -233,7 +233,7 @@ Like before, the order matters. You should be very thoughtful with placements of
 
 * The request goes from top to bottom so if it finds some middleware that handles it, it will go in there. But if we got no fitting middleware and we don't have one here, then we make it all the way to the bottom (of the file) and eventually we don't handle that request.
 
-* To send a 404 error page, we simply have to add a catch-all middleware at the bottom.
+* To send a 404 error page, we simply have to add a catch-all middleware at the bottom of our main file.
    ```js
    router.get('/add-product', (req, res, next) => {
     ...
@@ -264,7 +264,31 @@ Like before, the order matters. You should be very thoughtful with placements of
 
 ### Filter Path
 
-* 
+* Sometimes these outsourced routes have a common starting path, so let's say all the admin routes actually are triggered with `admin/add-product`
+   ```js
+   router.get('/admin/add-product', (req, res, next) => {
+    ...
+   });
+   router.post('/admin/product', (req, res, next) => {
+    ...
+   });
+   ```
+
+* If we have such a setup where our paths in such a router file start with the same part or with the same segment, we can take that segment out of route and then go to the `app.js` file or main routing file and add it here, which will act as a filter.
+   ```js
+   app.use('/admin', adminRoutes);
+   ```
+
+* Now only routes starting with `/admin` will go into the admin routes. Expressjs will also omit or ignore this `/admin` part in the url when it tries to match these routes, so now `/add-product` will match the `/admin/add-product` route because `/admin` was already stripped out
+   ```js
+   /* ALL routes in router files changes to */
+   router.get('/add-product', (req, res, next) => {
+    ...
+   });
+   router.post('/product', (req, res, next) => {
+    ...
+   });
+   ```
 
 ***
 
