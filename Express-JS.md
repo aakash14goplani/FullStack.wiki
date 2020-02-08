@@ -176,13 +176,139 @@
 
 ### Conditional implementation of Middleware
 
-* 
+* Like `app.use()`, which is generic, we also have `app.get()`, `app.post()`, `app.put()`, `app.delete()`. These methods only get invoked if the incoming request is of their type, e.g. `app.post()` only executes if incoming request is a POST request.
+   ```js
+   app.get('/', (req, res, next) => {
+     // EXECUTED ONLY IF INCOMING REQUEST IS GET
+   });
+
+   app.post('/product', (req, res, next) => {
+     // EXECUTED ONLY IF INCOMING REQUEST IS POST
+     console.log('Product Added: ', req.body.productName);
+     res.redirect('/');
+   });
+   ```
 
 ***
 
 ### Express Routes
 
-* 
+* One convenient feature offered by expressjs is the router. To create router we use `Router()` method.
+   ```js
+   const router = express.Router();
+   ```
+
+* This router is like a mini express app tied or pluggable into the main express app which we can export,
+   ```js
+   ...
+   module.exports = router;
+   ```
+
+* The router can be used to define a `use()` function for all requests, a `get()` function for get, `post()` for post and so on...
+
+So basically we can go back to the app.js file, cut these two admin routes from there, put them in
+
+here in the admin.js file and simply replace app with router here.
+
+Now the router gets exported, so the router now has these two routes registered because we exported here
+
+and this is the object on which we registered these routes, the other code can stay as it is because the
+
+router functions here basically work in exactly the same way as the app use function does or the app
+
+get and so on function does,
+
+I'll rename this to get though because I only want to handle get requests to add product and return
+
+this form
+
+and with that, with this exported here, we can now import that into the app.js file.
+
+Now for this, I'll add an import at the top separated from express to make sure or to make clear that
+
+this is my own file and I'll name it admin routes, the name is totally up to you
+
+but I do require a relative path to the routes folder and that in there, the admin file and you can
+
+omit the .js as I already explained, this will be added automatically. So now this is
+
+importing this router object here and this router object in turn has these routes registered and
+
+the nice thing is about this router that it is actually a valid middleware function.
+
+So we can take admin routes and just call app use and put our admin routes in there, just like this,
+
+not calling it like a function,
+
+so without parentheses but simply just the object itself, the router object we're exporting in this file.
+
+We can use this here and now this will automatically consider our routes in the admin.js file when filing
+
+the request through this middleware here.
+
+Now just before, the order matters so if we put this after this middleware, we will never reach that
+
+so this hasn't changed.
+
+Now we can do the same for our front facing route here,
+
+let's go to the shop.js file and there again, feel free to pause the video and try this on your own,
+
+try to implement this with the express router as we just did in the admin.js file. Were you successful?
+
+Let's import express first of all by requiring express, then let's create that router object by calling
+
+express.router as a function,
+
+let's export the router here
+
+and let's then use app use or paste in what I copied but replace app with router and maybe use with
+
+get. You don't have to do that, the use method would exist too but now we only handle get requests here.
+
+Now we can go back to admin.js, excuse me, to app.js and import all routes there too, the order of the
+
+imports doesn't matter,
+
+so my shop routes I require them from the routes folder and there from the shop.js file
+
+and now here again, the order matters, we should register this second.
+
+Now if I save this and I reload add routes, add product, this works.
+
+Now actually here's one important thing to understand,
+
+even if I would switch the position here and have shop routes first and I reload, it would work and we
+
+would not end up in this route
+
+but this only happens because I have get here. Get, post and so on will actually do an exact match here.
+
+If I would use use here as I did before to handle any incoming http method, then if I reload here we see
+
+hello from express again.
+
+So this exact matching is not achieved by using the router but because we use get here and that would
+
+have been the same if we stick to the app way of doing this in the app.js file we had previously.
+
+So get,
+
+also make sure that it's not just a get method but this exact path and therefore
+
+now if I enter some random stuff, I actually get an error because now I got no single middleware that
+
+would handle this
+
+but I do have my route set up here now and split up and then registered here
+
+and as I mentioned, it's not the worst practice to still care about the order here
+
+even though at the moment, it'll work fine no matter what the order is
+
+but if you ever change something back to use, it would matter and therefore why don't we just care about
+
+it right from the start.
 
 ***
 
