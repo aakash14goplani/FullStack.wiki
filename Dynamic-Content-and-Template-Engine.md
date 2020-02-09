@@ -1,7 +1,7 @@
 ### Topics Covered
 
 * [Sharing Data with Users](#sharing-data-with-users)
-* [Template Engine](#template-engine)
+* [Templating Engine](#templating-engine)
 
 ***
 
@@ -58,6 +58,19 @@
 
 ***
 
-### Template Engine
+### Templating Engine
 
-* 
+* For putting dynamic content into our html pages, we would use templating engines. Templating engines work like this:
+   * We got a html template that holds our HTML markup, related images, css and js files
+   * A node express content in your app, like a dummy array or any content/data
+   * A templating engine which understands a certain syntax for which it scans your html template and where it then replaces placeholders or certain snippets depending on the engine you're using with real html content on the fly.
+
+![templating engine](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Node/templating_engine.png)
+
+* Types of templating engine:
+
+![templating engine](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Node/templating_engine_2.png)
+
+***
+
+### 
