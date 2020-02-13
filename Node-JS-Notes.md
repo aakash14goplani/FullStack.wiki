@@ -6,4 +6,4 @@
 
 ***
 
-### [Common issues & solutions](#Common-issues-&-solutions-Node)
+### [Common issues & solutions](Common-issues-&-solutions-Node)
