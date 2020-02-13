@@ -2,6 +2,8 @@
 
 * [Sharing Data with Users](#sharing-data-with-users)
 * [Templating Engine](#templating-engine)
+   * [Types and Installation](#types-and-installation)
+   * [Working with PUG](#working-with-pug)
 
 ***
 
@@ -67,10 +69,24 @@
 
 ![templating engine](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Node/templating_engine.png)
 
-* Types of templating engine:
+***
 
-![templating engine](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Node/templating_engine_2.png)
+### Types and Installation
+
+* Three most used types and syntax
+   ![templating engine](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Node/templating_engine_2.png)
+
+* Installation (all 3 in one go...):
+   ```
+   npm install --save ejs pug express-handlebars
+   ```
 
 ***
 
-### 
+### Working with PUG
+
+* 
+
+***
+
+###
