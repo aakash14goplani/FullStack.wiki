@@ -71,6 +71,10 @@
 
 ![templating engine](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Node/templating_engine.png)
 
+* Templating engines converts your templates (EJP/PUG etc) to normal html code. The entire conversion takes place **on the server** (and not browser) on fly
+
+* Templating engines also do some advanced stuff like caching some built templates for you if the data input didn't change, so that they can return the template even faster and don't have to rebuild it for every request even if the data didn't change.
+
 ***
 
 ### Types and Installation
@@ -425,6 +429,176 @@ html(lang="en")
 
 ### Working with EJS
 
-* 
+**Topics Covered**
+* [Implementing](#implementing-2)
+* [Output Dynamic Content](#output-dynamic-content-2)
+* [Managing Layouts](#managing-layouts-2)
+
+#### Implementing
+
+* Express handlebars are by default not directly available in Express so you have to first register handlebars:
+   ```js
+   const expresHandlebars = require('express-handlebars');
+   app.engine('hbs', expresHandlebars());
+   ```
+   
+* We have to use `app.engine()` method to register any custom handlebars. **Name `hbs` is not required you can name it anything, going forward, any files you create will have extension of name you provide here, in our case it will be `file_name.hbs`**
+
+* We then set `views` and `view-engine` property
+   ```js
+   app.set('views', path.join(rootDirectory, 'views'));
+   app.set('view engine', 'hbs');
+   ```
+   * **Note**: value provided to `view-engine` should be the key set in `app.engine()`
+
+* Handlebars uses the same HTML template and not any custom templates like PUG
 
 ***
+
+#### Output Dynamic Content
+
+* We can output content   using syntax: `{{ var_name }}`. e.g.
+   ```html
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta http-equiv="X-UA-Compatible" content="ie=edge">
+      <title>{{ title }}</title>
+      <link rel="stylesheet" href="/css/main.css">
+   </head>
+   ```
+
+* In JS file, we pass the object in the same way as we did it for PUG
+   ```js
+   res.status(404).render('404', { title: 'Page Not Found' });
+   ```
+
+* **Note**: above line will result in error: `Error: ENOENT: no such file or directory, open '<working_directory>\views\layouts\main.handlebars'`. By default handlebars search for default layout (`main.handlebars`) that needs to be applied to your template in `views\layouts` directory. Since we don't want to use layouts now, we can disable this by
+   1. pass `layout:false` in data object
+      ```js
+      res.status(404).render('404', { layout: false, title: 'Page Not Found' });
+      ``` 
+   2. Set default configuration in `app.engine()`
+      ```js
+       app.engine('hbs', expressHbs({
+          extname: "hbs",
+          defaultLayout: "",
+          layoutsDir: "",
+       }));
+      ``` 
+* Handlebars gives us functionality to loop and filter data
+   ```html
+   <main>
+        <h1>My Products</h1>
+        <p>List of all the products...</p>
+        {{#if hasProducts}}
+            <div class="grid">
+                {{#each prods}}
+                    <article class="card product-item">
+                        <header class="card__header">
+                            <h1 class="product__title">{{ this.title }}</h1>
+                        </header>
+                    </article>
+                {{/each}}
+            </div>
+        {{#else}}
+            <h1>No Products</h1>
+        {{/else}}
+        {{/if}}
+    </main>
+   ```
+   * We can filter data with `{{#if <true | false>}} ... {{#else}} ... {{else}}{{/if}}`. These are called as block statements i.e. statements that are used to evaluate logic and not just print data. They begin with `#`
+   * We cannot pass condition to if block directly, e.g., `{{#if array.length > 0}}` will FAIL. We are only allowed to pass true or false values.
+   * So we have to modify our js file to include additional property that evaluates to boolean value which we can use in if block statement:
+      ```js
+      res.render('shop', { prods:adminData.product, title: 'My Shop', path: '/', layout: false, hasProducts: adminData.product.length > 0 });
+      ```
+   * Handlebars always forces you to write logic in JS file and allows on content to be displayed in template.
+   * We can iterate using `{{#each <array>}} ... {{/each}}` block statement
+   * Within block statement , handlebars provide you access to current object `this` keyword. So `this.title` refers to title of current book in the loop.
+
+***
+
+#### Managing Layouts
+
+* If you have same code repeated over multiple files, you can export the common code in a separate file and use that piece everywhere:
+   ```html  
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta http-equiv="X-UA-Compatible" content="ie=edge">
+      <title>{{ title }}</title>
+      <link rel="stylesheet" href="/css/main.css">
+      {{#if productCSS}}
+        <link rel="stylesheet" href="/css/product.css">
+      {{/if}}
+      {{#if formsCSS}}
+        <link rel="stylesheet" href="/css/forms.css">
+      {{/if}}
+   </head>
+   <body>
+      <header class="main-header">
+         <nav class="main-header__nav">
+            <ul class="main-header__item-list">
+               <li class="main-header__item"><a class="{{#if activeShop}}active{{/if}}" href="/">Shop</a></li>
+               <li class="main-header__item"><a class="{{#if activeProduct}}active{{/if}}" href="/admin/add-product">Add Product</a></li>
+            </ul>
+        </nav>
+      </header>
+      <main>
+         {{{ body }}}
+      </main>
+   </body>
+   </html>
+   ```
+   * In the above code we can output dynamic simple constants using syntax `{{ var_name }}` e.g. `{{ title }}` and for complex block of code we have to add **3 curly braces** `{{{ body }}}`
+   * Handlebar does not provide facility to output block content like PUG. Here we have to output content conditionally where each condition must be evaluated to true or false from JS file. e.g. CSS files will load only if corresponding property is true
+   ```html
+      {{#if productCSS}}
+        <link rel="stylesheet" href="/css/product.css">
+      {{/if}}
+      {{#if formsCSS}}
+        <link rel="stylesheet" href="/css/forms.css">
+      {{/if}}
+   ```
+   ```js
+   res.render(
+        'add-product', 
+        { 
+            title: 'Add Product', 
+            path: '/admin/add-product',
+            activeProduct: true,
+            formsCSS: true,
+            productCSS: true
+            /*, layout: false */ 
+        }
+    );
+   ```
+   * Also to add/remove attributes you need to use conditional statements
+      ```html
+      <a class="{{#if activeShop}}active{{/if}}" href="/">Shop</a>
+      ```
+* Then you have to adjust `app.engine()` property to define default layout
+   ```js
+   app.engine('hbs', expresHandlebars({
+      defaultLayout: 'main-layout',
+      layoutsDir: '2_ExpressJS_Intro/views/layouts/', // OR path.join(rootDirectory, 'views/layouts/')
+      extname: 'hbs'
+   }));
+   ```
+   * Here `defaultLayout` is the file_name of your layout file.
+   * `layoutsDir` is the directory where this file is stored. Default is `views/layouts/` however you can configure it per your needs
+   * `extname` is the extension name (set in app.engine). By default it search for `views/layouts/main.handlebars`
+   * Be sure to comment `layout: false` as we are now using a default layout.
+
+***
+
+### Reference Documentation
+
+* [PUG](https://pugjs.org/api/getting-started.html)
+* [Express Handlebars](https://handlebarsjs.com/)
+* [EJS](https://ejs.co/#docs)
