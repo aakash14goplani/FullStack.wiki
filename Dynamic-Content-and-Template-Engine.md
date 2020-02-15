@@ -259,7 +259,6 @@ html(lang="en")
 * [Implementing](#implementing-1)
 * [Output Dynamic Content](#output-dynamic-content-1)
 * [Managing Layouts](#managing-layouts-1)
-* [Variable Accessibility](#variable-accessibility-1)
 
 #### Implementing
 
@@ -315,12 +314,42 @@ html(lang="en")
           layoutsDir: "",
        }));
       ``` 
+* 
 
 ***
 
 #### Managing Layouts
 
-* 
+* Handlebars gives us functionality to loop and filter data
+   ```html
+   <main>
+        <h1>My Products</h1>
+        <p>List of all the products...</p>
+        {{#if hasProducts}}
+            <div class="grid">
+                {{#each prods}}
+                    <article class="card product-item">
+                        <header class="card__header">
+                            <h1 class="product__title">{{ this.title }}</h1>
+                        </header>
+                    </article>
+                {{/each}}
+            </div>
+        {{#else}}
+            <h1>No Products</h1>
+        {{/else}}
+        {{/if}}
+    </main>
+   ```html
+   * We can filter data with `{{#if <true | false>}} ... {{#else}} ... {{else}}{{/if}}`. These are called as block statements i.e. statements that are used to evaluate logic and not just print data. They begin with `#`
+   * We cannot pass condition to if block directly, e.g., `{{#if array.length > 0}}` will FAIL. We are only allowed to pass true or false values.
+   * So we have to modify our js file to include additional property that evaluates to boolean value which we can use in if block statement:
+      ```js
+      res.render('shop', { prods:adminData.product, title: 'My Shop', path: '/', layout: false, hasProducts: adminData.product.length > 0 });
+      ```
+   * Handlebars always forces you to write logic in JS file and allows on content to be displayed in template.
+   * We can iterate using `{{#each <array>}} ... {{/each}}` block statement
+   * Within block statement , handlebars provide you access to current object `this` keyword. So `this.title` refers to title of current book in the loop.
 
 ***
 
