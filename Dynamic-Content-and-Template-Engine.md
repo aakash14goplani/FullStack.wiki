@@ -80,7 +80,7 @@
 
 * Installation (all 3 in one go...):
    ```
-   npm install --save ejs pug express-handlebars
+   npm install --save ejs pug express-handlebars@latest
    ```
 
 ***
