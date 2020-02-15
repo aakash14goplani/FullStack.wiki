@@ -90,9 +90,8 @@
 **Topics Covered**
 * [Implementing](#implementing)
 * [Output Dynamic Content](#output-dynamic-content)
-* [Convert HTML files to PUG](#convert-html-files-to-pug)
-* [Layout](#layout)
-* [Error Handling](#error-handling)
+* [Managing Layouts](#managing-layouts)
+* [Variable Accessibility](#variable-accessibility)
 
 #### Implementing
 
@@ -175,6 +174,37 @@ html(lang="en")
    ```
 
 * If you only change something in the PUG template, you don't need to restart the server because the templates are not part of your server side code, they are basically just templates which are picked up on the fly. 
+
+***
+
+#### Managing Layouts
+
+* If you have same code repeated over multiple files, you can export the common code in a separate file and use that piece everywhere:
+   ```html  
+   <!DOCTYPE html>
+   html(lang="en")
+      head
+         meta(charset="UTF-8")
+         meta(name="viewport", content="width=device-width, initial-scale=1.0")
+         meta(http-equiv="X-UA-Compatible", content="ie=edge")
+         block title // dynamic content
+         link(rel="stylesheet", href="/css/main.css")
+         block styles // dynamic content
+     body
+         header.main-header
+            nav.main-header__nav
+                ul.main-header__item-list
+                    li.main-header__item
+                        a(href="/", class=(path === '/' ? 'active' : ''), name=title) Shop  // dynamic content
+                    li.main-header__item
+                        a(href="/admin/add-product", class=(path === '/admin/add-product' ? 'active' : ''), name=title) Add Product  // dynamic content
+        main
+            block content  // dynamic content
+   ```
+
+***
+
+#### Variable Accessibility
 
 ***
 
