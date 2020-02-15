@@ -314,12 +314,6 @@ html(lang="en")
           layoutsDir: "",
        }));
       ``` 
-* 
-
-***
-
-#### Managing Layouts
-
 * Handlebars gives us functionality to loop and filter data
    ```html
    <main>
@@ -340,7 +334,7 @@ html(lang="en")
         {{/else}}
         {{/if}}
     </main>
-   ```html
+   ```
    * We can filter data with `{{#if <true | false>}} ... {{#else}} ... {{else}}{{/if}}`. These are called as block statements i.e. statements that are used to evaluate logic and not just print data. They begin with `#`
    * We cannot pass condition to if block directly, e.g., `{{#if array.length > 0}}` will FAIL. We are only allowed to pass true or false values.
    * So we have to modify our js file to include additional property that evaluates to boolean value which we can use in if block statement:
@@ -350,6 +344,12 @@ html(lang="en")
    * Handlebars always forces you to write logic in JS file and allows on content to be displayed in template.
    * We can iterate using `{{#each <array>}} ... {{/each}}` block statement
    * Within block statement , handlebars provide you access to current object `this` keyword. So `this.title` refers to title of current book in the loop.
+
+***
+
+#### Managing Layouts
+
+* 
 
 ***
 
