@@ -255,6 +255,71 @@ html(lang="en")
 
 ### Working with Handlebars
 
+**Topics Covered**
+* [Implementing](#implementing)
+* [Output Dynamic Content](#output-dynamic-content)
+* [Managing Layouts](#managing-layouts)
+* [Variable Accessibility](#variable-accessibility)
+
+#### Implementing
+
+* Express handlebars are by default not directly available in Express so you have to first register handlebars:
+   ```js
+   const expresHandlebars = require('express-handlebars');
+   app.engine('hbs', expresHandlebars());
+   ```
+   
+* We have to use `app.engine()` method to register any custom handlebars. **Name `hbs` is not required you can name it anything, going forward, any files you create will have extension of name you provide here, in our case it will be `file_name.hbs`**
+
+* We then set `views` and `view-engine` property
+   ```js
+   app.set('views', path.join(rootDirectory, 'views'));
+   app.set('view engine', 'hbs');
+   ```
+   * **Note**: value provided to `view-engine` should be the key set in `app.engine()`
+
+* Handlebars uses the same HTML template and not any custom templates like PUG
+
+***
+
+#### Output Dynamic Content
+
+* We can output content   using syntax: `{{ var_name }}`. e.g.
+   ```html
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta http-equiv="X-UA-Compatible" content="ie=edge">
+      <title>{{ title }}</title>
+      <link rel="stylesheet" href="/css/main.css">
+   </head>
+   ```
+
+* In JS file, we pass the object in the same way as we did it for PUG
+   ```js
+   res.status(404).render('404', { title: 'Page Not Found' });
+   ```
+
+* **Note**: above line will result in error: `Error: ENOENT: no such file or directory, open '<working_directory>\views\layouts\main.handlebars'`  To resolve this, you need to either
+   1. pass `layout:false` in data object
+      ```js
+      res.status(404).render('404', { layout: false, title: 'Page Not Found' });
+      ``` 
+   2. Set default configuration in `app.engine()`
+      ```js
+       app.engine('hbs', expressHbs({
+          extname: "hbs",
+          defaultLayout: "",
+          layoutsDir: "",
+       }));
+      ``` 
+
+***
+
+#### Managing Layouts
+
 * 
 
 ***
