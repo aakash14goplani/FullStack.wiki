@@ -301,7 +301,7 @@ html(lang="en")
    res.status(404).render('404', { title: 'Page Not Found' });
    ```
 
-* **Note**: above line will result in error: `Error: ENOENT: no such file or directory, open '<working_directory>\views\layouts\main.handlebars'`  To resolve this, you need to either
+* **Note**: above line will result in error: `Error: ENOENT: no such file or directory, open '<working_directory>\views\layouts\main.handlebars'`. By default handlebars search for default layout (`main.handlebars`) that needs to be applied to your template in `views\layouts` directory. Since we don't want to use layouts now, we can disable this by
    1. pass `layout:false` in data object
       ```js
       res.status(404).render('404', { layout: false, title: 'Page Not Found' });
@@ -349,7 +349,77 @@ html(lang="en")
 
 #### Managing Layouts
 
-* 
+* If you have same code repeated over multiple files, you can export the common code in a separate file and use that piece everywhere:
+   ```html  
+   <!DOCTYPE html>
+   <html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta http-equiv="X-UA-Compatible" content="ie=edge">
+      <title>{{ title }}</title>
+      <link rel="stylesheet" href="/css/main.css">
+      {{#if productCSS}}
+        <link rel="stylesheet" href="/css/product.css">
+      {{/if}}
+      {{#if formsCSS}}
+        <link rel="stylesheet" href="/css/forms.css">
+      {{/if}}
+   </head>
+   <body>
+      <header class="main-header">
+         <nav class="main-header__nav">
+            <ul class="main-header__item-list">
+               <li class="main-header__item"><a class="{{#if activeShop}}active{{/if}}" href="/">Shop</a></li>
+               <li class="main-header__item"><a class="{{#if activeProduct}}active{{/if}}" href="/admin/add-product">Add Product</a></li>
+            </ul>
+        </nav>
+      </header>
+      <main>
+         {{{ body }}}
+      </main>
+   </body>
+   </html>
+   ```
+   * In the above code we can output dynamic simple constants using syntax `{{ var_name }}` e.g. `{{ title }}` and for complex block of code we have to add **3 curly braces** `{{{ body }}}`
+   * Handlebar does not provide facility to output block content like PUG. Here we have to output content conditionally where each condition must be evaluated to true or false from JS file. e.g. CSS files will load only if corresponding property is true
+   ```html
+      {{#if productCSS}}
+        <link rel="stylesheet" href="/css/product.css">
+      {{/if}}
+      {{#if formsCSS}}
+        <link rel="stylesheet" href="/css/forms.css">
+      {{/if}}
+   ```
+   ```js
+   res.render(
+        'add-product', 
+        { 
+            title: 'Add Product', 
+            path: '/admin/add-product',
+            activeProduct: true,
+            formsCSS: true,
+            productCSS: true
+            /*, layout: false */ 
+        }
+    );
+   ```
+   * Also to add/remove attributes you need to use conditional statements
+      ```html
+      <a class="{{#if activeShop}}active{{/if}}" href="/">Shop</a>
+      ```
+* Then you have to adjust `app.engine()` property to define default layout
+   ```js
+   app.engine('hbs', expresHandlebars({
+      defaultLayout: 'main-layout',
+      layoutsDir: '2_ExpressJS_Intro/views/layouts/', // OR path.join(rootDirectory, 'views/layouts/')
+      extname: 'hbs'
+   }));
+   ```
+   * Here `defaultLayout` is the file_name of your layout file.
+   * `layoutsDir` is the directory where this file is stored. Default is `views/layouts/` however you can configure it per your needs
+   * `extname` is the extension name (set in app.engine). By default it search for `views/layouts/main.handlebars`
+   * Be sure to comment `layout: false` as we are now using a default layout.
 
 ***
 
