@@ -256,10 +256,10 @@ html(lang="en")
 ### Working with Handlebars
 
 **Topics Covered**
-* [Implementing](#implementing)
-* [Output Dynamic Content](#output-dynamic-content)
-* [Managing Layouts](#managing-layouts)
-* [Variable Accessibility](#variable-accessibility)
+* [Implementing](#implementing-1)
+* [Output Dynamic Content](#output-dynamic-content-1)
+* [Managing Layouts](#managing-layouts-1)
+* [Variable Accessibility](#variable-accessibility-1)
 
 #### Implementing
 
