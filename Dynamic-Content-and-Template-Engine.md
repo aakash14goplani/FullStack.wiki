@@ -201,10 +201,55 @@ html(lang="en")
         main
             block content  // dynamic content
    ```
+   * In the above code `block` keyword lets you inject dynamic content. A file extending above layout can inject content accordingly. Syntax: `block <string_key>`. Example: `block title`. Here different files can enter different titles. 
+   * Similarly with `block styles` and `block content` you can inject content dynamically
 
+* Importing this layout file:
+   ```html
+   extends layouts/main-layout.pug
+
+   block title
+      title #{title}
+   block styles
+      link(rel="stylesheet", href="/css/forms.css")
+      link(rel="stylesheet", href="/css/product.css")
+   block content
+      h1 #{title}!
+      form.product-form(action="/admin/product", method="post")
+         div.form-control
+            label(for="title") Title
+            input#title(type="text", name="title")
+         button(type="submit") Add Product
+   ```
+   * Here we are first extending the layout file named `main-layout.pug` defined in folder `layouts`. `.pug` extension here is optional, if you don't specify one, engine will default it to `pug`, since this is the engine we are working on.
+   * In layout file we have defined `block <key>` where-in we can inject dynamic content. To inject dynamic content, we provide exact same key or tag mentioned in layout followed by content to be injected. Be careful of indentation.
+      ```html
+      block styles
+         link(rel="stylesheet", href="/css/forms.css")
+         link(rel="stylesheet", href="/css/product.css")
+      ```
+   * Above code will inject dynamic content in layout file.
+
+* You can also inject content conditionally
+   ```html
+   a(href="/", class=(path === '/' ? 'active' : ''), name=title) Shop
+   ```
+   * Here we are trying to attach class `active` conditionally based on the input path. So if path is `/`, class will be `active` else it will be blank.
+   * To set the above path variable, in our JS file, we can add path variable:
+      ```html
+      res.render('shop', { prods:adminData.product, title: 'My Shop', path: '/' });
+      ```
 ***
 
 #### Variable Accessibility
+
+* To define data to be shared, we use second argument of `render()` method.
+   ```html
+   res.render('shop', { prods:adminData.product, title: 'My Shop', path: '/' });
+   ```
+* We can use these variables in two ways:
+   1. To display these variable on HTML, we use syntax `#{var_name}`, e.g. `#{title}`
+   2. To use these variables within pug file for applying any condition or filtering requests, we can access them directly by using variable name. e.g. `a(href="/", class=(path === '/' ? 'active' : ''), name=title) Shop` 
 
 ***
 
