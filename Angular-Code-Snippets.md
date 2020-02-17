@@ -2,6 +2,7 @@
 [URL TREE](#urltree)   
 [forChild() vs forRoot()](#forchild-vs-forroot)   
 [`ng-template` vs `ng-content` vs `ng-container` and `*ngtemplateoutlet`](https://www.freecodecamp.org/news/everything-you-need-to-know-about-ng-template-ng-content-ng-container-and-ngtemplateoutlet-4b7b51223691/)   
+[Observables vs Promise](https://medium.com/javascript-everyday/javascript-theory-promise-vs-observable-d3087bc1239a)   
 
 
 ***
