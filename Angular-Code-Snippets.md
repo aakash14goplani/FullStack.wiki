@@ -20,7 +20,7 @@
 
 * If you don't care about every change to the user, and you're only interested with one property of user and don't want to have an ongoing subscription, just want to capture if that property changed, we could set up a `BehaviorSubject` 
 
-* The difference is that `BehaviorSubject` also **gives subscribers immediate access to the previously emitted value even if they haven't subscribed at the point of time that value was emitted**.
+* The difference is that `BehaviorSubject` also **gives subscribers immediate access to the previously emitted value even if they haven't subscribed at the point of time that value was emitted**. [explanation with example](https://stackoverflow.com/a/46858988/3411606)
 
 * Example we can get access to be currently active user even if we only subscribe after that user has been emitted. We can fetch data at this point of time, even if the user logged in before that point of time which will have been the case, we get access to that latest user.
    ```js
