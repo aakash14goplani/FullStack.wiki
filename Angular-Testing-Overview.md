@@ -1,0 +1,15 @@
+**Topics Covered**
+
+* [Overview](https://codecraft.tv/courses/angular/unit-testing/overview)
+* [Jasmine & Karma](https://codecraft.tv/courses/angular/unit-testing/jasmine-and-karma#_learning_objectives)
+* [Testing Classes & Pipes](https://codecraft.tv/courses/angular/unit-testing/classes-and-pipes/#_learning_objectives)
+* [Testing with Mocks & Spies](https://codecraft.tv/courses/angular/unit-testing/mocks-and-spies#_learning_objectives)
+* [Angular Test Bed](https://codecraft.tv/courses/angular/unit-testing/angular-test-bed#_learning_objectives)
+* [Testing Change Detection](https://codecraft.tv/courses/angular/unit-testing/change-detection#_learning_objectives)
+* [Testing Asynchronous Code](https://codecraft.tv/courses/angular/unit-testing/asynchronous#_learning_objectives)
+* [Testing Dependency Injection](https://codecraft.tv/courses/angular/unit-testing/dependency-injection#_learning_objectives)
+* [Testing Components](https://codecraft.tv/courses/angular/unit-testing/components#_learning_objectives)
+* [Testing Directives](https://codecraft.tv/courses/angular/unit-testing/directives#_learning_objectives)
+* [Testing Model-Driven Forms](https://codecraft.tv/courses/angular/unit-testing/model-driven-forms#_learning_objectives)
+* [Testing Http](https://codecraft.tv/courses/angular/unit-testing/http-and-jsonp#_learning_objectives)
+* [Testing Routing](https://codecraft.tv/courses/angular/unit-testing/routing#_learning_objectives)
