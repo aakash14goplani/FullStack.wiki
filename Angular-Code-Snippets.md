@@ -1,6 +1,8 @@
 [Subject vs BehaviorSubject](#subject-vs-behaviorsubject)   
 [URL TREE](#urltree)   
 [forChild() vs forRoot()](#forchild-vs-forroot)   
+[`ng-template vs `ng-content` vs `ng-container` and `*ngtemplateoutlet`](https://www.freecodecamp.org/news/everything-you-need-to-know-about-ng-template-ng-content-ng-container-and-ngtemplateoutlet-4b7b51223691/)   
+
 
 ***
 
