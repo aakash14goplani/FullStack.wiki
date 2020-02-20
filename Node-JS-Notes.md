@@ -3,7 +3,7 @@
 ### [NPM Configurations](NPM-Configurations)
 ### [Express JS](Express-JS)
 ### [Dynamic Content and Template Engine](Dynamic-Content-and-Template-Engine)
-### [MVC Pattern in Node](MVC-Pattern-in-Node)
+### [MVC Pattern | Read File | Write File](MVC-Pattern-in-Node)
 
 ***
 
