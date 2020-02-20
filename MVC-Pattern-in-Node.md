@@ -64,4 +64,13 @@ save() {
 
 ### Writing in a file
 
-* 
+```js
+fileSystem.writeFile(filePath, JSON.stringify(products), (error) => {
+   if (error) {
+      // process error
+   }
+}); 
+```
+   * First argument is to specify the path of file
+   * Second argument is the data to be written to file
+   * Third argument is error function to be handled
