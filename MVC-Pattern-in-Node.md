@@ -1,8 +1,7 @@
 **Topics Covered**
 * [What is MVC](#what-is-mvc)
 * [Reading a file](#reading-a-file)
-* [Working with View](#working-with-view)
-* [Working with Controller](#working-with-controller)
+* [Writing in a file](#writing-in-a-file)
 
 ***
 
@@ -32,22 +31,37 @@ fileSystem.readFile(filePath, (error, fileContents) => {
    }
 });
 ```
-   * 
+   * First argument is to specify the path of file
+   * Second argument is the function that returns:
+      * error
+      * file contents
 
+
+* Since this is async function, it does not return values instantaneously, so we need to wrap this in callback 
 ```js
-fileSystem.readFile(filePath, (error, fileContents) => {
-   if (error) {
-      callback([]);
-   } else {
-      callback(JSON.parse(fileContents));
-   }
-});
+const getProductsFromFile = (callback) => {
+    fileSystem.readFile(filePath, (error, fileContents) => {
+        if (error) {
+            callback([]);
+        } else {
+            callback(JSON.parse(fileContents));
+        }
+    });
+}
+save() {
+   getProductsFromFile(products => {
+      products.push(this);
+      fileSystem.writeFile(filePath, JSON.stringify(products), (error) => {
+         if (error) {
+            // process error
+          }
+      }); 
+   });
+}
 ```
 
 ***
 
-### Working with View
+### Writing in a file
 
-*** 
-
-### Working with Controller
+* 
