@@ -16,8 +16,6 @@
 
 ### Flow of Request
 
-* Route -> Controller <- Model | Controller -> View
-
 * You create a route that handles certain request
    ```js
    router.get('/', (req, res, next) => {...});
@@ -25,8 +23,32 @@
 
 * You create a model that holds your data object that is to be presented on UI or used for internal logic processing. Model is basically a class with getter-setter to access properties of class.
 
-* 
+* You create a controller corresponding to your router i.e. if you have 5 route-paths then you have to create 5 different controllers to handles those requests. If you have configuration where multiple routes needs same action then you can assign a common controller.
 
+   * Controllers are basically middlewares. We replace the middleware logic earlier defined in routes with Controllers. this is the example of controller:
+      ```js
+      const Product = require('../models/product');
+      ...
+      exports.getProducts = (req, res, next) => {
+         res.render('shop/product-list', { 
+            prods: products, 
+            title: 'All Products', 
+            path: '/'
+         });
+      };
+      ```
+   * We export our controllers, so that they can be later imported (mostly by router)
+   * We pass the render logic to the Controller that router used to handle previously.
+   * Here we can access data from Model
+   * And finally we display data to View stored in `shop/product-list` directory
+
+* Finally assign your controller to Router
+   ```js
+   const shopController = require('../controllers/shop');
+   ...
+   router.get('/', shopController.getProducts);
+   ```
+   * Important - that you just pass the method reference and don't execute it (`getProducts()`)
 
 ***
 
