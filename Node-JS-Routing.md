@@ -35,9 +35,9 @@
    router.get('/products/:productId', <controller_method_reference>);
    router.get('/products/delete', <controller_method_reference>);
    ```
-      * Here, `/products/delete` will not be reachable
-      * Whenever we get request for `/delete`, our previous route `/products/:productId` will consider `delete` as dynamic parameter and it will get executed instead of `/delete`
-      * So you should place dynamic routes with same pattern in the end, as your request gets parsed from top-to-bottom. So correct placement will be:
+      + Here, `/products/delete` will not be reachable
+      + Whenever we get request for `/delete`, our previous route `/products/:productId` will consider `delete` as dynamic parameter and it will get executed instead of `/delete`
+      + So you should place dynamic routes with same pattern in the end, as your request gets parsed from top-to-bottom. So correct placement will be:
          ```js
          router.get('/products', <controller_method_reference>);
          router.get('/products/delete', <controller_method_reference>);
