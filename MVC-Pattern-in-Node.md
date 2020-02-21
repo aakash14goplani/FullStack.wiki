@@ -1,5 +1,6 @@
 **Topics Covered**
 * [What is MVC](#what-is-mvc)
+* [Flow of Request](#flow-of-request)
 * [Reading a file](#reading-a-file)
 * [Writing in a file](#writing-in-a-file)
 
@@ -15,7 +16,17 @@
 
 ### Flow of Request
 
+* Route -> Controller <- Model | Controller -> View
+
+* You create a route that handles certain request
+   ```js
+   router.get('/', (req, res, next) => {...});
+   ```
+
+* You create a model that holds your data object that is to be presented on UI or used for internal logic processing. Model is basically a class with getter-setter to access properties of class.
+
 * 
+
 
 ***
 
