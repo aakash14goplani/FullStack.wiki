@@ -53,6 +53,30 @@
    ```   
    * You can access dynamic parameters from `req` object. `req` object has property `params` that holds all data.
    * Name `productId` is the name you set in step 1.
+   * Alternatively, you can write a function in Model to return a specific product matching given id: 
+      ```js
+      static findProductById(id, cb) {
+         getProductsFromFile(products => {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                cb(product);
+            } else {
+                cb([]);
+            }
+         });
+      }
+      ```
+   * Then in controller, we can call that method:
+   ```js
+   exports.getProduct = (req, res, next) => {
+      const productId = req.params.productId;
+      Product.findProductById(productId, product => {
+        console.log('productId: ', product);
+      });
+      res.redirect('/');
+   };
+   ```
+
 
 * Last step is to assign this controller to router:
    ```js
