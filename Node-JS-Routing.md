@@ -2,7 +2,7 @@
 
 * [Adding unique id to path](#adding-unique-id-to-path)
 * [Extracting data from unique id](#extracting-data-from-unique-id)
-* []()
+* [Sending data via POST request](#sending-data-via-post-request)
 
 ***
 
@@ -82,3 +82,46 @@
    ```js
    router.get('/products/:productId', controller.getProduct);
    ```
+
+***
+
+### Sending data via POST request
+
+* We send the data as the part of request body when working with POST request. We can take help of hidden variables and pass the required data:
+   ```html
+   <form action="/cart" method="POST">
+      <button class="btn">Add to Cart</button>
+      <input type="hidden" name="productId" value="<%=product.id %>">
+   </form>
+   ```
+
+* To retrieve this data, we can use `req.body.<param_name>` in controller:
+   ```js
+   exports.postCart = (req, res, next) => {
+      Product.findProductById('req.body.productId', (product) => {
+         res.render('shop/cart', { 
+            prods: product, 
+            title: 'Cart', 
+            path: '/cart'
+         });
+      });
+   };
+   ```
+
+* Note: To make use of `req.body`, you should have `bodyParser` enabled at root level:
+   ```js
+   /* in app.js file */
+   const express = require('express');
+   const app = express();
+   const bodyParser = require('body-parser');
+   ...
+   app.use(bodyParser.urlencoded({extended: false}));
+   ...
+   app.use('/admin', adminRoutes);
+   app.use(shoppingRoutes);
+   ```
+   * Here, `bodyParser` should always come before using any sub-routes, else `req.body` will always be `undefined`.
+
+***
+
+###
