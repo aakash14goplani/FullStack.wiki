@@ -3,7 +3,7 @@
 * [Adding unique id to path](#adding-unique-id-to-path)
 * [Extracting data from unique id](#extracting-data-from-unique-id)
 * [Sending data via POST request](#sending-data-via-post-request)
-* [Pass data in `includes(- ..)`]
+* [Pass data in `includes(- ..)`](#pass-data-in-includes--)
 
 ***
 
@@ -127,8 +127,48 @@
 
 ### Pass data in `includes(- ..)`
 
-* 
+There are two scenarios in which data is passed through `includes()`:
 
+1. **Inherit Data Passing**: This is default. Data gets passed from Controller to HTML file to Includes files. The variable within `includes` file has access to data from Controller file.
+   * Includes File
+      ```html
+      <!DOCTYPE html>
+      <html lang="en">
+      <head>
+         <title><%=title %></title>
+      ```
+   * HTML file
+      ```html
+         <%- include('../includes/head') %>
+      </head>
+      ```
+   * Controller
+      ```js
+      exports.getIndex = (req, res, next) => {
+         res.render('shop/index', { 
+            title: 'Index',
+         });
+      };
+      ```
+
+2. **Manual Data Passing**: When you need to pass data which is not inherit by controller but by temporary process like loop etc. then in that case you manually pass data as object as second argument to `includes()` method.
+   * Includes File
+      ```html
+      <form action="/cart" method="POST">
+         <input type="hidden" name="productId" value="<%=product.id %>">
+      </form>
+      ```
+   * HTML file
+      ```html
+      <% for (let product of prods) { %>
+         <article class="card product-item">
+            <div class="card__actions">
+               <a href="/products/<%=product.id %>" class="btn">Details</a>
+               <%- include('../includes/add-to-cart', {product: product}) %>
+            </div>
+         </article>
+      <% } %>
+      ```
 ***
 
 ### 
