@@ -1,9 +1,10 @@
 **Topics covered**
 
-* [Adding unique id to path](#adding-unique-id-to-path)
-* [Extracting data from unique id](#extracting-data-from-unique-id)
+* [Adding unique id (dynamic values) to path](#adding-unique-id-to-path)
+* [Extracting data from unique id (dynamic values)](#extracting-data-from-unique-id)
 * [Sending data via POST request](#sending-data-via-post-request)
 * [Pass data in `includes(- ..)`](#pass-data-in-includes--)
+* [Fetching Query Params](#fetching-query-params)
 
 ***
 
@@ -169,6 +170,25 @@ There are two scenarios in which data is passed through `includes()`:
          </article>
       <% } %>
       ```
+***
+
+### Fetching Query Params
+
+* You can fetch query params from URL `https://abc.pqr/path?edit=true` using:
+   ```js
+   req.query.<quaery_param_name> i.e. req.query.edit
+   ```
+* You can then pass this value to view or use within controller for logic processing:
+   ```js
+   exports.getEditProduct = (req, res, next) => {
+      const editMode = req.query.edit;
+      res.render('admin/edit-product', { 
+            title: 'Edit Product',
+            editing: editMode
+      });
+   }
+   ```
+
 ***
 
 ### 
