@@ -22,7 +22,7 @@ console.log(person.isAdult()); // true
 
 **Dynamic allocation of properties**
 
-```
+```js
 function initializeObject(firstName, lastName) {
    let person = {
       firstName: firstName,
@@ -35,7 +35,7 @@ initializeObject('aakash', 'goplani'); // aakash goplani
 ```
 
 * If property name and method parameters are same, we can omit R.H.S.
-```
+```js
 function initializeObject(firstName, lastName) {
    let person = {
       firstName,
