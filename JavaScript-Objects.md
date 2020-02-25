@@ -2,6 +2,7 @@
 
 * [Object Literals](#object-literals)
 * [Object Constructor functions](#object-constructor-functions)
+* [Object Properties](#object-properties)
 
 ***
 
@@ -66,3 +67,20 @@ function Person(firstName, lastName) {
 
 const person = new Person('aakash, 'goplani');
 ```
+
+***
+
+### Object Properties
+
+* **Dot Notation**
+   ```js
+   obj.abc = prq;
+   ```
+
+* **Bracket Notation**
+   ```js
+   obj['abc'] = prq;
+   ```
+   * Special Scenarios:
+      * df
+      * df
