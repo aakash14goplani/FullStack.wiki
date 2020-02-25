@@ -1,4 +1,4 @@
-### [Home](https://github.com/aakash14goplani/FullStack/)
+### [Home](https://github.com/aakash14goplani/FullStack/wiki)
 ### [HTML 5](HTML-5-Notes)
 ### [GitHub](GitHub-Notes)
 ### [Angular](Angular-Notes)
