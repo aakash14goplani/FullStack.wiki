@@ -1,7 +1,7 @@
 **Topics Covered**
 
 * [Connecting with MySqL Database](#connecting-with-mysql-database)
-
+* [Fetching Data](#fetching-data)
 ***
 
 ### Connecting with MySqL Database
@@ -37,3 +37,16 @@
    ```
 
 ***
+
+### Fetching Data
+
+```js
+const db = require('./util/sql_database');
+db.execute('SELECT * FROM products')
+    .then(results => {
+        console.log('result: ', results[0]);
+    })
+    .catch(errors => {
+        console.log('errors: ', errors);
+    });
+```
