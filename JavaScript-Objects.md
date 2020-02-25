@@ -82,5 +82,12 @@ const person = new Person('aakash, 'goplani');
    obj['abc'] = prq;
    ```
    * Special Scenarios:
-      * df
-      * df
+      * when you want to access properties with special characters. e.g.
+         ```js
+         obj['hello world'] = abc;
+         ```
+      * when you want to access property at runtime
+         ```js
+         const varName = 'hello world'
+         obj[varName] = abc;
+         ```
