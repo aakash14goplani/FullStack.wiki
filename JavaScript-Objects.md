@@ -14,7 +14,8 @@ let person = {
 }
 
 person.age = 25;
+person.isAdult = function() { return this.age >= 18; }
 
-console.log(person);
-// output => {firstName: "aakash", lastName: "goplani", age: 25}
+console.log(person); // {firstName: "aakash", lastName: "goplani", age: 25, isAdult: ƒ}
+console.log(person.isAdult()); // true
 ```
