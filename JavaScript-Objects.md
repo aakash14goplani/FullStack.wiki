@@ -1,7 +1,7 @@
 **Topics Covered**
 
 * [Object Literals](#object-literals)
-
+* [Object Constructor functions](#object-constructor-functions)
 
 ***
 
@@ -53,3 +53,16 @@ initializeObject('aakash', 'goplani'); // aakash goplani
    * `null == undefined`
    * `'' == 0`
    * `[1,2] = '1,2'`
+
+***
+
+### Object Constructor functions
+
+```js
+function Person(firstName, lastName) {
+   this.firstName = firstName;
+   this.lastName = lastName;
+}
+
+const person = new Person('aakash, 'goplani');
+```
