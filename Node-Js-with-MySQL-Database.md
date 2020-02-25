@@ -1,6 +1,6 @@
 **Topics Covered**
 
-* [Connecting with MySqL Database](#)
+* [Connecting with MySqL Database](#connecting-with-mysql-database)
 
 ***
 
