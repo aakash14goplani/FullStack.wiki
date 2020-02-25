@@ -46,3 +46,10 @@ function initializeObject(firstName, lastName) {
 
 initializeObject('aakash', 'goplani'); // aakash goplani
 ```
+
+* Object `==` It is **Not Type Safe**
+   * `'42' == 42`
+   * `0 == false`
+   * `null == undefined`
+   * `'' == 0`
+   * `[1,2] = '1,2'`
