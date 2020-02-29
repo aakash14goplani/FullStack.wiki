@@ -74,4 +74,29 @@
 
 ### Inserting Data
 
-* 
+1. In model, execute database statement and return promise
+   ```js
+   saveDataSequelly() {
+      return sqlDB.execute('INSERT INTO products (title, price, description, imageUrl) VALUES (?, ?, ?, ?)',
+        [this.title, this.price, this.description, this.imageUrl]);
+   }
+   ```
+   * Note: do not directly insert data into `values`, always use `?` to insert data dynamically, this prevents SQL injection.
+
+2. In controller, execute promise and render View
+   ```js
+   exports.postAddProducts = (req, res, next) => {
+      const title = req.body.title;
+      const imageUrl = req.body.imageUrl;
+      const price = req.body.price;
+      const description = req.body.description;
+      const product = new Product(null, title, imageUrl, description, price);
+      product.saveDataSequelly()
+      .then(() => {
+         res.redirect('/');
+      })
+      .catch(error => {
+         console.log('Error in Admin controller while saving data sequelly')
+      });
+   }
+   ```
