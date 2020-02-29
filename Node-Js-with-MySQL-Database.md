@@ -2,6 +2,8 @@
 
 * [Connecting with MySqL Database](#connecting-with-mysql-database)
 * [Fetching Data](#fetching-data)
+* [Inserting Data](#inserting-data)
+
 ***
 
 ### Connecting with MySqL Database
@@ -40,13 +42,36 @@
 
 ### Fetching Data
 
-```js
-const db = require('./util/sql_database');
-db.execute('SELECT * FROM products')
-    .then(results => {
-        console.log('result: ', results[0]);
-    })
-    .catch(errors => {
-        console.log('errors: ', errors);
-    });
-```
+1. In model, execute database statement and return promise
+   ```js
+   const db = require('./util/sql_database'); 
+   ...
+   static fetchAllSequelly() {
+      return db.execute('SELECT * FROM products');
+   }
+   ```
+
+2. In controller, execute promise and render View
+   ```js
+   exports.getProducts = (req, res, next) => {
+      Product.fetchAllSequelly()
+      .then(([row, fieldData]) => {
+         res.render('shop/product-list', { 
+            prods: row, 
+            title: 'All Products', 
+            path: '/products'
+         });
+      })
+      .catch(error => {
+         console.log('Error in Shop controller while fetchung all data sequelly');
+      });
+   };
+   ```
+
+* Note data returned from promise is an array of length 2. Data at index `0` is actual result that we want i.e. product info and data at index `1` is meta-data of table + database. So we use ES6 destructuring syntax to fetch data and use data at index `0`.
+
+***
+
+### Inserting Data
+
+* 
