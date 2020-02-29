@@ -8,10 +8,10 @@
    * [connecting with db](#connecting-with-db)
    * [creating model](#creating-model)
    * [syncing javascript with database](#syncing-javascript-with-database)
-   * [inserting data](#inserting-data)
-   * [fetching data](#fetching-data)
-   * [updating data](#updating-data)
-   * [deleting data](#deleting-data)
+   * [inserting data](#inserting-data-1)
+   * [fetching data](#fetching-data-1)
+   * [updating data](#updating-data-1)
+   * [deleting data](#deleting-data-1)
 
 ***
 
