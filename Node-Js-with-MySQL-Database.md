@@ -3,6 +3,7 @@
 * [Connecting with MySqL Database](#connecting-with-mysql-database)
 * [Fetching Data](#fetching-data)
 * [Inserting Data](#inserting-data)
+   * [with condition](#)
 
 ***
 
@@ -100,3 +101,30 @@
       });
    }
    ```
+***
+
+### Inserting Data with Condition
+
+1. In model, execute database statement and return promise
+   ```js
+   static findProductByIdSequelly(id) {
+       return sqlDB.execute('SELECT * FROM products p WHERE p.id=?', [id]);
+   }
+   ```
+   * Note: do not directly insert data into `values`, always use `?` to insert data dynamically, this prevents SQL injection.
+
+2. In controller, execute promise and render View
+   ```js
+   Product.fetchAllSequelly()
+   .then(([row, fieldData]) => {
+      res.render('shop/index', { 
+          prods: row, 
+          title: 'Index', 
+          path: '/'
+      });
+   })
+   .catch(error => {
+      console.log('Error in Shop controller while fetching all data sequelly');
+   });
+   ```
+   * Note: the `row` here holds our data object wrapped in an array. So be sure to use `row[0]` as our view expects object
