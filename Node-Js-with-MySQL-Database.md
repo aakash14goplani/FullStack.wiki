@@ -4,6 +4,7 @@
 * [Fetching Data](#fetching-data)
 * [Inserting Data](#inserting-data)
    * [with condition](#inserting-data-with-condition)
+* [Sequelize](#sequelize)
 
 ***
 
@@ -128,3 +129,26 @@
    });
    ```
    * Note: the `row` here holds our data object wrapped in an array. So be sure to use `row[0]` as our view expects object
+
+***
+
+### Sequelize
+
+* Sequelize is a third party package that provides an **O**bject **R**elational **M**apping library i.e. it does all the SQL code behind the scenes for us and maps it into javascript objects with convenience methods which we can call to execute SQL code so that we never have to write SQL code on our own.
+
+* It works like this,
+   * we got one object let's say a user with a name, age, email and password, is mapped to a database table by sequelize automatically
+   * we simply call a method on that user javascript object and sequelize executes the SQL query or the SQL command that is required.
+   * so instead of writing this on our own, we simply create a javascript object and work with that e.g. to create a new user which would behind the scenes execute the SQL code we don't have to write. 
+   ![sql_orm_1](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Node/sql_orm.png)
+
+* Sequelize offers us 
+   * the models to work with our database i.e. helps us to define which data makes up a model and therefore which data will be saved in the database.
+   * We can then instantiate these models to create a new object based on that model
+   * so we have a connection here and we can then run queries on that which could be for e.g. to save a new user
+   * we can also associate our models to other models.
+   ![sql_orm_1](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Node/sql_orm_2.png)
+
+***
+
+### 
