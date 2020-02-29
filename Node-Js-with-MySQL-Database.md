@@ -6,6 +6,8 @@
    * [with condition](#inserting-data-with-condition)
 * [Sequelize ORM](#sequelize)
    * [connecting with db](#connecting-with-db)
+   * [creating model](#creating-model)
+   * [syncing javascript with database](#syncing-javascript-with-database)
 
 ***
 
@@ -169,4 +171,44 @@
 
 ***
 
-####
+#### Creating Model
+
+* First step in Sequelize is to create model. So in your model file import installed `Sequelize` package and `sequelize` database connection created earlier:
+   ```js
+   const Sequelize = require('sequelize');
+   const sequelize = require('../util/sql_database');
+   ```
+
+* Defining model is simply stating/writing down the schema of table. We do this by calling `define()` method on `sequelize`.
+   * The first argument is the model name.
+   * Second argument is the structure of table in form of JavaScript object where each key corresponds to column name and each value corresponds to a object that holds column meta-data
+      ```js
+      const ProductSequel = sequelize.define('product', {
+         id: {
+           type: Sequelize.INTEGER,
+           autoIncrement: true,
+           allowNull: false,
+           primaryKey: true
+         },
+         title: {
+           type: Sequelize.STRING,
+           allowNull: false
+         },
+         description: Sequelize.STRING, 
+         imageUrl: {
+           type: Sequelize.STRING,
+           allowNull: false
+         }
+      });
+      ```
+
+* Finally we export our model
+   ```js
+   module.exports = ProductSequel;
+   ```
+
+***
+
+#### Syncing JavaScript with Database
+
+* 
