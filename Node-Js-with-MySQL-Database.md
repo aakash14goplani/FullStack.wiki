@@ -4,7 +4,8 @@
 * [Fetching Data](#fetching-data)
 * [Inserting Data](#inserting-data)
    * [with condition](#inserting-data-with-condition)
-* [Sequelize](#sequelize)
+* [Sequelize ORM](#sequelize)
+   * [connecting with db](#connecting-with-db)
 
 ***
 
@@ -151,4 +152,21 @@
 
 ***
 
-### 
+#### Connecting With DB
+
+1. Install sequelize dependency. Note this dependency needs `mysql2`, so be sure to install that first
+   ```js
+   npm install --save sequelize
+   ```
+
+2. Create a Sequelize constructor and export it. 
+   ```js
+   const Sequelize = require('sequelize');
+   const sequelize = new Sequelize('node_complete', 'root', 'admin', { dialect: 'mysql', host: 'localhost' });
+   module.exports = sequelize;
+   ```
+   * Important: Sequelize automaticaly creates a pool of connection for us behind the scenes (one which have to configure manually in case of mysql2)
+
+***
+
+####
