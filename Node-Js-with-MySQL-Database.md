@@ -8,6 +8,10 @@
    * [connecting with db](#connecting-with-db)
    * [creating model](#creating-model)
    * [syncing javascript with database](#syncing-javascript-with-database)
+   * [inserting data](#inserting-data)
+   * [fetching data](#fetching-data)
+   * [updating data](#updating-data)
+   * [deleting data](#deleting-data)
 
 ***
 
@@ -183,7 +187,7 @@
    * The first argument is the model name.
    * Second argument is the structure of table in form of JavaScript object where each key corresponds to column name and each value corresponds to a object that holds column meta-data
       ```js
-      const ProductSequel = sequelize.define('product', {
+      const ProductSequel = sequelize.define('product_sequelize', {
          id: {
            type: Sequelize.INTEGER,
            autoIncrement: true,
@@ -211,4 +215,35 @@
 
 #### Syncing JavaScript with Database
 
+* In app.js just before we start our server we call `sync()` method on `sequelize`
+   ```js
+   sequelize.sync()
+   .then((result) => {
+      console.log('TABLE CREATED', result);
+   })
+   .catch(error  => {
+      console.log('Error in creating sequelize table in app.js', error);
+   });
+   ```
+
+* This method looks/scans for modules available in the app and create table `product_sequelize` (name which we assign while creating model)
+
+*** 
+
+#### Inserting Data
+
 * 
+
+*** 
+
+#### Fetching Data
+
+*** 
+
+#### Updating Data
+
+*** 
+
+#### Deleting Data
+
+*** 
