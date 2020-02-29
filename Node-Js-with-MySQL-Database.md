@@ -3,7 +3,7 @@
 * [Connecting with MySqL Database](#connecting-with-mysql-database)
 * [Fetching Data](#fetching-data)
 * [Inserting Data](#inserting-data)
-   * [with condition](#)
+   * [with condition](#inserting-data-with-condition)
 
 ***
 
