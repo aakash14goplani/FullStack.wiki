@@ -422,29 +422,12 @@ sequelize.sync()
 
 * When an association is defined between two models, the instances of those models gain special methods to interact with their associated counterparts. For example, if we have two models, Foo and Bar, and they are associated, their instances will have the following methods/mixins available, depending on the association type
 
-* Foo.hasOne(Bar)
+* Foo.hasOne(Bar) OR Foo.belongsTo(Bar)
    * fooInstance.getBar()
    * fooInstance.setBar()
    * fooInstance.createBar()
 
-* Foo.belongsTo(Bar)
-   * fooInstance.getBar()
-   * fooInstance.setBar()
-   * fooInstance.createBar()
-
-* Foo.hasMany(Bar)
-   * fooInstance.getBars()
-   * fooInstance.countBars()
-   * fooInstance.hasBar()
-   * fooInstance.hasBars()
-   * fooInstance.setBars()
-   * fooInstance.addBar()
-   * fooInstance.addBars()
-   * fooInstance.removeBar()
-   * fooInstance.removeBars()
-   * fooInstance.createBar()
-
-* Foo.belongsToMany(Bar, { through: Baz })
+* Foo.hasMany(Bar) OR Foo.belongsToMany(Bar, { through: Baz })
    * fooInstance.getBars()
    * fooInstance.countBars()
    * fooInstance.hasBar()
