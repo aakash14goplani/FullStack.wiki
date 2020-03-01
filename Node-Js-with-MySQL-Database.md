@@ -13,6 +13,7 @@
    * [updating data](#updating-data-1)
    * [deleting data](#deleting-data-1)
    * [defining associations between models](#defining-associations-between-models)
+   * [important note](#important-note)
 
 ***
 
@@ -368,6 +369,51 @@
    .catch(error => { // console.log('Error in creating sequelize table in app.js', error); });
    ```
    * Option `force:true` within `sync()` method results in DROPing existing table and recreating table again. We should omit this in PROD because we don't want to create table again and again.
+
+***
+
+#### Important Note
+
+* Important concept: We are storing user in a request object. Here are fetching user first and then storing in request object. We are also repeating this process in within `sequelize()` method.
+
+* Now you might be wondering if this can ever return a user if we only create it down there. Now keep in mind, `app.use()` here only registers a middleware so for an incoming request, we will then execute this function. 
+
+* `npm start` runs this code for the first time and `npm start` is what runs `sequelize()` here not incoming requests, incoming requests are only funneled through our middleware. 
+
+* So `npm start` runs this code which sets up our database but never this middleware, it just registers it as middleware for incoming requests. This code will only run for incoming requests which on the other hand can only reach this if we did successfully start our server here with app listen and that in turn is only true if we are done with our initialization code here, so we are guaranteed to find a user here. 
+
+* Also keep in mind the user we're retrieving from the database here is not just a javascript object with the values stored in a database, it's a sequelize object with the value stored in the database and with all these utility methods sequelize added, like destroy.
+
+```js
+app.use((req, res, next) => {
+    User.findByPk(1)
+    .then(user => {
+        req.user = user;
+        next();
+    })
+    .catch(error => {
+        console.log('unable to find user in middleware: ', error)
+    });
+});
+...
+sequelize.sync()
+.then(result => {
+    return User.findByPk(1);
+})
+.then(user => {
+    if (!user) {
+        User.create({ name: 'test', email: 'test@test.test' });
+    }
+    // else return user, but not an object, return user as a promise so that we can use .then() on it
+    return Promise.resolve(user);
+})
+.then(user => {
+    app.listen(4200, 'localhost');
+})
+.catch(error => {
+    // console.log('Error in creating sequelize table in app.js', error);
+});
+```
 
 ***
 
