@@ -12,6 +12,7 @@
    * [fetching data](#fetching-data-1)
    * [updating data](#updating-data-1)
    * [deleting data](#deleting-data-1)
+   * [defining associations between models](#defining-associations-between -models)
 
 ***
 
@@ -348,5 +349,26 @@
    ```
 
 *** 
+
+#### Defining Associations between Models
+
+* We have two models `Product` and `User`. One `User` can have many `Product` (1:n) whereas one `Product` has one `User` (1:1).
+
+* We need to define associations just before we `sync()` method
+   ```js
+   const sequelize = require('./util/sql_database');
+   const Product = require('./models/product');
+   const User = require('./models/user');
+   ...
+   Product.belongsTo(User, { constraints: true, onDelete: 'CASCADE' });
+   User.hasMany(Product);
+   ...
+   sequelize.sync({force: true})
+   .then(result => { // console.log('TABLE CREATED', result); })
+   .catch(error => { // console.log('Error in creating sequelize table in app.js', error); });
+   ```
+   * Option `force:true` within `sync()` method results in DROPing existing table and recreating table again. We should omit this in PROD because we don't want to create table again and again.
+
+***
 
 #### 
