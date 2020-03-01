@@ -232,18 +232,121 @@
 
 #### Inserting Data
 
-* 
+* Use `create()` method for inserting data
+   ```js
+   Product.create({
+      title,
+      price,
+      description,
+      imageUrl
+   })
+   .then(results => {
+      res.redirect('/admin/products');
+   })
+   .catch(error => {
+      console.log('Error in Admin controller while saving data sequelly using sequelize', error);
+   });
+   ```
 
 *** 
 
 #### Fetching Data
 
+* Fetch **ALL** data using `findAll()` method
+   ```js
+   Product.findAll()
+   .then((product) => {
+      res.render('admin/products', { 
+         prods: product, 
+         title: 'Admin Products', 
+         path: '/admin/products'
+      });
+   })
+   catch(errors => {
+      console.log('Error in Admin controller while saving data sequelly using sequelize', errors)
+   });
+   ```
+
+* Fetch **PARTICULAR** data using `findByPk(id)` method
+
+   ```js
+   const productId = req.params.productId;
+   Product.findByPk(productId)
+   .then(product => {
+      res.render('admin/edit-product', { 
+         title: 'Edit Product', 
+         path: '/admin/edit-product',
+         editing: editMode,
+         product: product
+      });
+   })
+   .catch(error => {
+      console.log('Error in Shop controller while fetchung product with id sequelly');
+   });
+   ```
+
+* You can also use `findAll(_params_)` method to find a particular product
+   ```js
+   const productId = req.params.productId;
+   Product.findAll({ where: {id: productId} })
+   .then(products => {
+      res.render('shop/product-detail', {
+         product: products[0], 
+         title: products[0].title, 
+         path: '/products'
+      });
+   })
+   .catch(error => {
+      console.log('Error in Shop controller while fetchung product with id sequelly');
+   });
+   ```
+
 *** 
 
 #### Updating Data
+
+* Update data with `save()` method
+   ```js
+   const productId = req.params.productId;
+   // find the product
+   Product.findByPk(id)
+   .then(product => {
+      product.title = title;
+      product.price = price;
+      product.description = description;
+      product.imageUrl = imageUrl;
+      // update the product
+      return product.save();
+   })
+   .then(results => {
+      res.redirect('/admin/products');
+   })
+   .catch(error => {
+      console.log('Error in Admin controller while saving edited data sequelly using sequelize', error);
+   });
+   ```
 
 *** 
 
 #### Deleting Data
 
+* Delete data using `destroy()` method
+   ```js
+   const productId = req.params.productId;
+   // find the product
+   Product.findByPk(productId)
+   .then(product => {
+      // delete product
+      return product.destroy();
+   })
+   .then(results => {
+      res.redirect('/admin/products');
+   })
+   .catch(error => {
+      console.log('Error in Admin controller while deleting data sequelly using sequelize', error);
+   });
+   ```
+
 *** 
+
+#### 
