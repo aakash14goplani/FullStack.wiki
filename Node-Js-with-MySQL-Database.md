@@ -12,7 +12,7 @@
    * [fetching data](#fetching-data-1)
    * [updating data](#updating-data-1)
    * [deleting data](#deleting-data-1)
-   * [defining associations between models](#defining-associations-between -models)
+   * [defining associations between models](#defining-associations-between-models)
 
 ***
 
