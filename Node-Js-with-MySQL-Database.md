@@ -14,6 +14,7 @@
    * [deleting data](#deleting-data-1)
    * [defining associations between models](#defining-associations-between-models)
    * [important note](#important-note)
+   * [magic methods](#magic-methods)
 
 ***
 
@@ -414,6 +415,50 @@ sequelize.sync()
     // console.log('Error in creating sequelize table in app.js', error);
 });
 ```
+
+***
+
+#### Magic Methods
+
+* When an association is defined between two models, the instances of those models gain special methods to interact with their associated counterparts. For example, if we have two models, Foo and Bar, and they are associated, their instances will have the following methods/mixins available, depending on the association type
+
+* Foo.hasOne(Bar)
+   * fooInstance.getBar()
+   * fooInstance.setBar()
+   * fooInstance.createBar()
+
+* Foo.belongsTo(Bar)
+   * fooInstance.getBar()
+   * fooInstance.setBar()
+   * fooInstance.createBar()
+
+* Foo.hasMany(Bar)
+   * fooInstance.getBars()
+   * fooInstance.countBars()
+   * fooInstance.hasBar()
+   * fooInstance.hasBars()
+   * fooInstance.setBars()
+   * fooInstance.addBar()
+   * fooInstance.addBars()
+   * fooInstance.removeBar()
+   * fooInstance.removeBars()
+   * fooInstance.createBar()
+
+* Foo.belongsToMany(Bar, { through: Baz })
+   * fooInstance.getBars()
+   * fooInstance.countBars()
+   * fooInstance.hasBar()
+   * fooInstance.hasBars()
+   * fooInstance.setBars()
+   * fooInstance.addBar()
+   * fooInstance.addBars()
+   * fooInstance.removeBar()
+   * fooInstance.removeBars()
+   * fooInstance.createBar()
+
+* **Note: Method names** As shown in the examples above, the names Sequelize gives to these special methods are formed by a prefix (e.g. get, add, set) concatenated with the model name (with the first letter in uppercase). When necessary, the plural is used, such as in fooInstance.setBars(). Again, irregular plurals are also handled automatically by Sequelize. For example, Person becomes People and Hypothesis becomes Hypotheses.
+
+* [More Reading](https://sequelize.org/master/manual/assocs.html#special-methods-mixins-added-to-instances)
 
 ***
 
