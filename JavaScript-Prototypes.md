@@ -16,9 +16,32 @@
    console.log(pqr.__proto__) // {constructor: ƒ} i.e. prototype object
    ```
 
-* An function's prototype is the Object instance that will become the prototype for all objects created using this function as constructor
+* An function's prototype is the Object **instance** that will become the prototype for all objects created using this function as constructor
+   ```js
+   var a = new abc();
+   console.log(abc.prototype === a.__proto__) // true
 
-* An Object's prototype is the Object instance which the object is inherited from.
+   abc.prototype.name = 'test'
+   console.log(abc.prototype) // {name: test, constructor: ƒ}
+   console.log(a.__proto__) // {name: test, constructor: ƒ} AUTOMATICALLY CHANGED
+
+   a.__proto__.name = 'test 2'
+   console.log(abc.prototype) // {name: 2, constructor: ƒ} AUTOMATICALLY CHANGED
+   ```
+
+* An Object's prototype is the Object **instance** which the object is inherited from.
+
+* If a property is not found on an object, it checks its corresponding prototype to fetch the value
+   ```js
+   a.name // true -> fetches from prototype
+   a.__proto__.name // true
+
+   a.name = 1 // sets new property on a
+   a.__proto__.name // test
+
+   a.__proto__.name === a.name // false i.e. (test != 1)
+   a.__proto__.name === a.__proto__.name // true (test === test)
+   ```
 
 ***
 
