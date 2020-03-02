@@ -15,7 +15,7 @@
    * [defining associations between models](#defining-associations-between-models)
    * [important note](#important-note)
    * [magic methods](#magic-methods)
-   * notes on `through`
+   * notes on `through`, access to in-between table `cartItem` lecture 168
 
 ***
 
