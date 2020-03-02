@@ -91,3 +91,39 @@ const person = new Person('aakash, 'goplani');
          const varName = 'hello world'
          obj[varName] = abc;
          ```
+
+* **Object Descriptors**:   
+   * Lets say we have an object"
+      ```js
+      let person = {
+         firstName: 'Aakash'
+         lastName: 'Goplani'
+      }
+      ```
+   * Every Object has 3 inbuilt descriptors:
+      1. **enumerable**: this property allows object to be iterable. Defaults to `true`. If set to `false`, you cannot use object within loops.
+      ```js
+      Object.defineProperty('person', 'firstName', {enumerable: false});
+      for (var i in person) {
+         console.log(i); // DOES NOT PRINTS firstName
+      }
+      ```
+      1. **writable**: this property allows object to be modified i.e. we can perform write and update operations. Defaults to `true`. If set to `false`, you cannot update/add any property of this object.
+      ```js
+      Object.defineProperty('person', 'firstName', {writable: false});
+      person.firstName: 'XYZ' // ERROR
+      person.firstName.name: 'XYZ' // SUCCESS - `firstName` is not writable, but properties within `firstName` are writable
+      ```
+      1. **configurable**: this property locks down the object so that user cannot modify the object as well as other two descriptors. Defaults to `true`. If set to `false`, you cannot use object within loops.
+      ```js
+      Object.defineProperty('person', 'firstName', {configurable: false});
+      Object.defineProperty('person', 'firstName', {enumerable: false}); // ERROR: cannot change after configurable: false
+      Object.defineProperty('person', 'firstName', {configurable: true}); // ERROR: cannot change after configurable: false
+      Object.defineProperty('person', 'firstName', {writable: false}); // SUCCESS: you can change writable after configurable: false
+      ```
+
+* NOTE: You can change property attribute using `Object.defineProperty(object_name, property_name, {attribute_to_modify: value})`
+
+***
+
+### 
