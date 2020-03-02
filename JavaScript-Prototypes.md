@@ -79,3 +79,50 @@
    a.__proto__.__proto__ === Object.prototype
    a.__proto__.__proto__.__proto__ === null
    ```
+
+* We can discuss JavaScript Inheritance with simple example. Here we have a Person function and a Student function that will inherit properties from Person function.
+```js
+function Person(firstName, lastName, age) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+    this.age = age;
+
+    Object.defineProperty(this, 'fullName', {
+        get: function() {
+            return this.firstName + ' ' + this.lastName;
+        },
+        enumerable: true
+    });
+}
+
+function Student(firstName, lastName, age) {
+    Person.call(this, firstName, lastName, age); // line 1
+
+    this._enrolledCourses = [];
+    this.enroll = function(courseId) {
+        this._enrolledCourses.push(courseId);
+    }
+    this.getCourses = function() {
+        return this.fullName + "'s enrolled courses are: " + this._enrolledCourses.join(', ');
+    }
+}
+
+Student.prototype = Object.create(Person.prototype); // line 2
+Student.prototype.constructor = Student; // line 3
+
+const aakash = new Student('Aakash', 'Goplani', 26);
+aakash.enroll('Physics');
+aakash.enroll('Chemistry');
+aakash.enroll('Maths');
+
+console.log('Courses enrolled so far: ', aakash.getCourses()); // Aakash Goplani's enrolled courses are: Physics, Chemistry, Maths
+```
+
+* Three lines are very important here that actually makes inheritance work
+
+1. `Person.call(this, firstName, lastName, age);` => with this we are calling Person function each time we create Student Object so that Student object can have access to Person function properties.
+
+2. `Student.prototype = Object.create(Person.prototype);` => We want to create new Person Object and assign it to Student so that Student can point to Person function. Here we cannot use `new` keyword (i.e. `Student = new Person(...)`) since that will execute Person function and we don't want to do that, we just want to assign Person Object reference to Student which is done by `Object.create()`
+
+3. `Student.prototype.constructor = Student;` => Every prototype has a `constructor` property which points to the function that created the object. So initially `Student.prototype.constructor` will point to Student function but as soon as we execute `// line 2`, the constructor property will now point to `Person` function. to make sure it correctly points to `Student` we write this line.
+
