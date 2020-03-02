@@ -15,6 +15,7 @@
    * [defining associations between models](#defining-associations-between-models)
    * [important note](#important-note)
    * [magic methods](#magic-methods)
+   * notes on `through`
 
 ***
 
