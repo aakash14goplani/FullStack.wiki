@@ -43,6 +43,8 @@
    a.__proto__.name === a.__proto__.name // true (test === test)
    ```
 
+![protoype graph](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/JavaScript/prototype_graph.png)
+
 ***
 
 ### 
