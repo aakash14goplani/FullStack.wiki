@@ -109,21 +109,18 @@ const person = new Person('aakash, 'goplani');
       }
       ```
       1. **writable**: this property allows object to be modified i.e. we can perform write and update operations. Defaults to `true`. If set to `false`, you cannot update/add any property of this object.
-      ```js
-      Object.defineProperty('person', 'firstName', {writable: false});
-      person.firstName: 'XYZ' // ERROR
-      person.firstName.name: 'XYZ' // SUCCESS - `firstName` is not writable, but properties within `firstName` are writable
-      ```
+         ```js
+         Object.defineProperty('person', 'firstName', {writable: false});
+         person.firstName: 'XYZ' // ERROR
+         person.firstName.name: 'XYZ' // SUCCESS - `firstName` is not writable, but properties within `firstName` are writable
+         ```
       1. **configurable**: this property locks down the object so that user cannot modify the object as well as other two descriptors. Defaults to `true`. If set to `false`, you cannot use object within loops.
-      ```js
-      Object.defineProperty('person', 'firstName', {configurable: false});
-      Object.defineProperty('person', 'firstName', {enumerable: false}); // ERROR: cannot change after configurable: false
-      Object.defineProperty('person', 'firstName', {configurable: true}); // ERROR: cannot change after configurable: false
+         ```js
+         Object.defineProperty('person', 'firstName', {configurable: false});
+         Object.defineProperty('person', 'firstName', {enumerable: false}); // ERROR: cannot change after configurable: false
+         Object.defineProperty('person', 'firstName', {configurable: true}); // ERROR: cannot change after configurable: false
       Object.defineProperty('person', 'firstName', {writable: false}); // SUCCESS: you can change writable after configurable: false
-      ```
+         ```
 
-* NOTE: You can change property attribute using `Object.defineProperty(object_name, property_name, {attribute_to_modify: value})`
-
-***
-
-### 
+   * NOTE: You can change property attribute using `Object.defineProperty(object_name, property_name, {attribute_to_modify: value})`
+ 
