@@ -2,7 +2,7 @@
 
 * [Object Literals](#object-literals)
 * [Object Constructor functions](#object-constructor-functions)
-* [Object Properties](#object-properties)
+* [Object Properties and Descriptors](#object-properties)
 
 ***
 
@@ -119,7 +119,7 @@ const person = new Person('aakash, 'goplani');
          Object.defineProperty('person', 'firstName', {configurable: false});
          Object.defineProperty('person', 'firstName', {enumerable: false}); // ERROR: cannot change after configurable: false
          Object.defineProperty('person', 'firstName', {configurable: true}); // ERROR: cannot change after configurable: false
-      Object.defineProperty('person', 'firstName', {writable: false}); // SUCCESS: you can change writable after configurable: false
+         Object.defineProperty('person', 'firstName', {writable: false}); // SUCCESS: you can change writable after configurable: false
          ```
 
    * NOTE: You can change property attribute using `Object.defineProperty(object_name, property_name, {attribute_to_modify: value})`
