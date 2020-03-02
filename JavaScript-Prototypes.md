@@ -1,5 +1,6 @@
 **Topics Covered**
 * [Introduction](#introduction)
+* [Changing Prototype Reference](#changing-prototype-reference)
 
 
 ***
@@ -44,6 +45,29 @@
    ```
 
 ![protoype graph](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/JavaScript/prototype_graph.png)
+
+***
+
+### Changing Prototype Reference
+
+* Now `a` points to the prototype of `abc`. If we change the prototype reference of `abc` to point to a new object
+   ```js
+   abc.prototype = { name: 'xyz' };
+   ```
+
+* Now `a.__proto__` is not equal to `abc.prototype`. `a.__proto__` holds value `test` whereas `abc.prototype` holds value `xyz`.
+
+* If we create new object from `abc` now
+   ```js
+   var b = new abc();
+   console.log(abc.prototype === b.__proto__) // true
+   console.log(a.__proto__ === b.__proto__) // false
+   ```
+
+* `a` and `b` both point to different object instances in the memory. When we changes the prototype reference, we actually changes the reference in memory so new objects created henceforth will be pointing to this new memory reference. And hence new memory reference will not be equal to the object instance at old memory instance.
+
+
+![protoype graph](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/JavaScript/prototype_graph_2.png)
 
 ***
 
