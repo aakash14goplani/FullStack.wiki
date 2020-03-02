@@ -1,7 +1,7 @@
 **Topics Covered**
 * [Introduction](#introduction)
 * [Changing Prototype Reference](#changing-prototype-reference)
-
+* [Multiple Inheritance](#multiple-inheritance)
 
 ***
 
@@ -71,4 +71,11 @@
 
 ***
 
-### 
+### Multiple Inheritance
+
+* Object referes to its parent prototype which in turn points to its own parent. This goes on till top level `Object` which finally points to `null`
+   ```js
+   a.__proto__ === abc.prototype
+   a.__proto__.__proto__ === Object.prototype
+   a.__proto__.__proto__.__proto__ === null
+   ```
