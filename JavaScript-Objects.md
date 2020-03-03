@@ -25,18 +25,26 @@
 * If you have a scenario to define multiple person objects you have to repeat above code multiple times, to save time you can use functions to define objects:
    ```js
    function createPerson(firstName, lastName) {
-      let person = {
-         firstName: firstName,
-         lastName: lastName
-      }
+      let person = {};
+      person.firstName = firstName,
+      person.lastName = lastName
+      return person;
    }
    
    createPerson('aakash', 'goplani'); // aakash goplani
-   createPerson('aakash2', 'goplani2'); // aakash goplani
+   createPerson('aakash2', 'goplani2'); // aakash2 goplani2
    ```
 
 * If property name and method parameters are same, we can omit R.H.S.
 ```js
+function initializeObject(firstName, lastName) {
+   let person = {
+      this.firstName: firstName,
+      this.lastName: lastName
+   }
+   console.log(person);
+}
+/* can be replaced with */
 function initializeObject(firstName, lastName) {
    let person = {
       firstName,
@@ -44,8 +52,6 @@ function initializeObject(firstName, lastName) {
    }
    console.log(person);
 }
-
-initializeObject('aakash', 'goplani'); // aakash goplani
 ```
 
 * Object `==` It is **Not Type Safe**
@@ -59,14 +65,18 @@ initializeObject('aakash', 'goplani'); // aakash goplani
 
 ### Object Constructor functions
 
-```js
-function Person(firstName, lastName) {
-   this.firstName = firstName;
-   this.lastName = lastName;
-}
+* While creating objects with Constructor function, JavaScript adds special reserved variable `this` and created properties on `this` reference and returns the object. To make JavaScript engine aware that we are using Constructor function to create objects we have to make use of `new` keyword
 
-const person = new Person('aakash, 'goplani');
-```
+   ```js
+   function Person(firstName, lastName) {
+      var this = {};
+      this.firstName = firstName;
+      this.lastName = lastName;
+      return this;
+   }
+   const person = new Person('aakash, 'goplani'); // function invocation as a Contructor
+   const person = Person('aakash, 'goplani'); // regular function invocation
+   ```
 
 ***
 
