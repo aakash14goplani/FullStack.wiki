@@ -8,32 +8,32 @@
 
 ### Object Literals
 
-```js
-let person = {
-   firstName: 'aakash',
-   lastName: 'goplani'
-}
-
-person.age = 25;
-person.isAdult = function() { return this.age >= 18; }
-
-console.log(person); // {firstName: "aakash", lastName: "goplani", age: 25, isAdult: ƒ}
-console.log(person.isAdult()); // true
-```
-
-**Dynamic allocation of properties**
-
-```js
-function initializeObject(firstName, lastName) {
+* In JavaScript you can define objects without them having specific blueprint (like class). Below code defines object using literal syntax:
+   ```js
    let person = {
-      firstName: firstName,
-      lastName: lastName
+      firstName: 'aakash',
+      lastName: 'goplani'
    }
-   console.log(person);
-}
+   // you can also define properties on fly
+   person.age = 25;
+   person.isAdult = function() { return this.age >= 18; }
+   
+   console.log(person); // {firstName: "aakash", lastName: "goplani", age: 25, isAdult: ƒ}
+   console.log(person.isAdult()); // true
+   ```
 
-initializeObject('aakash', 'goplani'); // aakash goplani
-```
+* If you have a scenario to define multiple person objects you have to repeat above code multiple times, to save time you can use functions to define objects:
+   ```js
+   function createPerson(firstName, lastName) {
+      let person = {
+         firstName: firstName,
+         lastName: lastName
+      }
+   }
+   
+   createPerson('aakash', 'goplani'); // aakash goplani
+   createPerson('aakash2', 'goplani2'); // aakash goplani
+   ```
 
 * If property name and method parameters are same, we can omit R.H.S.
 ```js
