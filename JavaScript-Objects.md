@@ -69,13 +69,29 @@
 
    ```js
    function Person(firstName, lastName) {
-      var this = {};
+      // var this = {};
       this.firstName = firstName;
       this.lastName = lastName;
-      return this;
+      // return this;
    }
    const person = new Person('aakash', 'goplani'); // function invocation as a Constructor
-   const person = Person('aakash', 'goplani'); // regular function invocation
+   const person = Person('aakash', 'goplani'); // regular function invocation => returns undefined
+   ```
+
+* We cannot call a constructor function using regular function invocation. that will always return undefined. In constructor function, JavaScript assign `this` to all properties and then returns `this`. this happens only when you use `new` keyword. For regular function invocation you don't use `new` keyword, so nothing gets returned.
+
+* However we can call regular functions using constructor mode. JavaScript engine will by default insert `this`. But you're not using it anywhere in your code. You create your custom object and return that.
+   ```js
+   function createPerson(firstName, lastName) {
+      // var this = {}; 
+      let person = {};
+      person.firstName = firstName,
+      person.lastName = lastName
+      return person;
+      // return this;
+   }
+   
+   const person = new createPerson('aakash', 'goplani'); // aakash goplani
    ```
 
 ***
