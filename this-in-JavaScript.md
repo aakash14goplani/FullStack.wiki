@@ -15,20 +15,22 @@
 
    2. Function Expression
          ```js
-         var obj.foo = function() {
-            ...
+         var obj = {};
+         obj.foo = function() {
+            console.log(this); // {foo: ƒ}
          }
          obj.foo();
          ```
       * value of `this` keyword is referring to object itself
 
    3. Constructor Function
-   ```js
-   function foo() {
-      ...
-   }
-   new foo();
-   ```
+         ```js
+         function foo() {
+            console.log(this); // foo {}
+         }
+         new foo();
+         ```
+      * value of `this` keyword is referring to newly created object
 
    4. ? Functions
    ```js
