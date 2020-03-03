@@ -22,7 +22,7 @@
    console.log(person.isAdult()); // true
    ```
 
-* If you have a scenario to define multiple person objects you have to repeat above code multiple times, to save time you can use **functions to define objects**:
+* If you have a scenario to define multiple person objects you have to repeat above code multiple times, to save time you can use <ins>**functions to define objects**</ins>:
    ```js
    function createPerson(firstName, lastName) {
       let person = {};
