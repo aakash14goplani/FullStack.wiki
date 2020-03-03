@@ -447,3 +447,11 @@ sequelize.sync()
 ***
 
 #### 
+
+*
+
+***
+
+### Reference
+
+[Official Sequelize Docs](http://docs.sequelizejs.com/)
