@@ -74,8 +74,8 @@
       this.lastName = lastName;
       return this;
    }
-   const person = new Person('aakash, 'goplani'); // function invocation as a Constructor
-   const person = Person('aakash, 'goplani'); // regular function invocation
+   const person = new Person('aakash', 'goplani'); // function invocation as a Constructor
+   const person = Person('aakash', 'goplani'); // regular function invocation
    ```
 
 ***
