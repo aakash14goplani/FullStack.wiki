@@ -36,23 +36,23 @@
    ```
 
 * If property name and method parameters are same, we can omit R.H.S.
-```js
-function initializeObject(firstName, lastName) {
-   let person = {
-      this.firstName: firstName,
-      this.lastName: lastName
+   ```js
+   function initializeObject(firstName, lastName) {
+      let person = {
+         this.firstName: firstName,
+         this.lastName: lastName
+      }
+      console.log(person);
    }
-   console.log(person);
-}
-/* can be replaced with */
-function initializeObject(firstName, lastName) {
-   let person = {
-      firstName,
-      lastName
+   /* can be replaced with */
+   function initializeObject(firstName, lastName) {
+      let person = {
+         firstName,
+         lastName
+      }
+      console.log(person);
    }
-   console.log(person);
-}
-```
+   ```
 
 * Object `==` It is **Not Type Safe**
    * `'42' == 42`
@@ -74,7 +74,7 @@ function initializeObject(firstName, lastName) {
       this.lastName = lastName;
       return this;
    }
-   const person = new Person('aakash, 'goplani'); // function invocation as a Contructor
+   const person = new Person('aakash, 'goplani'); // function invocation as a Constructor
    const person = Person('aakash, 'goplani'); // regular function invocation
    ```
 
