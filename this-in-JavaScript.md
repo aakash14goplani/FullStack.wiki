@@ -76,3 +76,10 @@
    } 
    new Employee('aakash', 'goplani').fullName(); // aakash goplani
    ```
+   * Here `this` within `Person` will refer to `Employee` object and the property `fullName` will be invoked with `Employee` object reference.
+
+* While the syntax of this function is almost identical to that of `apply()`, the fundamental difference is that `call()` accepts an argument list, while `apply()` accepts a single array of arguments.
+
+***
+
+### 
