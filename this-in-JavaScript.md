@@ -1,4 +1,4 @@
-* `this` works on the context of execution. Execution context is some group of data or environment which helps in execution of JavaScript code. Example call stack - where you have a environment filled with variables and its references which helps you to execute the underlying method.
+* `this` works on the context of execution. Execution context is a concept in the language spec that—in layman's terms—roughly equates to the 'environment' a function executes in; that is, variable scope (and the scope chain, variables in closures from outer scopes), function arguments, and the value of the this object.
 
 * The contents in execution context depends on the way in which method is called. One of the variable/argument of that execution context is `this`. Anytime you write a function, you'll have `this` variable and value of `this` variable, depends on the way you call a function.
 
