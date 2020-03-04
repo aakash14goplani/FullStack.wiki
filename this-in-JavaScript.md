@@ -32,7 +32,47 @@
          ```
       * value of `this` keyword is referring to newly created object
 
-   4. ? Functions
+   4. Functions using `call()`
+         ```js
+         function foo() {
+            console.log(this);
+         }
+         foo.call(...);
+         ```
+      * value of `this` keyword is referring to object provided in argument of `call()` method
+
+   5. Arrow functions
+         ```js
+         const foo = () => {
+            console.log(this); // window
+         }
+         foo();
+         ```
+      * value of `this` keyword is referring to the context in which the function is defined
+
+***
+
+### Working of `call()`
+
+* I have a person's method that takes two parameters
    ```js
-   
+   function Person(firstName, lastName) {
+      this.firstName = firstName;
+      this.lastName = lastName;
+      this.fullName = function() {
+         return this.firstName + ' ' + this.lastName;
+      }
+   } 
+
+   new Person('aakash', 'goplani');
+   ```
+
+* In the above example, we have two functions defined viz. `Person()` and `fullName()`. Both have different values for `this`. Person has `this` value set to a new Object i.e. `Person {}` whereas value of `this` for `fullName()` is the object on which the the function is called i.e. `Person {firstName: "aakash", lastName: "goplani", fullName: ƒ}`
+
+* Now I have `Employee()` function that needs to access `fullName` property of `Person()` function
+   ```js
+   function Employee(firstName, lastName) {
+      Person.call(this, firstName, lastName);
+   } 
+   new Employee('aakash', 'goplani').fullName(); // aakash goplani
    ```
