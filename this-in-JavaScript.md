@@ -56,7 +56,7 @@
 
 ***
 
-### Working of `call()`
+### Working of `call()` and `apply()` - Explicit Binding
 
 * I have a person's method that takes two parameters
    ```js
@@ -86,4 +86,6 @@
 
 ***
 
-### 
+### Working of `bind()` - Hard Binding
+
+[Stack Overflow](https://stackoverflow.com/a/20635010)
