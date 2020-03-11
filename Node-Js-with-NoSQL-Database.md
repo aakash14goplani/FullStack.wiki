@@ -44,4 +44,16 @@
 
    module.exports = mongoConnect;
    ```
+* Then in `app.js`, use `MongoClient` to connect with database
+   ```js
+   const mongoConnect = require('./util/nosql_database');
+   ...
+   mongoConnect(client => {
+      console.log('client status: ', client);
+      app.listen(4200, 'localhost');
+   });
+   ```
 
+***
+
+###
