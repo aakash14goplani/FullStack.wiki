@@ -69,8 +69,40 @@
 
 ***
 
-### 
- 
+### Object Behavior
+
+* If we create multiple objects from same function, prototypes will enable us to import common behaviors of the function. Example: Lets say I have an employee function
+   ```js
+   function Employee(name) {
+      this.name = name;
+   }
+   ```
+
+* If we create multiple objects from this function:
+   ```js
+   var emp1 = new Employee('emp1');
+   var emp2 = new Employee('emp2');
+
+   emp1.name; // emp1
+   emp2.name; // emp2
+   ```
+
+* If we decide to associate a common property to be shared with all child objects created from the parent function, we can create a propery on function's prototype since that will be accessible by all the child objects:
+    ```js
+   Employee.prototype.getCompanyName = function() { return 'test'; };
+   ```
+
+* Now if we output our employee objects, they will all have new property `getCompanyName()`
+   ```js
+   emp1.name; // emp1
+   emp2.name; // emp2
+   emp1.getCompanyName(); // test
+   emp2.getCompanyName(); // test
+   ```
+
+***
+
+### Object Links
 
 
 
