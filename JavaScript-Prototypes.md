@@ -154,13 +154,40 @@
 
 ### Object Function
 
+* We have global function named `Object()` that helps to create objects. Example:
+   ```js
+   var obj = new Object();
+   obj; // Object {}
+   ```
+
+* We can also create objects using literal notation. Example:
+   ```js
+   var simple_obj = {};
+   simple_obj; // Object {}
+   ```
+
+* Internally, they both are same i.e. `{} === new Object()`
+   ```js
+   Object.prototype
+   // {constructor: ƒ, __defineGetter__: ƒ, __defineSetter__: ƒ, hasOwnProperty: ƒ, __lookupGetter__: ƒ, …}
+   obj.__proto__
+   // {constructor: ƒ, __defineGetter__: ƒ, __defineSetter__: ƒ, hasOwnProperty: ƒ, __lookupGetter__: ƒ, …}
+   simple_obj.__proto__
+   // {constructor: ƒ, __defineGetter__: ƒ, __defineSetter__: ƒ, hasOwnProperty: ƒ, __lookupGetter__: ƒ, …}
+   simple_obj.__proto__ === Object.prototype
+   ```
+
 ***
 
 ### Prototype Object
 
+* 
+
 ***
 
 ### Inheritance
+
+* 
 
 ***
 
