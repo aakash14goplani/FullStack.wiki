@@ -39,7 +39,38 @@
 
 ### Property Lookup
 
+* If you create a property on parent function, corresponding child object can also access that property using prototype lookup feature.
 
+* Lets create a property `fname` on our function prototype
+   ```js
+   abc.prototype.fname = 'aakash';
+   ```
+
+* If we try to print `fname` property on our `foo` object, we get the output as `aakash` even though we didn't set any property on `foo` object itself 
+   ```js
+   foo.fname; => // 'aakash';
+   foo.__proto__.fname; => // 'aakash';
+   ```
+
+* What happens behind the scene is - On giving command `foo.fname` JavaScript engine ask `foo` object whether it has any property named `fname`, `foo` says NO, so JavaScript engine refers to `foo` parent i.e. `abc.prototype` via `foo.__proto__` and fetches the property from `abc()`.
+
+* JavaScript engine always checks if property is present on object, if not, it goes one level-up to object's parent prototype and fetches property from there. If parent prototype too don't have that property, this look-up continues till Object.prototype.
+
+* If we now print, `abc.prototype` and then `foo.__proto__`, we see both have same properties
+   ```js
+   abc.prototype // {fname: "aakash", lname: "goplani", constructor: ƒ}
+   foo.__proto__ // {fname: "aakash", lname: "goplani", constructor: ƒ}
+   abc.prototype === foo.__proto__ //true
+   ```
+
+   ![property look-up](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/JavaScript/prototype_lookup.png)
+
+* If object has it's own property that was requested for, look-up process does not takes place. E.g. If JavaScript engines request for `lname` property on `foo` object, and if that property was present in `foo` object, JavaScript engines fetches this property and does not performs any look-up. Only in the case where we don't have this property on requested object, a look-up operation is made.
+
+***
+
+### 
+ 
 
 
 
