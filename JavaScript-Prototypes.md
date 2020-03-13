@@ -1,11 +1,11 @@
-* [Introduction]()
-* [Property Lookup]()
+* [Introduction](#introduction)
+* [Property Lookup](#property-lookup)
 * Object and Prototype
-   * [Object Behavior]()
-   * [Object Links]()
-   * [Object Function]()
-   * [Prototype Object]()
-* [Inheritance]()
+   * [Object Behavior](#object-behavior)
+   * [Object Links](#object-links)
+   * [Object Function](#object-function)
+   * [Prototype Object](#prototype-object)
+* [Inheritance](#inheritance)
 
 ***
 
@@ -195,40 +195,58 @@
 
 ### Inheritance
 
-* 
+* A use case where we have two classes Employee and Manager. Manager needs to inherit properties from Employee as well as access its own properties.
+
+* Let say we have a Employee class with property `name` and we have `getName()` property on Employee's prototype.
+   ```js
+   function Employee(name) {
+      this.name = name;
+   }
+   Employee.prototype.getName = function() { return this.name; };
+
+   var emp1 = new Employee('aakash');
+   emp1.getName(); // "aakash"
+   ```
+
+* On the other hand we have a Manager class with property `name` and `dept` and we have `getDept()` property on Manager's prototype.
+   ```js
+   function Manager(name, dept) {
+      this.name = name;
+      this.dept = dept;
+   }
+   Manager.prototype.getDept = function() { return this.dept; };
+
+   var mgr = new Manager('mike', 'sales');
+   mgr.getDept(); // "sales"
+   mgr.getName(); // ERROR
+   ```
+
+* Here we want to access `getName()` property which is present in Employee, but as soon we access that we get error because `getName()` property is not defined for Manager, it is defined for Employee instead. We need to inherit this property into Manager class.
+
+* Every Object has dunder proto property pointing to its parent prototype which in the end point to Object prototype.
+
+   ![object prototype Inheritance 1](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/JavaScript/prototype_inheritance_1.jpg)
+
+* One solution is to move `getName()` property to the Object's prototype so that every object created would have this property. Disadvantage of this approach is - objects which are unrelated to these two classes can also access `getName()` property.
+
+* Other solution is to change the reference of Manager dunder proto from pointing-to Object's prototype to point-to Employee's prototype
+   ```js
+   mgr.__proto__.__proto__ = Employee.prototype
+   mgr.getName(); // "mike"
+   ```
+
+   ![object prototype Inheritance 2](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/JavaScript/prototype_inheritance_2.jpg)
 
 ***
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 **Topics Covered**
-* [Introduction](#introduction)
-* [Changing Prototype Reference](#changing-prototype-reference)
-* [Multiple Inheritance](#multiple-inheritance)
+* [Introduction](#)
+* [Changing Prototype Reference](#)
+* [Multiple Inheritance](#)
 
 ***
 
-### Introduction
+**Introduction**
 
 * Prototype is the property attached with functions and objects. By default functions has prototype property but object does not.
    ```js
@@ -271,7 +289,7 @@
 
 ***
 
-### Changing Prototype Reference
+**Changing Prototype Reference**
 
 * Now `a` points to the prototype of `abc`. If we change the prototype reference of `abc` to point to a new object
    ```js
@@ -294,7 +312,7 @@
 
 ***
 
-### Multiple Inheritance
+**Multiple Inheritance**
 
 * Object referes to its parent prototype which in turn points to its own parent. This goes on till top level `Object` which finally points to `null`
    ```js
