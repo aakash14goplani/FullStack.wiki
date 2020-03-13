@@ -181,7 +181,15 @@
 
 ### Prototype Object
 
-* 
+* When we created new objects using constructor function, a property `__proto__` gets assigned to newly created objects and it points to `prototype` property of parent function.
+
+* In other words, objects are only created when we use `new` or literal notation, so how does `prototype` object gets created when you write a constructor function? Answer is: it is automatically created using `new Object()` by JavaScript engine
+
+* This newly created prototype object, like other object, has `__proto__` property which in turn points to its parent. It goes on till `Object.protoype`
+
+* Now `Object.protoype` also has `__proto__` which point to `null` - that marks end of hierarchy!
+
+![object prototype hierarchy](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/JavaScript/prototype_object_proto.jpg)
 
 ***
 
