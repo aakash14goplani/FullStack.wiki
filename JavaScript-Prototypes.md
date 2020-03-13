@@ -1,3 +1,16 @@
+* [Introduction]()
+* [Property Lookup]()
+* Object and Prototype
+   * [Object Behavior]()
+   * [Object Links]()
+   * [Object Function]()
+   * [Prototype Object]()
+* [Inheritance]()
+
+***
+
+### Introduction
+
 * Whenever you create functions, which are treated as objects in JavaScript, the JavaScript engine creates two objects for us - first is the function object itself and other is prototype object.
 
 * Prototypes are the objects that are created when we work with functions. They exists as a property on the function being created. E.g.
@@ -21,6 +34,10 @@
    ```
    * when we create objects using function, newly created objects get one property called dunder proto `__proto__`. This in turn points to the `prototype` property of the parent function.
    ![prototype_function](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/JavaScript/dunder_proto_intro.jpg)
+
+***
+
+### Property Lookup
 
 
 
