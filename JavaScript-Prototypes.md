@@ -104,6 +104,57 @@
 
 ### Object Links
 
+* When we create objects from functions there are multiple references that are created behind the scenes:
+   1. `prototype`- every function gets a new property that is an object named `prototype`. This will be shared by all the child objects that will be created using this function
+   2. `__proto__` - dunder proto property is assigned to every object (including functions) that points to `prototype` property of parent object
+   3. `constructor` - every prototype object created has a reference `constructor` that points to the parent object.
+
+![object links](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/JavaScript/prototype_links.png)
+
+* With the help of constructor property we can easily find out which function created this object
+   ```js
+   emp1.__proto__.constructor
+   // output
+   ƒ Employee(name) {
+      this.name = name;
+   }
+   ```
+   * You can create a new object based on the return function value
+      ```js
+      var emp3 = new emp1.__proto__.constructor('emp3');
+
+      emp3; // output
+      Employee {name: "emp3"}
+         name: "emp3"
+         __proto__:
+            companyName: "acc"
+            name: "emp3"
+            getCompanyName: ƒ ()
+            constructor: ƒ Employee(name)
+            __proto__: Object
+      ```
+   * And then its constructor value still point to parent `Employee()` function
+   ```js
+   emp3.__proto__.constructor
+   // output
+   ƒ Employee(name) {
+      this.name = name;
+   }
+   ```
+
+* As these are just references, you can manipulate them very easily:
+      ```js
+      emp1.__proto__.constructor = function bar() {};
+      var emp4 = new emp1.__proto__.constructor('emp3');
+
+      emp4; // bar {}
+      emp4.__proto__.constructor // ƒ bar() {}
+      ```
+
+***
+
+### 
+
 
 
 
