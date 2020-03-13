@@ -143,18 +143,26 @@
    ```
 
 * As these are just references, you can manipulate them very easily:
-      ```js
-      emp1.__proto__.constructor = function bar() {};
-      var emp4 = new emp1.__proto__.constructor('emp3');
-
-      emp4; // bar {}
-      emp4.__proto__.constructor // ƒ bar() {}
-      ```
+   ```js
+   emp1.__proto__.constructor = function bar() {};
+   var emp4 = new emp1.__proto__.constructor('emp3');
+   emp4; // bar {}
+   emp4.__proto__.constructor // ƒ bar() {}
+   ```
 
 ***
 
-### 
+### Object Function
 
+***
+
+### Prototype Object
+
+***
+
+### Inheritance
+
+***
 
 
 
