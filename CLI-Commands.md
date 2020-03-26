@@ -7,4 +7,6 @@
 
 4. `ng new <project_name>`: creates new angular project
 
+5. Upgrade to new angular version: `ng update @angular/cli @angular/core`
+
 [Reference](https://angular.io/cli#cli-command-language-syntax)
