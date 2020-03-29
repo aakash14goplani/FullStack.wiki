@@ -49,3 +49,12 @@ URL: https://angular-practice-166c4.firebaseapp.com/
 
 URL: https://aakash14goplani.github.io/AngularPractice/   
 [Reference](https://codinglatte.com/posts/angular/deploying-angular-apps-github-pages/)
+
+**Method 2**
+
+```
+ng add angular-cli-ghpages
+ng deploy --repo=https://USERNAME.github.io/REPOSITORY_NAME/
+```
+
+In case of errors, run `ngh --no-silent`
