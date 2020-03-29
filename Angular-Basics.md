@@ -2,7 +2,7 @@
 * [What is Angular](#what-is-angular)
 * [What is `npm`](#what-is-npm)
 * [Angular CLI](#angular-cli)
-   * [Folder & File Structure](#folder-&-file-ftructure)
+   * [Folder & File Structure](#folder--file-ftructure)
    * [Schematics](#schematics)
    * [](#)
    * [](#)
