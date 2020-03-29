@@ -130,3 +130,25 @@ File Structure | File Name
 
 * These are automation commands which you also can customize either by writing your own builder or deployment to builder or by hooking into the configuration and adjusting those builders.
 
+***
+
+### Differential Loading
+
+* We have our angular app and we're hosting on server. We might have user A who has a modern browser and user B who has a legacy browser.
+
+* Now the thing is user A with a modern browser does not needs any polyfills, all the features we use will work there just fine and therefore we could ship a smaller code bundle to the user because our code doesn't have to be compiled down to super old versions of JavaScript.
+
+* So these packages which enables certain features in a browser user B on the other hand needs a polyfill so that your application compiles down to support older browser. So a bigger bundle needs to be shipped.
+
+* The problem is of course we can always ship a bigger bundle so did we support both B and A. If we always ship the most optimized and smallest bundle possible we ignore a user B. With differential loading we do both.
+
+* The Angular CLI actually produces multiple workings of your app when it builds it for production. You could say - it produces a small code file which runs first when a user visits your page to identify which browser does user is using and then this small initial code file determines which bundle gets served to the user.
+
+* So with differential loading user using a modern browser has to download less code than a user using an older browser and this gives you the best of both worlds you support all users but you make sure that every user just has to download the code it really needs.
+
+* This is built into angular in our `dist` folder. We actually see two versions of every file - one that supports modern browsers and other that has polyfills.
+
+* The differential loading feature what you get out of the box and you do partly configure it in the `browserslist` file. 
+You tell Angular which browsers you want to support and this tells angular how it should build and optimize these different bundles.
+
+***
