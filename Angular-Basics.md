@@ -6,6 +6,7 @@
    * [Schematics](#schematics)
    * [Builders](#builders)
 * [Differential Loading](#differential-loading)
+* [Angular Libraries](#angular-libraries)
 
 ***
 
@@ -152,3 +153,7 @@ File Structure | File Name
 You tell Angular which browsers you want to support and this tells angular how it should build and optimize these different bundles.
 
 ***
+
+### Angular Libraries
+
+* Helps to create library - a shareable code which can be shared with multi-users. [More Info](https://angular.io/guide/libraries)
