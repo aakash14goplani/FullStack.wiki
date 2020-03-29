@@ -109,5 +109,11 @@ File Structure | File Name
 
 ***
 
-### Schematics
+#### Schematics
 
+* Schematics are a powerful tool that are basically blueprints which certain Angular commands can pick up and for example you can have schematics for:
+   * `ng generate` to generate new building blocks in your app like components
+   * `ng add` for adding for example libraries or certain capabilities to a project
+   * `ng update` for keeping your project up to date
+
+* You can build your own schematics. Angular has some built in schematics which you have unlocked by default and the Angular CLI and third party packages can also add schematics.
