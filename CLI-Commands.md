@@ -9,4 +9,6 @@
 
 5. Upgrade to new angular version: `ng update @angular/cli @angular/core`
 
+6. `ng build --prod`: builds a `dist` folder that contains code which will be deployed to PROD. 
+
 [Reference](https://angular.io/cli#cli-command-language-syntax)
