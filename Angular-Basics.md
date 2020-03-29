@@ -2,7 +2,7 @@
 * [What is Angular](#what-is-angular)
 * [What is `npm`](#what-is-npm)
 * [Angular CLI](#angular-cli)
-   * [Folder & File Structure](#folder--file-structure)
+   * [Folder & File Structure](#folder-and-file-structure)
    * [Schematics](#schematics)
    * [](#)
    * [](#)
@@ -37,7 +37,7 @@ It renders in browser by updating the already loaded DOM in runtime. It is way b
 
 ***
 
-#### Folder & File Structure
+#### Folder and File Structure
 
 1. `.editorconfig`:
    * configuration file for code editors e.g. Visual Studio Code that instructs for default configurations like - perform indentation in this project so that it can override your user default settings or to deny the default settings and make sure that the code and this project actually is the same for all users across the entire world no matter which editor they use.
@@ -89,7 +89,7 @@ It renders in browser by updating the already loaded DOM in runtime. It is way b
    * `main`: path for "src/main.ts" file
    * `polyfills`: path for "src/polyfills.ts" file
    * `tsConfig`: path for "tsconfig.app.json" file
-   * `aot": Ahead of Time Compilation. Defaults to false.
+   * `aot`: Ahead of Time Compilation. Defaults to false.
    * `assets`: specify static assets like files, images etc.
    * `styles`: specify external CSS files
    * `scripts`: specify external JS files
