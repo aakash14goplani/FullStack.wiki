@@ -1,7 +1,20 @@
+**Topics Covered**
+* [What is Angular](#what-is-angular)
+* [What is `npm`](#what-is-npm)
+* [Angular CLI](#angular-cli)
+   * [Folder & File Structure](#folder-&-file-ftructure)
+   * [Schematics](#schematics)
+   * [](#)
+   * [](#)
+
+***
+
 ### What is Angular
 
 Angular is a JavaScript framework that helps in creating reactive Single Page Application (SPAs).   
 It renders in browser by updating the already loaded DOM in runtime. It is way better to update DOM on client browser than to sent request to server each time.   
+
+***
 
 ### What is `npm`
 
@@ -10,19 +23,21 @@ It renders in browser by updating the already loaded DOM in runtime. It is way b
 `npm` includes a CLI (Command Line Client) that can be used to download and install software:
 `npm install <package>`
 
+***
+
 ### Angular CLI
 
-The Angular CLI is a command-line interface tool that you use to initialize, develop, scaffold, and maintain Angular applications.   
-**Installing Angular CLI** - `npm install -g @angular/cli`   
+* The Angular CLI is a command-line interface tool that you use to initialize, develop, scaffold, and maintain Angular applications.   
+* **Installing Angular CLI** - `npm install -g @angular/cli`   
+* Running Project
+   1. `npm install -g @angular/cli`
+   2. `ng new <app-name>`
+   3. cd `<app-name>`
+   4. `ng serve`
 
-### Running Project
+***
 
-1. `npm install -g @angular/cli`
-2. `ng new <app-name>`
-3. cd `<app-name>`
-4. `ng serve`
-
-### Folder & File Structure
+#### Folder & File Structure
 
 1. `.editorconfig`:
    * configuration file for code editors e.g. Visual Studio Code that instructs for default configurations like - perform indentation in this project so that it can override your user default settings or to deny the default settings and make sure that the code and this project actually is the same for all users across the entire world no matter which editor they use.
@@ -41,9 +56,11 @@ The Angular CLI is a command-line interface tool that you use to initialize, dev
   * which is generated based on your `package.json` file which in turn is a file that manages the packages your project uses and the workings of those packages.
 
 6. `package.json`:
+   * The CLI command `ng new` creates a `package.json` file when it creates the new workspace. This `package.json` is used by all projects in the workspace, including the initial app project that is created by the CLI when it creates the workspace.
+   * Initially, this `package.json` includes a starter set of packages, some of which are required by Angular and others that support common application scenarios. You add packages to `package.json` as your application evolves.
    * it has `scripts` which we can execute using `ng <script_command>`.
-   * It also lists `dependencies` which are third party packages our project uses to build our application.
-   * The `devDependencies` which are development dependencies which are tools we only need to build our project but will not be required in production environment
+   * It also lists `dependencies` that contains libraries and frameworks your app is built on, such as Vue, React, Angular, Express, JQuery etc. Required during development as well as in runtime. `ng add <dependency>` 
+   * The `devDependencies` contains packages which are used during development or which are used to build your bundle e.g., Nodemon, Babel, ESLint etc. These packages are necessary only while you are developing your project. Required only during development. `npm install --dev <package-name>`, here `-dev` is important
    * Whenever you add new package using `npm install <package_name>` command, this file gets updated with the information of that package.
    * It will also generate a entry in `package-lock.json` file to store the exact words off your third party dependencies.
 
@@ -269,15 +286,7 @@ File Structure | File Name
 [End-to-end test files](https://angular.io/guide/file-structure#end-to-end-test-files) | `e2e/`
 [Library project files](https://angular.io/guide/file-structure#library-project-files) | `src/lib`, `src/test.ts`, `src/public-api.ts`, `karma.conf.js`, `ng-package.json`, `package.json`, `tsconfig.lib.json`, `tsconfig.spec.json` and `tslint.json`
 
-### `npm` Dependencies
-[reference](https://angular.io/guide/npm-packages)
-1. `package.json`   
-   holds all the dependencies used by app.   
+***
 
-   The CLI command `ng new` creates a `package.json` file when it creates the new workspace. This `package.json` is used by all projects in the workspace, including the initial app project that is created by the CLI when it creates the workspace.   
+### Schematics
 
-   Initially, this `package.json` includes a starter set of packages, some of which are required by Angular and others that support common application scenarios. You add packages to `package.json` as your application evolves.   
-
-   The package.json is organized into two groups of packages:
-   * `dependencies`: contains libraries and frameworks your app is built on, such as Vue, React, Angular, Express, JQuery etc. Required during development as well as in runtime. `ng add <dependency>`   
-   * `devDependencies`: contains packages which are used during development or which are used to build your bundle e.g., Nodemon, Babel, ESLint etc. These packages are necessary only while you are developing your project. Required only during development. `npm install --dev <package-name>`, here `-dev` is important.
