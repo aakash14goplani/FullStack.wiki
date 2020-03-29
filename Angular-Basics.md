@@ -4,7 +4,7 @@
 * [Angular CLI](#angular-cli)
    * [Folder & File Structure](#folder-and-file-structure)
    * [Schematics](#schematics)
-   * [](#)
+   * [Builders](#builders)
    * [](#)
 
 ***
@@ -117,3 +117,16 @@ File Structure | File Name
    * `ng update` for keeping your project up to date
 
 * You can build your own schematics. Angular has some built in schematics which you have unlocked by default and the Angular CLI and third party packages can also add schematics.
+
+***
+
+#### Builders
+
+* With builders you can build your application for different environments.
+
+* There are some built-in builders:
+   * `ng build / ng test / ng lint`: basically all executing code, compiling code analyzer code and then for example optimize it for production run tests on it or simply tell you how good your code quality is.
+   * `ng deploy`: It will not only build your product for production but then also already go ahead and apply it to a certain host.
+
+* These are automation commands which you also can customize either by writing your own builder or deployment to builder or by hooking into the configuration and adjusting those builders.
+
