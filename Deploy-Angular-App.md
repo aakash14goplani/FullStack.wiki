@@ -57,4 +57,5 @@ ng add angular-cli-ghpages
 ng deploy --base-href=https://aakash14goplani.github.io/angular-isite/
 ```
 
-In case of errors, run `ngh --no-silent`
+* In case of errors, run `ngh --no-silent`.
+* Also your username and email of Git should be configured
