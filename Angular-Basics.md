@@ -157,3 +157,5 @@ You tell Angular which browsers you want to support and this tells angular how i
 ### Angular Libraries
 
 * Helps to create library - a shareable code which can be shared with multi-users. [More Info](https://angular.io/guide/libraries)
+* [Article from MEDIUM](https://medium.com/@tomsu/how-to-build-a-library-for-angular-apps-4f9b38b0ed11)
+* [Blog](https://www.tsmean.com/articles/how-to-write-a-typescript-library/angular/)
