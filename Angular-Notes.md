@@ -1,5 +1,4 @@
 ### [Basics](Angular-Basics)
-### [Angular CLI Internals](Angular-CLI-Internals)
 ### [Loading/Starting Angular App](Loading-Angular-App)
 ### [Components](Components)
 ### [Data Binding](Data-Binding)
