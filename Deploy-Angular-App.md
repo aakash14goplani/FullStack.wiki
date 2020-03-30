@@ -54,7 +54,7 @@ URL: https://aakash14goplani.github.io/AngularPractice/
 
 ```
 ng add angular-cli-ghpages
-ng deploy --repo=https://USERNAME.github.io/REPOSITORY_NAME/
+ng deploy --base-href=https://aakash14goplani.github.io/angular-isite/
 ```
 
 In case of errors, run `ngh --no-silent`
