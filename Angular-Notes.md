@@ -17,6 +17,7 @@
 ### [Optimization - Lazy Loading](Angular-App-Optimization)
 ### [Deployment - Firebase & GitHub](Deploy-Angular-App)
 ### [Unit Testing - Jasmine](Angular-Testing-Overview)
+### [State Management](State-Management-in-Angular)
 
 ***
 
