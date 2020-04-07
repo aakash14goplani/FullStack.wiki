@@ -59,6 +59,8 @@
    - it also embraces RxJS and observables, so all the state is managed as one large observable
    - it handles side effects i.e. helps in managing HTTP requests 
 
+![NgRx flow](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/ngrx_flow.png)
+
 *Point to Remember*   
 In Redux, you only may execute synchronous code, so you must not and you can't send any synchronous HTTP requests from inside a reducer function.
 
