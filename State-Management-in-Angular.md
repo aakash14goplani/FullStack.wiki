@@ -1,8 +1,8 @@
 **Topics Covered**
 
 * [Application State](#application-state)
-* [NgRx](#ngrx)
-* [Reducers](#)
+* [NgRx Redux](#ngrx-redux)
+* [Using Reducers](#)
 * [](#)
 * [](#)
 * [](#)
@@ -30,7 +30,7 @@
 
 ***
 
-### NgRx
+### NgRx Redux
 
 - The RxJS driven approach has some issues like:
    - your state can be updated from anywhere because you maybe failed to set up a clear flow of data.
@@ -50,58 +50,18 @@
 
 ![Redux Flow](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/redux_flow.png)
 
-That is the Redux pattern and as you can see, it enforces a pretty clean and clear flow of data.
+- That is the Redux pattern and as you can see, it enforces a pretty clean and clear flow of data. We only have one place in the app where we store our data and we only edit it through actions and reducers and we received the state through subscriptions which we can setup.
 
-We only have one place in the app where we store our data and we only edit it through actions and reducers
+- Now if you were using Angular, you could also use the Redux library, it's not restricted to be used with ReactJS only but NgRx is in the end just Angular's implementation of Redux.
 
-and we received the state through so-called subscriptions which we can setup.
+- NgRx for Redux comes with 
+   - injectable services so that you can easily access your application store in any part of your app by simply injecting it.
+   - it also embraces RxJS and observables, so all the state is managed as one large observable
+   - it handles side effects i.e. helps in managing HTTP requests 
 
-Now if you were using Angular, you could also use the Redux library,
+*Point to Remember*   
+In Redux, you only may execute synchronous code, so you must not and you can't send any synchronous HTTP requests from inside a reducer function.
 
-it's not restricted to be used with ReactJS only but NgRx is in the end just Angular's implementation
+***
 
-of Redux.
-
-Now it comes with some differences or Angular specific things, for example the left orange box here,
-
-it's deeply integrated into Angular, so it for example comes with injectable services so that you can
-
-easily access your application store in any part of your app by simply injecting it.
-
-It also embraces RxJS and observables, so all the state is managed as one large observable
-
-you could say and that also can yield certain advantages,
-
-for example you can use all the observable operators to then edit the state you are fetching in the
-
-component where you need it in the way you need it there,
-
-this will not change the store state of course
-
-and it of course also supports TypeScript.
-
-Now in addition, there is one extra part of that state management library which is about side effects.
-
-So NgRx also gives you a tool that makes working with side effects easier and side effects, just
-
-to bring that back in memory, are things like sending HTTP requests. NgRx also helps with
-
-that, traditionally in Redux, that was kind of an open question,
-
-it was unclear where you should send such side effects, where you should send such HTTP requests, so typically
-
-asynchronous code was always a problem because reducers, I can say that already, only may execute synchronous
-
-code,
-
-so you must not and you can't send HTTP requests from inside a reducer function for example and
-
-therefore it always was kind of an open question in Redux where you should do such asynchronous tasks,
-
-NgRx ships with a built-in solution and you will learn about that solution here too.
-
-So that was lots of theory, time to finally get back to the code and start implementing that pattern and
-
-that package there
-
-step-by-step.
+### 
