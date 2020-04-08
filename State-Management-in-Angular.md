@@ -4,10 +4,7 @@
 * [NgRx Redux](#ngrx-redux)
 * [Creating Reducer](#creating-reducer)
 * [Adding Action](#adding-action)
-* [](#)
-* [](#)
-* [](#)
-* [](#)
+* [Adding NgRx Store](#adding-ngrx-store)
 
 ***
 
@@ -108,9 +105,37 @@
       }
    }
    ```
-
 ***
 
 ### Adding Action
 
-* 
+* Actions always needs to be dispatched to the Reducer with certain identifier that states the type of action that needs to be performed on State and optionally a payload i.e. additional data that will be required to update state.
+
+* So we need to first define our Action with all required parameters. In the newly created file, the first step would be to export all identifiers. In our example that will be 'ADD_INGREDIENT':
+   ```js
+   export const ADD_INGREDIENT = 'ADD_INGREDIENT';
+   ```
+   and make adjustments in the Reducer accordingly:
+   ```js
+   import { ADD_INGREDIENT } from './shopping-list.actions';
+   ...
+   case 'ADD_INGREDIENT': ...
+   ```
+
+* The second step is to export something that describes our Action. So here we can create a class `AddIngredient`, this name specifies what our Action actually does and implement the interface `Action` from `@ngrx/store`
+   ```js
+   export class AddIngredient implements Action {}
+   ```
+
+* The `action` interface forces you to add variable `type` of string. This will act as the identifier of your action. You can append this with `readonly` property which ensures that this is read-only and cannot be over-written.
+
+* We can add second property called `payload` that will hold the additional data required to update state.
+   ```js
+   export class AddIngredient implements Action {
+    readonly type: string = ADD_INGREDIENT;
+    payload: Ingredients;
+   }
+   ```
+***
+
+### Adding NgRx Store
