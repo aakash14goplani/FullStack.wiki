@@ -93,7 +93,21 @@
    ```
    * This is ES6 syntax wherein you can assign a default/initial value to an function parameter if it is set to empty or null.
 
-* 
+* Now we need to perform operations based on input action type. So we can associate action to type `Action` from `@ngrx/store` and perform multiple operations based on action type.
+   * Action should always be performed on copy state and not the original state and after performing operation we should always return the updated state.
+   ```js
+   import { Action } from '@ngrx/store';
+   ...
+   export function shoppingListReducer(state = initialState, action: Action) {
+      switch (action.type) {
+        case 'ADD_INGREDIENT': 
+            return {
+                ...state,
+                ingredientsModelArray: [...state.ingredientsModelArray, action]
+            };
+      }
+   }
+   ```
 
 ***
 
