@@ -2,8 +2,8 @@
 
 * [Application State](#application-state)
 * [NgRx Redux](#ngrx-redux)
-* [Using Reducers](#)
-* [](#)
+* [Creating Reducer](#creating-reducer)
+* [Adding Action](#adding-action)
 * [](#)
 * [](#)
 * [](#)
@@ -66,4 +66,37 @@
 
 ***
 
-### 
+### Creating Reducer
+
+* Installing core NgRx package: `npm install @ngrx/store`
+
+* Reducer is a simple function that takes initial state and action to be performed on state as input.
+   ```js
+   export function shoppingListReducer(state, action) {}
+   ```
+
+* Initial state is basically data present when the app loads initially. We could have some default values stored in an array as initial state of data:
+   ```js
+   const initialState = {
+      ingredientsModelArray: [
+        new Ingredients('paneer', 4),
+        new Ingredients('paratha', 1),
+        new Ingredients('mix-veggies', 4),
+        new Ingredients('spices', 3)
+     ]
+   };
+   ```
+
+* We can assign this initial state to reducer function
+   ```js
+   export function shoppingListReducer(state = initialState, action) {}
+   ```
+   * This is ES6 syntax wherein you can assign a default/initial value to an function parameter if it is set to empty or null.
+
+* 
+
+***
+
+### Adding Action
+
+* 
