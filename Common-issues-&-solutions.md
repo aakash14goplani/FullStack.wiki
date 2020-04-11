@@ -79,3 +79,6 @@
 
 8. Returning Observable within an observable
    * Use combination of `take()` and `exhaustMap()`. [Refer](Angular-Code-Snippets#subject-vs-behaviorsubject)
+
+9. Single Import: `import { Ingredients } from '../../shared/ingredients.model';`
+   Multiple Import: `import * as ShoppingListActions from './shopping-list.actions';`
