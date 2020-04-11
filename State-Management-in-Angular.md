@@ -5,6 +5,7 @@
 * [Creating Reducer](#creating-reducer)
 * [Adding Action](#adding-action)
 * [Adding NgRx Store](#adding-ngrx-store)
+* [Selecting State](#selecting-state)
 
 ***
 
@@ -75,7 +76,7 @@
 * Initial state is basically data present when the app loads initially. We could have some default values stored in an array as initial state of data:
    ```js
    const initialState = {
-      ingredientsModelArray: [
+      ingredients: [
         new Ingredients('paneer', 4),
         new Ingredients('paratha', 1),
         new Ingredients('mix-veggies', 4),
@@ -100,7 +101,7 @@
         case 'ADD_INGREDIENT': 
             return {
                 ...state,
-                ingredientsModelArray: [...state.ingredientsModelArray, action]
+                ingredients: [...state.ingredients, action]
             };
       }
    }
@@ -154,7 +155,7 @@
          case ShoppingListActions.ADD_INGREDIENT: 
             return {
                 ...state,
-                ingredientsModelArray: [...state.ingredientsModelArray, action.payload]
+                ingredients: [...state.ingredients, action.payload]
             };
       }
    }
@@ -176,3 +177,43 @@
 
 ***
 
+### Selecting State
+
+* In shopping-list-component, we first create instance of Store from `@ngrx/store`:
+   ```js
+   constructor(
+     private shoppingListService: ShoppingListService,
+     private store: Store<{ shoppingList: { ingredients: Ingredients[] } }>
+   ) { }
+   ```
+   * here we are supposed to provide key which will be the label we used in app.module.ts while defining Store module `StoreModule.forRoot({shoppingList: shoppingListReducer})`
+   * its type will be the label we used for defining initial state i.e. `const initialState = { ingredients: [] }`
+
+* Now we define a variable that will hold data return from state
+   ```js
+   ingredientsModelArray: Observable<{ ingredients: Ingredients[] }>;
+   ngOnInit(): void {
+      this.ingredientsModelArray = this.store.select('shoppingList');
+   }
+   ```
+
+* As the state returns Observable, we can make use of `async` pipe to fetch details. Here the `async` will to return the state object which in turn has property `ingredients` which can be used to loop and fetch values
+   ```html
+   <a class="list-group-item" style="cursor: pointer" *ngFor="let ingredient of (ingredientsModelArray | async).ingredients; let i = index" (click)="onEditIngredient(i)">
+      {{ ingredient.name }} ({{ ingredient.amount }})
+   </a>
+   ```
+
+* Finally we add a default case to our Reducer so that it return initial state when there is nothing in place to return
+   ```js
+   export function shoppingListReducer(state = initialState, action: ShoppingListActions.AddIngredient) {
+      switch (action.type) {
+         case ShoppingListActions.ADD_INGREDIENT: 
+            return {
+               ...state,
+               ingredients: [...state.ingredients, action.payload]
+            };
+         default: return initialState;
+      }
+   }
+   ```
