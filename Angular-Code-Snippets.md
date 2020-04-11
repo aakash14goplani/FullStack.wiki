@@ -1,10 +1,10 @@
-[Subject vs BehaviorSubject](#subject-vs-behaviorsubject)   
-[URL TREE](#urltree)   
-[forChild() vs forRoot()](#forchild-vs-forroot)   
-[`ng-template` vs `ng-content` vs `ng-container` and `*ngtemplateoutlet`](https://www.freecodecamp.org/news/everything-you-need-to-know-about-ng-template-ng-content-ng-container-and-ngtemplateoutlet-4b7b51223691/)   
-[Observables vs Promise](https://medium.com/javascript-everyday/javascript-theory-promise-vs-observable-d3087bc1239a)   
-[Hot vs Cold Observables](https://medium.com/@luukgruijs/understanding-hot-vs-cold-observables-62d04cf92e03)
-[Single Import vs Multi  Import](#single-import-vs-multiple-import)
+* [Subject vs BehaviorSubject](#subject-vs-behaviorsubject)   
+* [URL TREE](#urltree)   
+* [forChild() vs forRoot()](#forchild-vs-forroot)   
+* [`ng-template` vs `ng-content` vs `ng-container` and `*ngtemplateoutlet`](https://www.freecodecamp.org/news/everything-you-need-to-know-about-ng-template-ng-content-ng-container-and-ngtemplateoutlet-4b7b51223691/)   
+* [Observables vs Promise](https://medium.com/javascript-everyday/javascript-theory-promise-vs-observable-d3087bc1239a)   
+* [Hot vs Cold Observables](https://medium.com/@luukgruijs/understanding-hot-vs-cold-observables-62d04cf92e03)
+* [Single Import vs Multi  Import](#single-import-vs-multiple-import)
 
 ***
 
