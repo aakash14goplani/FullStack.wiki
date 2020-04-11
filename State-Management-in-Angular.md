@@ -6,6 +6,8 @@
 * [Adding Action](#adding-action)
 * [Adding NgRx Store](#adding-ngrx-store)
 * [Selecting State](#selecting-state)
+* [Dispatching Action](#dispatching-action)
+* [Dispatching Multiple Actions](#dispatching-multiple-actions)
 
 ***
 
@@ -217,3 +219,39 @@
       }
    }
    ```
+
+*** 
+
+### Dispatching Action
+
+* We need to dispatch actions to the places that modify state of data like add/update. So we edit `shopping-edit-component` that deals with insertion and updating of data
+
+* We first create instance of Store
+   ```js
+   import { Store } from '@ngrx/store';
+   import * as ShoppingListActions from '../store/shopping-list.actions';
+   ...
+   constructor(
+     private shoppingListService: ShoppingListService,
+     private store: Store<{ shoppingList: { ingredients: Ingredients[] } }>
+   ) { }
+   ```
+
+* While adding ingredients we dispatch the Action
+   ```js
+   this.store.dispatch(new ShoppingListActions.AddIngredient(new Ingredients(name, Number(amount))));
+   ```
+
+* For above statement to work we need to modify our Action such that the `payload` property should now be accepted as constructor so that we can pass Ingredients as parameter like above. Note it should be public else it won't be accessible.
+   ```js
+   export class AddIngredient implements Action {
+     readonly type: string = ADD_INGREDIENT;
+     constructor (public payload: Ingredients) {}
+   }
+   ```
+
+***
+
+### Dispatching Multiple Actions
+
+* 
