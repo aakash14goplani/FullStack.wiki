@@ -206,7 +206,7 @@
    </a>
    ```
 
-* Finally we add a default case to our Reducer so that it return initial state when there is nothing in place to return
+* Finally we add a default case to our Reducer so that it return initial state when there is nothing in place to return. When the app gets loaded first time, action defaults to `"@ngrx/store/init"`
    ```js
    export function shoppingListReducer(state = initialState, action: ShoppingListActions.AddIngredient) {
       switch (action.type) {
@@ -254,4 +254,57 @@
 
 ### Dispatching Multiple Actions
 
-* 
+* A use case we can add multiple ingredients i.e. dispatching multiple actions.
+
+* First step will be to modify our Action so that it can accept multiple inputs:
+   ```js
+   export const ADD_INGREDIENTS = 'ADD_INGREDIENTS';
+   ...
+   export class AddIngredients implements Action {
+      readonly type = ADD_INGREDIENTS;
+      constructor (public payload: Ingredients[]) { }
+   }
+   ...
+   export type ShoppingListActions = AddIngredient | AddIngredients;
+   ``` 
+   * **Pay Attention:** we have removed `string` type from our const [because](https://github.com/ngrx/platform/issues/31#issuecomment-307632357)
+      ```js
+      export const ADD_INGREDIENTS: string = 'ADD_INGREDIENTS';
+      /* changes to */
+      export const ADD_INGREDIENTS = 'ADD_INGREDIENTS';
+      /* other valid option */
+      export const ADD_INGREDIENTS: 'ADD_INGREDIENTS' = 'ADD_INGREDIENTS';
+      ```
+
+* Second step is to update Reducer,
+   ```js
+   export function shoppingListReducer(state = initialState, action: ShoppingListActions.ShoppingListActions) {
+      switch (action.type) {
+      ...
+      case ShoppingListActions.ADD_INGREDIENTS: 
+      return {
+         ...state,
+         ingredients: [...state.ingredients, ...action.payload]
+      };
+   ...
+   ```
+   * Above `case` statement will result into error. The reason is we tell TypeScript that the action type of the action we're getting in the reducer is `ShoppingListActions ADD_INGREDIENTS`.
+   * Now that was true when we only had only one action but now we have two actions `ShoppingListActions ADD_INGREDIENT` and `ShoppingListActions ADD_INGREDIENTS` and we can't tell whether the action that reaches this reducer is actually the `ADD_INGREDIENT` or the `ADD_INGREDIENTS` action.
+   * To resolve this, In Actions, we export a union type `export type ShoppingListActions = AddIngredient | AddIngredients;`
+   * Now `action.payload` here should not be added like this because it will be an array of ingredients, so if we add it like this, then we add a array to an array and hence we have a nested array. I want to add the elements of that payload array to the outer array and therefore here, we should also use the spread operator to pull these elements in  `action.payload` out of this array and add them to this ingredients array.
+
+* Last step is to dispatch action in our service
+   ```js
+   import { Store } from '@ngrx/store';
+   import * as ShoppingListActions from '../shopping-list/store/shopping-list.actions';
+   ...
+   constructor(
+        private shoppingListService: ShoppingListService,
+        private store: Store<{ shoppingList: { ingredients: Ingredients[] } }>
+   ) {}
+   ...
+   this.store.dispatch(new ShoppingListActions.AddIngredients(ingredientsArray));
+   ```
+***
+
+### 
