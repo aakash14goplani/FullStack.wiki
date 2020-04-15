@@ -9,7 +9,7 @@
 * [Dispatching Action](#dispatching-action)
 * [Dispatching Multiple Actions](#dispatching-multiple-actions)
 * [Updating and Deleting Items](#updating-and-deleting-items)
-* [Expanding State](#expanding-state)
+* [Type Definition for State](#type-definition-for-state)
 
 ***
 
@@ -364,8 +364,58 @@
    this.store.dispatch(new ShoppingListActions.DeleteIngredients(this.editedIndexNumber));
    ```
 
-* There is one problem with above approach. It only modifies the state partially. To resolve this follow next section.
+* There is one problem with above approach. It only modifies the state partially. To resolve this follow [next section](#).
 
+***
+
+### Type Definition for State
+
+* Initial State is:
+   ```js
+   const initialState = {
+     ingredients: [
+        new Ingredients('paneer', 4),
+        new Ingredients('paratha', 1),
+        new Ingredients('mix-veggies', 4),
+        new Ingredients('spices', 3)
+     ]
+   };
+   ```
+   * This state does not have any type definition also if we add any new properties to initial state we need to make update to multiple component and services where we are using this state.
+
+* To make it more verbose we should add a type definition to our state at one place and use that everywhere. One advantage would be if we want to change the contents within state, we need to update that only in one place and not across the project.
+
+* For this we create an interface and assign that as type to the initial state:
+   ```js
+   export interface State {
+     ingredients: Ingredients[];
+     editedIngredient: Ingredients;
+     editedIngredientIndex: number;
+   }
+   ...
+   const initialState: State = { ... }
+   ```
+
+* As of now we just have one state in our project and that is also defined in our app.module
+   ```js
+   StoreModule.forRoot({shoppingList: shoppingListReducer})
+   ```
+   * In future we could have many such states associated, so we can create one common application wide interface to handle type definitions if all state (be careful with the name, use same name as used in app.module)
+      ```js
+      export interface AppState {
+         shoppingList: State
+      }
+      ```
+
+* We can later use this across our components and services:
+   ```js
+   // below initial snippet
+   private store: Store<{ shoppingList: { ingredients: Ingredients[] } }>
+   // changes to...
+   import * as fromShoppingList from '../store/shopping-list.reducer';
+   ...
+   private store: Store<fromShoppingList.AppState>
+   ```
 ***
 
 ### 
