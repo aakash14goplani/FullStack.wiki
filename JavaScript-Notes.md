@@ -1,6 +1,7 @@
 ### [Objects](JavaScript-Objects)
 ### [this](this-in-JavaScript)
 ### [Prototypes](JavaScript-Prototypes)
+### [Scopes](JavaScript-Scopes)
 ### [Classes](JavaScript-Classes)
 ### [Inheritance](JavaScript-Inheritance)
 ### [Interface](JavaScript-Interface)
