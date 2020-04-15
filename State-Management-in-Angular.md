@@ -8,6 +8,8 @@
 * [Selecting State](#selecting-state)
 * [Dispatching Action](#dispatching-action)
 * [Dispatching Multiple Actions](#dispatching-multiple-actions)
+* [Updating and Deleting Items](#updating-and-deleting-items)
+* [Expanding State](#expanding-state)
 
 ***
 
@@ -305,6 +307,65 @@
    ...
    this.store.dispatch(new ShoppingListActions.AddIngredients(ingredientsArray));
    ```
+***
+
+### Updating and Deleting Items
+
+* First step is to modify actions to include identifiers for both the actions
+   ```js
+   export const UPDATE_INGREDIENTS = 'UPDATE_INGREDIENTS';
+   export const DELETE_INGREDIENTS = 'DELETE_INGREDIENTS';
+   ...
+   export class UpdateIngredients implements Action {
+      readonly type = UPDATE_INGREDIENTS;
+      constructor (public payload: {index: number, ingredient: Ingredients}) { }
+   }
+   export class DeleteIngredients implements Action {
+      readonly type = DELETE_INGREDIENTS;
+      constructor (public payload: number) { }
+   }
+   ...
+   export type ShoppingListActions = AddIngredient | AddIngredients | UpdateIngredients | DeleteIngredients;
+   ```
+
+* Then modify reducer
+   ```js
+   case ShoppingListActions.UPDATE_INGREDIENTS:
+      // fetch current ingredient
+      const oldIngredient = state.ingredients[action.payload.index];
+      // immutable change - create new object, copy existing data, add new data from payload so the updatedData consist data to be updated
+      const updatedIngredient = {
+         ...oldIngredient,
+         ...action.payload.ingredient
+      };
+      // we need array in template, fetch existing ingredients
+      const updatedIngredients = [...state.ingredients];
+      // update array with new ingredient
+      updatedIngredients[action.payload.index] = updatedIngredient;
+         return {
+            ...state,
+            ingredients: updatedIngredients
+         };
+
+   case ShoppingListActions.DELETE_INGREDIENTS:
+      return {
+         ...state,
+         // filter returns a new array with filtered items
+         ingredients: state.ingredients.filter((currentIngredient, currentIngredientIndex) => {
+            return currentIngredientIndex !== action.payload;
+         })
+      };
+   ```
+
+* Finally Dispatch the actions
+   ```js
+   this.store.dispatch(new ShoppingListActions.UpdateIngredients({ index: this.editedIndexNumber, ingredient: new Ingredients(name, Number(amount)) }));
+   ...
+   this.store.dispatch(new ShoppingListActions.DeleteIngredients(this.editedIndexNumber));
+   ```
+
+* There is one problem with above approach. It only modifies the state partially. To resolve this follow next section.
+
 ***
 
 ### 
