@@ -10,6 +10,7 @@
 * [Dispatching Multiple Actions](#dispatching-multiple-actions)
 * [Updating and Deleting Items](#updating-and-deleting-items)
 * [Type Definition for State](#type-definition-for-state)
+* [Subscribing and Pushing Data to State](#subscribing-and-pushing-data-to-state)
 
 ***
 
@@ -364,8 +365,6 @@
    this.store.dispatch(new ShoppingListActions.DeleteIngredients(this.editedIndexNumber));
    ```
 
-* There is one problem with above approach. It only modifies the state partially. To resolve this follow [next section](#).
-
 ***
 
 ### Type Definition for State
@@ -416,6 +415,40 @@
    ...
    private store: Store<fromShoppingList.AppState>
    ```
+***
+
+### Subscribing and Pushing Data to State
+
+```js
+/* subscribing from service */
+this.subscription = this.shoppingListService.ingredientEdit.subscribe((index: number) => {
+   this.editedIndexNumber = index;
+   this.editMode = true;
+   this.editedItem = this.shoppingListService.getIngredient(index);
+});
+
+/* subscribing to state */
+this.subscription = this.store.select('shoppingList').subscribe(stateData => {
+   if (stateData.editedIngredientIndex > -1) {
+      this.editedIndexNumber = stateData.editedIngredientIndex;
+      this.editMode = true;
+      this.editedItem = stateData.editedIngredient;
+   }
+});
+
+/* pushing data to service */
+this.shoppingListService.ingredientEdit.next(id);
+
+/* pushing data to state */
+this.store.dispatch(new ShoppingListActions.StartEdit(id));
+
+/* unsubscribe */
+ngOnDestroy(): void {
+   this.subscription.unsubscribe();
+   this.store.dispatch(new ShoppingListActions.StopEdit());
+}
+```
+
 ***
 
 ### 
