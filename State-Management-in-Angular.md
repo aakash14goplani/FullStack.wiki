@@ -11,6 +11,7 @@
 * [Updating and Deleting Items](#updating-and-deleting-items)
 * [Type Definition for State](#type-definition-for-state)
 * [Subscribing and Pushing Data to State](#subscribing-and-pushing-data-to-state)
+* [Creating One Root State for Entire Application](#creating-one-root-state-for-entire-application)
 
 ***
 
@@ -451,4 +452,79 @@ ngOnDestroy(): void {
 
 ***
 
-### 
+### Creating One Root State for Entire Application
+
+Initial Project had just one State and one corresponding declaration in App Module file
+```js
+/* State */
+export interface State {
+    ingredients: Ingredients[];
+    editedIngredient: Ingredients;
+    editedIngredientIndex: number;
+}
+...
+/* App Module declaration */
+StoreModule.forRoot({
+   shoppingList: shoppingListReducer
+})
+```
+
+When the number of states increases, corresponding entries also increases
+```js
+/* State 1: within shopping-list.reducer.ts */
+export interface State {
+    ingredients: Ingredients[];
+    editedIngredient: Ingredients;
+    editedIngredientIndex: number;
+}
+/* State 2: within auth.reducer.ts */
+export interface State {
+    user: User;
+}
+...
+/* App Module declaration */
+StoreModule.forRoot({
+   shoppingList: shoppingListReducer,
+   auth: authReducer
+})
+```
+
+This increases overall complexity and makes it tough to maintain them as well. We can create a single state application wide that will control states of all components and services. For this
+   1. We first create a separate file and define interface that hold the state of all the components and services
+      ```js
+      import * as fromShoppingList from '../shopping-list/store/shopping-list.reducer';
+      import * as fromAuth from '../auth/store/auth.reducer'
+      import { ActionReducerMap } from '@ngrx/store';
+
+      export interface AppState {
+         shoppingList: fromShoppingList.State,
+         auth: fromAuth.State
+      }
+
+      export const appReducer: ActionReducerMap<AppState> = {
+         shoppingList: fromShoppingList.shoppingListReducer,
+         auth: fromAuth.authReducer
+      };
+      ```
+   2. We then create a Reducer of type `ActionReducerMap<T>` and pass-in our interface as its type. This reducer is basically an object that needs list of reducers in our application. Here key is the thing that you defined in your `AppState` interface and its value is the corresponding Reducers associated with those components/services
+   3. We then update our App Module with newly created Reducer type
+      ```js
+      import * as fromAuth from './store/app.reducer';
+      ...
+      StoreModule.forRoot(fromAuth.appReducer)
+      ```
+   4. We then use this particular state in all our components and services
+      ```js
+      import * as fromApp from '../store/app.reducer';
+      ...
+      constructor(
+         private store: Store<fromApp.AppState>
+      ) { }
+      ngOnInit(): void {
+         this.ingredientsModelArray = this.store.select('shoppingList');
+         this.authentication = this.store.select('auth');
+      }
+      ```
+***
+
+###
