@@ -15,6 +15,7 @@
 * [Creating One Root State for Entire Application](#creating-one-root-state-for-entire-application)
 * [Note on using Actions](#note-on-using-actions)
 * [NgRx Side Effects](#ngrx-side-effects)
+* [Creating Side Effect](#creating-side-effect)
 
 ***
 
@@ -584,4 +585,41 @@ This increases overall complexity and makes it tough to maintain them as well. W
 
 ***
 
-### 
+### Creating Side Effect
+
+* Create a file `auth.effects.ts` that exports a class with same name as file name
+   ```js
+   export class AuthEffects {}
+   ```
+
+* We need to inject dependency `Actions` (previously we used `Action` from `@ngrx/store`) that helps us to create a stream of actions which we need to handle async request
+   ```js
+   import { Actions, ofType } from '@ngrx/effects';
+   export class AuthEffects {
+     constructor (
+        private actions$: Actions
+     ) {}
+   }
+   ```
+   * Here `$` behind action variable is a notation to specify that given variable/property is an Observable
+
+* We create a property that would basically deal with handling side effect. Since we are working on HTTP login effect, we create a property `authLogin` 
+
+* In our actions file, we export a new action type `LOGIN_START` that will mark as an async http action has just begun.
+   ```js
+   export const LOGIN_START = '[Auth] Login Start';
+   ```
+
+* Back to our effects file, we now listen to newly created action from our stream
+   ```js
+   authLogin = this.actions$.pipe(
+       ofType(AuthActions.LOGIN_START)
+   );
+   ``` 
+   * We should not subscribe to `actions$`, Angular does that for us, we should attach `pipe()` and perform other operations
+   * `ofType()` is an operator provided by `@ngrx/effects` that help us to listen to filtered actions only.
+   * We can provide multiple comma separated actions as well...
+
+***
+
+###  
