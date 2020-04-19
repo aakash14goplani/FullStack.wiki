@@ -595,6 +595,7 @@ This increases overall complexity and makes it tough to maintain them as well. W
 * We need to inject dependency `Actions` (previously we used `Action` from `@ngrx/store`) that helps us to create a stream of actions which we need to handle async request
    ```js
    import { Actions, ofType } from '@ngrx/effects';
+   @Injectable()
    export class AuthEffects {
      constructor (
         private actions$: Actions
@@ -602,16 +603,48 @@ This increases overall complexity and makes it tough to maintain them as well. W
    }
    ```
    * Here `$` behind action variable is a notation to specify that given variable/property is an Observable
+   * We need to add `@Injectable()` as later on we will add http and routing dependencies via constructor.
 
 * We create a property that would basically deal with handling side effect. Since we are working on HTTP login effect, we create a property `authLogin` 
 
-* In our actions file, we export a new action type `LOGIN_START` that will mark as an async http action has just begun.
+* In our actions file, we export a new action type `LOGIN_START` that will mark as an async http action has just begun & `LOGIN_FAIL` action will deal with error cases.
+
+* We also add corresponding classes for these actions. `LoginStart` needs credentials in payload to create user object and complete login process and `LoginFail` needs a message that can be displayed as error message on screen
    ```js
    export const LOGIN_START = '[Auth] Login Start';
+   export const LOGIN_FAIL = '[Auth] Login Fail';
+   ...
+   export class LoginStart implements Action {
+      readonly type = LOGIN_START;
+      constructor( public payload: { email: string, password: string }) {}
+   }
+   export class LoginFail implements Action {
+      readonly type = LOGIN_FAIL;
+      constructor( public payload: string ) {}
+   }
+   ...
+   export type AuthActions = Login | Logout | LoginStart | LoginFail;
+   ```
+
+* Update corresponding Action handling in our Reducer as well. When Login starts, we need loading spinner and error is null at this stage. If Login fails, we stop loading and display error message.
+   ```js
+   case AuthActions.LOGIN_START:
+      return {
+        ...state,
+        authError: null,
+        loading: true
+      }
+   case AuthActions.LOGIN_FAIL: 
+      return {
+        ...state,
+        authError: action.payload,
+        loading: false
+   }
    ```
 
 * Back to our effects file, we now listen to newly created action from our stream
    ```js
+   @Effect()
    authLogin = this.actions$.pipe(
        ofType(AuthActions.LOGIN_START)
    );
@@ -619,6 +652,57 @@ This increases overall complexity and makes it tough to maintain them as well. W
    * We should not subscribe to `actions$`, Angular does that for us, we should attach `pipe()` and perform other operations
    * `ofType()` is an operator provided by `@ngrx/effects` that help us to listen to filtered actions only.
    * We can provide multiple comma separated actions as well...
+   * `@Effect()` is ngrx special decorator to let compiler know we are creating an effect here
+
+* We now make HTTP calls within our effect.
+   ```js
+   @Effect()
+   authLogin = this.actions$.pipe(
+      ofType(AuthActions.LOGIN_START),
+        switchMap((authData: AuthActions.LoginStart) => {
+           return this.http
+           .post<AuthResponsePayload>('url')
+           .pipe(
+              map(responseData => {
+                 // response handling
+                 return new AuthActions.Login({email, id, token, expirationDate});
+              }),
+              catchError(errorRes => {
+                 // error handling
+                 return of(new AuthActions.LoginFail(errorMessage));
+              })
+           );
+       })
+    );
+   ```
+   * Effect will only start when we have Action of type Login for Auth.
+   * It will process the request and will either yield result or throw error. In either case we need to return observable.
+   * The `map()` method of rxjs returns an observable of whatever you process within it.
+   * For `catchError()` you need to wrap message inside observable by creating new observable using `of()`
+   * This observable - pass/fail will be passed to `switchMap()` which will return this to `authLogin` that can be later used in our services and components to carry out appropriate operations.
+   
+* The reason for returning observable from `switchMap()` via `catchError()` and `map()` is that:
+   * effects here is an ongoing observable stream, this must never die, at least not as long as our application is running and therefore, if we would catch an error here by adding `catchError()` as a next step after `switchMap()`, this entire observable stream will die.
+   * which means that trying to login again will simply not work because this effect here will never react to another dispatched login start event (app will not respond, user will keep on hitting login button but nothing will happen) because this entire observable is dead and therefore, errors have to be handled on a different level.
+   * most important - we have to return a non-error observable so that our overall stream doesn't die and since `switchMap()` returns the result of this inner observable stream as a new observable to the outer chain here, returning a non-error observable in `catchError()` is crucial, so that this erroneous observable in here still yields a non-error observable which is picked up by `switchMap()` which is then returned to this overall stream, to this overall observable chain.
+
+* We then dispatch these actions 
+   ```js
+   this.store.dispatch( new AuthActions.LoginStart({email, password}) );
+   ```
+
+* After successful login we want user to navigate to home page. Important - Navigation are also kind of side effects and must be handled accordingly
+   ```js
+   @Effect({ dispatch: false })
+   authSuccess = this.actions$.pipe(
+      ofType(AuthActions.LOGIN),
+      tap(() => {
+         this.router.navigate(['/']);
+      })
+   );
+   ``` 
+   * this is an effect which does not dispatch a new action at the end. Your effects do that, they typically return an observable which holds a new effect which should be dispatched, but this effect doesn't and to let NgRx effect know about that and avoid errors, you have to pass an object `dispatch: false` to your `@Effect()` decorator.
+   * Once the Login Action is successful, user will navigate to desired path!
 
 ***
 
