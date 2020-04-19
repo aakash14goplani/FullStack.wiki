@@ -578,4 +578,10 @@ This increases overall complexity and makes it tough to maintain them as well. W
 
 ### NgRx Side Effects
 
-* 
+* Side effects are basically parts in your code where you run some logic but that's not so important for the immediate update of the current state. For example here, the HTTP request
+
+* To work with these side effects there is a separate package - `@ngrx/effects` that gives us tools for elegantly working with side effects between actions which we dispatch and receive so that we can keep our reducers clean and still have a good place for managing these side effects.
+
+***
+
+### 
