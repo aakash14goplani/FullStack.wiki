@@ -16,6 +16,7 @@
 * [Note on using Actions](#note-on-using-actions)
 * [NgRx Side Effects](#ngrx-side-effects)
 * [Creating Side Effect](#creating-side-effect)
+* [Redux Dev Tool](#redux-dev-tool)
 
 ***
 
@@ -706,4 +707,17 @@ This increases overall complexity and makes it tough to maintain them as well. W
 
 ***
 
-###  
+### Redux Dev Tool
+
+* Install 2 packages as dev dependencies: `store-devtools` and `router-store`
+
+* In app.module, update following configurations:
+   ```js
+   import { StoreDevtoolsModule } from '@ngrx/store-devtools';
+   import { StoreRouterConnectingModule } from '@ngrx/router-store';
+   ...
+   imports: [
+     StoreDevtoolsModule.instrument({ logOnly: environment.production }),
+     StoreRouterConnectingModule.forRoot()
+   ],
+   ```
