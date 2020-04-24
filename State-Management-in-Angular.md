@@ -643,6 +643,13 @@ This increases overall complexity and makes it tough to maintain them as well. W
    }
    ```
 
+* Add import to app.module file
+   ```js
+   imports: [
+      EffectsModule.forRoot([AuthEffects])
+   ],
+   ```
+
 * Back to our effects file, we now listen to newly created action from our stream
    ```js
    @Effect()
@@ -721,3 +728,5 @@ This increases overall complexity and makes it tough to maintain them as well. W
      StoreRouterConnectingModule.forRoot()
    ],
    ```
+
+* Download **Redux DevTools** plugin from Google store and restart browser. After restarting, In Developers tools you'll see new option *Redux*
