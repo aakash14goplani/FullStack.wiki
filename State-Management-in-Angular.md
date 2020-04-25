@@ -763,8 +763,10 @@ export const authenticateFail = createAction('[Auth] Authenticate Fail', props<{
 export const clearError = createAction('[Auth] Clear Error');
 export const autoLogin = createAction('[Auth] Auto Login');
 export const logout = createAction('[Auth] Logout');
-recipe.actions.ts
+```
 
+**recipe.actions.ts**
+```js
 import { createAction, props } from '@ngrx/store';
 import { Recipe } from '../recipe.model';
  
