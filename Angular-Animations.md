@@ -225,7 +225,33 @@ trigger('list1', [
 
 ### Keyframes
 
-* 
+* We want to have fine grain control over animation / transition i.e.  Animation A should run for x ms and Animation B should run for y ms - in such use cases we can add keyframes to our animation
+```js
+transition('void => *', [
+   animate(1000, keyframes([
+      style({
+         transform: 'translateX(-100px)',
+         opacity: 0,
+         offset: 0
+      }),
+      style({
+         transform: 'translateX(-50px)',
+         opacity: 0.5,
+         offset: 0.3
+      }),
+      style({
+         transform: 'translateX(-20px)',
+         opacity: 1,
+         offset: 0.8
+      }),
+      style({
+          transform: 'translateX(0px)',
+          opacity: 1,
+          offset: 1
+      })
+   ]))
+])
+```
 
 ***
 
