@@ -18,6 +18,7 @@
 ### [Deployment - Firebase & GitHub](Deploy-Angular-App)
 ### [Unit Testing - Jasmine](Angular-Testing-Overview)
 ### [State Management](State-Management-in-Angular)
+### [Angular Universal](Angular-Universal)
 
 ***
 
