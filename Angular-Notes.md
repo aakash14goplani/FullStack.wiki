@@ -19,6 +19,7 @@
 ### [Unit Testing - Jasmine](Angular-Testing-Overview)
 ### [State Management](State-Management-in-Angular)
 ### [Angular Universal](Angular-Universal)
+### [Animations](Angular-Animations)
 
 ***
 
