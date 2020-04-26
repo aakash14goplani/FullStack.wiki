@@ -1,7 +1,8 @@
 **Topics Covered**
 
 * [Introduction](#introduction)
-* [](#)
+* [Installing Angular Universal](#installing-angular-universal)
+* [Deploying Application](#deploying-application)
 
 ***
 
@@ -26,4 +27,31 @@
 * Run command `ng add @nguniversal/express-engine --clientProject <project-name>`
    * Here `<project-name>` is the project name as spelled in *angular.json* file
 
-* 
+* Since Angular Universal will also load on server, you need to ensure that your code-base does not use any browser specific library like `localStorage()`. If your code-base does use them you need to follow below steps:
+   * use `isPlatformBrowser()` method to check if the executing environment is browser
+   * this method needs one id which is platform_id that can be extracted from Angular `@Inject(PLATFORM_ID)`
+   ```js
+   import { Inject, PLATFORM_ID } from '@angular/core';
+   ...
+   constructor(
+      private store: Store<fromApp.AppState>,
+      @Inject(PLATFORM_ID) private platformId
+   ) {}
+
+   ngOnInit(): void {
+     if (isPlatformBrowser(this.platformId)) {
+       this.store.dispatch(new AuthActions.AutoLogin());
+     }
+   }
+   ``` 
+***
+
+### Deploying Application
+
+* **You can't deploy an Angular Universal app to a static host** i.e. Firebase Hosting, AWS S3, GitHub Pages etc **will NOT work**.
+
+* The reason for this is, that you're using Node.js to pre-render pages on the server and those Hosts don't support Node.js. Hence you need a host that does - for example AWS Elastic Beanstalk or Heroku.
+
+* To these hosts, you need to upload your `dist/ folder` along with the `package.json` file. On the web server, you then have to ensure that `npm install` is executed, followed by `npm serve:ssr`.
+
+* That's it - your app is now up and running on a web server! [Example from Udemy](https://www.udemy.com/course/the-complete-guide-to-angular-2/learn/lecture/15267340#questions/7482486)
