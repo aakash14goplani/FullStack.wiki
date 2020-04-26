@@ -158,6 +158,26 @@ onShrink() {
 }
 ```
 
+**Transition Phases**   
+
+If we plan to carry out multiple transitions while the animations is still on...
+```js
+...
+transition('shrunken <=> *', [
+   style({
+      'background-color': 'orange'
+   }),
+   animate(400, style({
+       'border-radius': '50px'
+   })),
+   animate(400)
+])
+```
+Above code means:
+   * instantly change color of element to orange
+   * wait for 400 ms and change border radius to 50px
+   * move to next state after waiting for other 400 ms 
+
 ***
 
 ### Void State
