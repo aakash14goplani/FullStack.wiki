@@ -269,12 +269,23 @@
 
 ### Commonly used Observables
 
-* []()
-* []()
-* []()
-* []()
-* []()
-* []()
+* [Subject]()
+* [BehaviorSubject]()
+* [EMPTY]()
+* [from]()
+* [isObservable]()
+* [if]()
+* [pipe]()
+* [Subscription]()
+* [throwError]()
+* [catchError]()
+* [exhaustMap]()
+* [isEmpty]()
+* [map]()
+* [switchMap]()
+* [take]()
+* [tap]()
+* [withLatestFrom]()
 
 ***
 
