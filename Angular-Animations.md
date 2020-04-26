@@ -106,7 +106,57 @@ animations: [
 ]
 ```
 
-We can also provide Advance and complex Transitions 
+**Complex Transitions**   
+
+If we have more complex use case in which we have to achieve all of the things mentioned above plus some in-between animations like when we move from state A to State B, we need some extra transitions like DOM element getting scaled and de-scaled.   
+
+We set new DOM element to show this 3rd transition:
+```html
+<button class="btn btn-primary" (click)="onAnimate()">Animate!</button>
+<button class="btn btn-primary" (click)="onShrink()">Shrink!</button>
+...
+<div style="width: 100px; height: 100px;" [@divState]="state"></div>
+<div style="width: 100px; height: 100px;" [@wildState]="wildState"></div>
+```
+
+We need to add new trigger to accommodate this
+```js
+trigger('wildState', [
+   state('normal', style({
+       'background-color': 'black',
+       'transform': 'translateX(0) scale(1)'
+   })),
+   state('highlighted', style({
+       'background-color': 'red',
+       'transform': 'translateX(100px) scale(1)'
+   })),
+   state('shrunken', style({
+       'background-color': 'green',
+       'transform': 'translateX(0) scale(0.5)'
+   }))
+])
+```
+
+We also add corresponding transitions
+```js
+transition('normal => highlighted', animate(300)),
+transition('highlighted => normal', animate(600)),
+transition('shrunken <=> *', animate(900))
+```
+Here the new transition expression states that - if me move from `shrunken` state to any (`*`) or from any (`*`) state to `shrunken` state, perform this animation   
+
+```js
+state = 'normal';
+wildState = 'normal';
+...
+onAnimate() {
+   this.state === 'normal' ? this.state = 'highlighted' : this.state = 'normal';
+   this.wildState === 'normal' ? this.wildState = 'highlighted' : this.wildState = 'normal';
+}
+onShrink() {
+   this.wildState = 'shrunken';
+}
+```
 
 ***
 
