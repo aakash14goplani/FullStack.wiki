@@ -73,7 +73,16 @@
 
 ### Switching between States
 
-* 
+* We can switch between states by changing / toggling the states name from `normal` to `highlighted`
+```html
+<button class="btn btn-primary" (click)="onAnimate()">Animate!</button>
+```
+```js
+state = 'normal';
+onAnimate() {
+   this.state === 'normal' ? this.state = 'highlighted' : this.state = 'normal';
+}
+```
 
 ***
 
