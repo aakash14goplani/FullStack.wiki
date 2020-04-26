@@ -20,6 +20,7 @@
 ### [State Management](State-Management-in-Angular)
 ### [Angular Universal](Angular-Universal)
 ### [Animations](Angular-Animations)
+### [Service Workers](Angular-Service-Workers)
 
 ***
 
