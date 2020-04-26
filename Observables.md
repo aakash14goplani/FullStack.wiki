@@ -1,10 +1,11 @@
 ### Topics Covered
 
-[What are Observables](#what-are-observables)   
-[Build-in Observables](#build-in-observables)   
-[Custom Observables](#custom-observables)   
-[Operators](#operators)   
-[Subjects](#subjects)   
+* [What are Observables](#what-are-observables)   
+* [Build-in Observables](#build-in-observables)   
+* [Custom Observables](#custom-observables)   
+* [Operators](#operators)   
+* [Subjects](#subjects)  
+* [Commonly used Observables](#commonly-used-observables) 
 
 ***
 
@@ -263,6 +264,17 @@
 * [Subject vs EventEmitter](https://stackoverflow.com/a/40238796)
 
 [^ Back to Top ^](#topics-covered)
+
+***
+
+### Commonly used Observables
+
+* []()
+* []()
+* []()
+* []()
+* []()
+* []()
 
 ***
 
