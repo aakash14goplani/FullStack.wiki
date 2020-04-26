@@ -182,7 +182,44 @@ Above code means:
 
 ### Void State
 
-* 
+* **Use Case:** Add - Delete items to and from list with animation
+
+Here we make use of `void` state which is the special keyword reserved by Angular which is very useful when you want to perform operations on a non-exiting state to any state. Or to perform an operation of an element which wasn't present at the beginning.   
+
+We bind the HTML list with the new trigger
+```html
+<ul class="list-group">
+   <li class="list-group-item" [@list1] (click)="onDelete(item)" *ngFor="let item of list">
+       {{ item }}
+   </li>
+</ul>
+```
+
+Create corresponding trigger
+```js
+trigger('list1', [
+   state('in', style({
+      'opacity': 1,
+      'transform': 'translateX(0)'
+   })),
+   transition('void => *', [
+      style({
+         'opacity': 0,
+         'transform': 'translateX(-100px)'
+      }),
+      animate(300)
+   ]),
+   transition('* => void', [
+      animate(300, style({
+         'transform': 'translateX(100px)',
+         'opacity': 0
+      }))
+   ])
+])
+```
+
+* When we add element to list it will get instant style and then transitions `void => *` get applied with some animation wait of 300 ms
+* When we delete element from list, we already have initial state, so we transit from `* => void` and apply some styles but this time within animation
 
 ***
 
