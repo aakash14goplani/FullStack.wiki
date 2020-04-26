@@ -73,7 +73,7 @@
 
 ### Switching between States
 
-* We can switch between states by changing / toggling the states name from `normal` to `highlighted`
+We can switch between states by changing / toggling the states name from `normal` to `highlighted`
 ```html
 <button class="btn btn-primary" (click)="onAnimate()">Animate!</button>
 ```
@@ -88,7 +88,25 @@ onAnimate() {
 
 ### Transitions
 
-* 
+We can add simple transitions to or animations for that we need `transitions()` method that takes two arguments. First is the expression from t state to final state and second argument is the time amount to perform this animation which is achieved by `animate()` method
+```js
+animations: [
+   trigger('divState', [
+      state('normal', style({
+        'background-color': 'black',
+        'transform': 'translateX(0)'
+      })),
+      state('highlighted', style({
+        'background-color': 'red',
+        'transform': 'translateX(100px)'
+      })),
+      transition('normal => highlighted', animate(300)),
+      transition('highlighted => normal', animate(600))
+   ])
+]
+```
+
+We can also provide Advance and complex Transitions 
 
 ***
 
