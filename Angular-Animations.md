@@ -276,4 +276,20 @@ transition('void => *', [
 
 ### Animation Callbacks
 
-*
+* If an animation finish and you want to execute some other code - you could do this with help of callbacks
+
+* We can register callbacks in our DOM
+   ```html
+   <div style="width: 100px; height: 100px;" [@divState]="state" (@divState.start)="animationStarted($event)" (@divState.done)="animationEnded($event)"></div>
+   ```
+
+* Syntax is like event-binding and starting with `@` to indicate that it is related to angular animations and bind it to particular method. `start` will fire when Animation triggers on `divState` and `done` will fire whrn animtion finally ends
+   ```js
+   animationStarted(event) {
+    console.log(event);
+   }
+
+   animationEnded(event) {
+    console.log(event);
+   }
+   ```
