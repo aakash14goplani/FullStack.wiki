@@ -491,4 +491,5 @@ Now what about the API.
 Problems => Error: Expected to find an ngsw-config.json configuration file in the D:\Angular\AngularMultiProjects\projects\service-workers-pwa folder. Either provide one or disable Service Worker in your angular.json configuration file.
 
 To be resolved from angular.json file
-` "ngswConfigPath": "./ngsw-config.json"`
+1. Change to `"ngswConfigPath": "./ngsw-config.json"`
+2. Always run build command within project directory e.g. `D:\Angular\AngularMultiProjects\projects\service-workers-pwa>ng build service-workers-pwa --prod`
