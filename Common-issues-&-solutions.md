@@ -77,6 +77,10 @@
    ```
    * FYI, pass by value v/s pass by reference [article](https://stackoverflow.com/questions/6605640/javascript-by-reference-vs-by-value)
 
-8. Returning Observable within an observable
+9. Returning Observable within an observable
    * Use combination of `take()` and `exhaustMap()`. [Refer](Angular-Code-Snippets#subject-vs-behaviorsubject)
 
+10. While working with service workers you may encounter problems => `Error: Expected to find an ngsw-config.json configuration file in the D:\Angular\AngularMultiProjects\projects\service-workers-pwa folder. Either provide one or disable Service Worker in your angular.json configuration file.`
+   - To be resolved from angular.json file
+   - Change to `"ngswConfigPath": "./ngsw-config.json"`
+   - Always run build command within project directory e.g. `D:\Angular\AngularMultiProjects\projects\service-workers-pwa>ng build service-workers-pwa --prod`
