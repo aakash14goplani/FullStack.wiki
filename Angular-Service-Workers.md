@@ -101,9 +101,3 @@
 - **Note**: Now when you tap reload at least once so that the API responses can be cached the first reload loads the service worker. The second one loads the API responses then turn off the Wi-Fi or switch to offline simulation and load again and see response from service worker
 
 ***
-
-Problems => Error: Expected to find an ngsw-config.json configuration file in the D:\Angular\AngularMultiProjects\projects\service-workers-pwa folder. Either provide one or disable Service Worker in your angular.json configuration file.
-
-To be resolved from angular.json file
-1. Change to `"ngswConfigPath": "./ngsw-config.json"`
-2. Always run build command within project directory e.g. `D:\Angular\AngularMultiProjects\projects\service-workers-pwa>ng build service-workers-pwa --prod`
