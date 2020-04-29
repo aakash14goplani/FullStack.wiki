@@ -1,70 +1,23 @@
+**Topics Covered**
+
+* [Introduction](#introduction)
+* [Adding Service Workers](#adding-service-workers)
+*
+*
+
 ### Introduction
+
+- JavaScript code runs in a single thread. All the pages in our web application utilizes that single thread.
+
+- JavaScript offers us to run an additional thread called **Service Worker**. Important part is that this thread is kind of decoupled from your HTML pages. This can also continue running in the background and perform advanced things like receive push notifications etc.
+
+![service workers](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/service_workers.png)
+
+- Service Worker can listen to outgoing network request and it can cache some objects in browsers cache storage and return these cached responses back to your page so that it also works if you've got no internet connection.
 
 ### Adding Service Workers
 
-Let's first of all understand what a service worker actually is.
-
-Now this is how our javascript code typically behaves.
-
-It runs in a single thread.
-
-That means our web application which can consist of multiple pages or in the case of an angular EP with
-
-one page only.
-
-This app often uses Javascript and if you are using angular You're of course using javascript because
-
-angular uses Javascript so this javascript code the entire angler app runs on one single thread and
-
-Javascript has its features to still handle asynchronous code and not block the execution.
-
-But this is all normal javascript now javascript in the browser also offers us to run an additional
-
-threat.
-
-We can run a so-called weap worker and a special form of that is the service worker on another thread.
-
-So this is still and uses one in the same Fred but it's a different threat than your main javascript
-
-code and important part is that this Fred is kind of decoupled from your h tim l pages.
-
-So this means that this can also continue running in the background for example on your mobile phone.
-
-That is something mobile browsers typically offer.
-
-This can continue running and it could therefore all do advanced things like receive push notifications.
-
-Take my full progressive webapp course if you want to learn more about this.
-
-But one crucial thing that a service worker can do is it can manage all your different pay just in case
-
-you've got multiple pages or your single page if you're building an angular app and it can listen to
-
-outgoing.
-
-Networks request so it can listen to requests going out of your web page.
-
-For example if you're fetching the assets off that web page to see is us code the font javascript or
-
-Also data from an API.
-
-The service worker can catch these outgoing requests and do something with them.
-
-Like for example cache the responses in a special cache storage or Dan alter returned these cached responses
-
-back to your page so that it also works if you've got no internet connection.
-
-Of course only if there is a cached word available.
-
-This is what the service worker does.
-
-It can be seen as a proxy between your app your front and app and the HTP are sending to the back and
-
-it proxy said request which means it catches it does something with it and might then allow it to still
-
-go on and leave the app but it could also block this.
-
-Now configuring such a service worker and writing it from scratch is something you can do and something
+- Now configuring such a service worker and writing it from scratch is something you can do and something
 
 you'll learn in my full progressive webapp course.
 
@@ -100,7 +53,7 @@ So does a lot for you.
 
 You can already see it added some things to the next HTL file like the no script section to give a warning
 
-if Javascript is turned off because we need that of course.
+if JavaScript is turned off because we need that of course.
 
 We need to turn on it loads does manifest witched all the generated.
 
@@ -256,7 +209,7 @@ We'll take a look at this in a second.
 
 But all the hard coded content is there because what we can see in the Network tab is that we're loading
 
-the main page the styles not to fund but the styles the javascript files all that is loaded from the
+the main page the styles not to fund but the styles the JavaScript files all that is loaded from the
 
 service worker and the failing things are the fund and our posts.
 
@@ -352,7 +305,7 @@ So data we're fetching which might change on that API.
 
 So it's not static it changes frequently.
 
-Our team El-Fadl our javascript code will also change with every build but offer to build it static.
+Our team El-Fadl our JavaScript code will also change with every build but offer to build it static.
 
 It's not changing in some database or anything like that.
 
@@ -398,7 +351,7 @@ You can point at something like the H mail fault and this is always seen relativ
 
 So from the folder you will have in the end want to deploy this.
 
-But you can also set up patterns like every C S S file or every javascript file in the root folder.
+But you can also set up patterns like every C S S file or every JavaScript file in the root folder.
 
 Or you could say every C is as file in any subfolder.
 
