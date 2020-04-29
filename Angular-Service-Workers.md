@@ -2,8 +2,8 @@
 
 * [Introduction](#introduction)
 * [Adding Service Workers](#adding-service-workers)
-*
-*
+* [Caching Assets for Offline Use](#caching-assets-for-offline-use)
+* [Caching Dynamic Assets and URLs](#caching-dynamic-assets-and-urls)
 
 ### Introduction
 
@@ -15,267 +15,21 @@
 
 - Service Worker can listen to outgoing network request and it can cache some objects in browsers cache storage and return these cached responses back to your page so that it also works if you've got no internet connection.
 
+***
+
 ### Adding Service Workers
 
-- Now configuring such a service worker and writing it from scratch is something you can do and something
+- Run `ng add @angular/pwa` to add PWA library and this will actually configure your existing project to use the angular service worker package and start with a pre-configured service worker.
 
-you'll learn in my full progressive webapp course.
+- This package adds couple of new configuration files and also modifies existing HTML and Typescript code to refer these new files 
 
-There you'll also learn about features like push notifications and so on.
+- Service Worker can only kick start when you're building for production. When you run command `ng build --prod` in the generated `dist` folder you can see multiple files and icons added by this package so that you Angular app can work in offline mode as well.
 
-For this video will focus on how angular can easily add such a service worker to our angler app because
+- Once your app is build for production you need a server to host that, we will use `http-server`.
+   - in cmd cd to dist folder
+   - npx http-server -p 4201
 
-it turns out that there is a special package we can install for it.
-
-Let's quit as you serve.
-
-And now here it's important that you're using the latest s.l.
-
-I work for that project and this project does.
-
-And then you can run Engy at to add a third party package but that's more than just the NPM library.
-
-Really some functionality to your app and only some features can be added because essentially this will
-
-execute a command which has to be defined by whichever package you are targeting.
-
-So not every not even close.
-
-Not every third party library supports this feature but there is a special library which does support
-
-that which you can target with at angular slash P.W. 8.
-
-And if you run this this will actually configure your existing project to use the angular service worker
-
-package and start with a pre-configured service Rooker.
-
-So does a lot for you.
-
-You can already see it added some things to the next HTL file like the no script section to give a warning
-
-if JavaScript is turned off because we need that of course.
-
-We need to turn on it loads does manifest witched all the generated.
-
-Now that is important for actually having a launcher icon for your app.
-
-If you have it on a mobile phone you could even save it to the homescreen and then started with that
-
-and you can find which icon that should use and so on.
-
-So datus the manifest adjacent file again learn more in that course I mentioned for us interesting is
-
-the app Marchal the calls in the app module we are using a service worker module which is imported from
-
-at angler's service worker and it is really an official package of the Anglo framework and it does what
-
-it sounds like it registers a service worker which will be that proxy that catches outgoing requests
-
-and does something with them and you will learn how to configure what it does to them.
-
-Later in this video of course we use it here by calling the Register method and dare we target DNG S-W
-
-worker Daut J S file and you won't find that file here.
-
-And the reason for Dad is that this file will actually be auto generated.
-
-It will be generated during the built process and it will be in the disk folder day before and it will
-
-hold your service worker which will contain a lot of functionality which you don't have to and typically
-
-don't want to write on your own.
-
-And here it's all configured to only be added if you're building for production in the folder we see
-
-some icons were added for that manifest adjacent file and then the root project folder.
-
-We see that in the package to chase the files something changed.
-
-For example the angular P.W. package was added which includes that angler's service worker package.
-
-And we got this NGI S-W conflict file disaster files where you can configure debt service worker which
-
-will be generated but will take a closer look at this in a second.
-
-The angular adjacent file which manages to Selye project all that was adjusted a little bit.
-
-Their service worker is set to true for the production build.
-
-This is required because a service worker will cache certain resources and to ensure that the new build
-
-updates the service worker.
-
-These resources will contain a hash and Deadworld and all to be injected into the service worker.
-
-Which is why we need to make the built process aware of the fact that we need a service.
-
-This is how it works.
-
-Now let's simply see that in action.
-
-Let's create a production build by running ngi build dash dash prot and this will now bundle and optimized
-
-the entire app use ahead of time computation and so on and it will spit out our angular app in a disk
-
-folder and there we should then also see the service worker.
-
-So let's have a look.
-
-The closer the source tab here let's refresh the disk folder the angler P.W. a folder for the project
-
-and there we see that ngi S.W. work or JSE fall.
-
-You remember that is the file we are importing in the app module here.
-
-We're registering it here so this can be folded into this folder indeed if we have a look at it.
-
-You see there's a lot of code in there because well it's actually pre-generated for you to do all that
-
-caching and so on.
-
-In a very efficient way.
-
-And now let's simply do what it lets simply see what it does.
-
-And for that you need a web server you can run to host your production app here.
-
-You could do that with Engy serve Passionist Peron but there you will actually not see the service worker
-
-in action correctly because it will only build it in memory.
-
-So therefore what you should do is install a lightweight node server and thankfully there is one you
-
-can install that with NPM install dash g to install it globally HGP server.
-
-This is a package you can use to launch a simple node based server which will host the content of the
-
-folder you run the command in and to command you need to run as just edge to be Desch server.
-
-So let's navigate into this folder and there in the angular P.W. a folder and let's run HTP server and
-
-then you can assign a port with Mashpee 1881 for example and bulled and bring this up.
-
-And now you can wisit local host 881 and you should see or angular app there.
-
-Now this app looks like a normal app now reloaded once to make sure that the service worker can do its
-
-work and go to application again.
-
-We should now see that under application we got that energy S-W worker running.
-
-And if you don't see that try reloading the page one more time.
-
-Also make sure to clear the storage here entirely.
-
-If you worked with service workers and disport served on your local domain before now you should see
-
-that.
-
-The interesting part is if I now tick off line again and I reload it still works right.
-
-We still see the same content as before even though we're off line.
-
-Now how can that work for go to the network tap and we clear it and we now reload.
-
-We see we're making a bunch of requests here and they're all essentially served from DNG services worker
-
-here.
-
-So from the service worker this is all served.
-
-The interesting part is the Post's request here probably which is still kind of can connect to the outgoing
-
-server for dad.
-
-Let's again disable wife fly and let's try this again.
-
-And now this does not work.
-
-But what we can see still is that for one there is a bug or an intended behavior in Chrome which leads
-
-to these API requests still going through even if we simulate offline mode.
-
-But more interestingly we see a wide page.
-
-We don't see that there is no internet connection error.
-
-Now we would not just see a white page.
-
-We would see any content we add here if we load our page.
-
-So we essentially see everything that's hard coded into our angular app that dynamic content is missing.
-
-We'll take a look at this in a second.
-
-But all the hard coded content is there because what we can see in the Network tab is that we're loading
-
-the main page the styles not to fund but the styles the JavaScript files all that is loaded from the
-
-service worker and the failing things are the fund and our posts.
-
-Let me turn Wi-Fi back on and also leave that simulation mode which didn't work too great I guess.
-
-And now of course if I reload it again it works.
-
-And let's now change something.
-
-First of all let's change something at the app component.
-
-They're all at a H-1 Tech where I say my posts now let's quit said HTP server.
-
-Go back into the main folder and let's run N-G build dash dash prod again and let's see how this now
-
-changes the app.
-
-And if I'm right regarding my statement dead hard coded content would be cached.
-
-So let's wait for days to finish for the bells to finish.
-
-And once it's finished let's go back into debt d'Este folder and there into that angular PWO a folder
-
-and let's run our server command again.
-
-So HTP server on that port lads reload the application here and you might need to reload twice and you
-
-should see my posts.
-
-The reason for that double reload is that the service worker was loaded and the service worker is aware
-
-of the fact that the next team El-Fadl file changed or that the script rendering content to it change
-
-to be precise.
-
-Because of that hashing thing I mentioned does hash table which is automatically generated and all the
-
-files having hashes because by default it would of course fetch these resources from the cache.
-
-So we would see the old version.
-
-We don't want that.
-
-So we take the new version by work we let us give Didn't you word by using that angler's service Rooker
-
-package which takes care about that hashing and the fact that the service worker is aware of the new
-
-version for us.
-
-So we get that.
-
-Now if they go off line again you'll see that is also part of the load page.
-
-And if I go fully off line by turning off Wi-Fi it we still see that.
-
-So now the font and the API call the API data is missing I should say.
-
-So that is what I now want to change and to change this and get that same page year when we're off line
-
-well as I'm getting when I'm online we need to change the service worker conflict which can be done
-
-in DNG S-W conflict or adjacent file.
-
-Now in this fall you can configure how the angular service worker behaves.
-
-So let's take a closer look.
+- In Google Chrome > Applications Tab > Service Worker > check `offline` mode - this simulates offline mode. Now you can see you got a blank white page, although no content is shown but you don't see regular "No Internet Connection" page. This proves your service worker is configured correctly and is up and running. 
 
 ***
 
