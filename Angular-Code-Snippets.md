@@ -5,6 +5,7 @@
 * [Observables vs Promise](https://medium.com/javascript-everyday/javascript-theory-promise-vs-observable-d3087bc1239a)   
 * [Hot vs Cold Observables](https://medium.com/@luukgruijs/understanding-hot-vs-cold-observables-62d04cf92e03)
 * [Single Import vs Multi  Import](#single-import-vs-multiple-import)
+* [How to modify HTML DOM using Angular - YouTube](https://www.youtube.com/watch?v=qWmqiYDrnDc&list=PLVI0Ut22uwY4UC1v5fUvi2RIU4R4jPkba&sns=tw) 
 
 ***
 
