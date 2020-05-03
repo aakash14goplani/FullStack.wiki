@@ -17,6 +17,6 @@
 ***
 
 Follow these principles:
-1. **Arrange**: all necessary preconditions and inputs
-2. **Act**: on object or class under test
-3. **Assert**: that the expected test  results have occurred
+1. **Arrange**: all necessary preconditions and inputs {set initial state}
+2. **Act**: on object or class under test {change initial state}
+3. **Assert**: that the expected test  results have occurred {check new state is correct}
