@@ -13,3 +13,10 @@
 * [Testing Model-Driven Forms](https://codecraft.tv/courses/angular/unit-testing/model-driven-forms#_learning_objectives)
 * [Testing Http](https://codecraft.tv/courses/angular/unit-testing/http-and-jsonp#_learning_objectives)
 * [Testing Routing](https://codecraft.tv/courses/angular/unit-testing/routing#_learning_objectives)
+
+***
+
+Follow these principles:
+1. **Arrange**: all necessary preconditions and inputs
+2. **Act**: on object or class under test
+3. **Assert**: that the expected test  results have occurred
