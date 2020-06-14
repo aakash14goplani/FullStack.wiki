@@ -43,6 +43,8 @@
    * reactive forms to watch for value changes as the user modifies input elements on a form
    * when communicating with a back-end server, sending requests and receiving responses using HttpClient.   
 
+[^ Back to Top ^](#topics-covered)
+
 ***
 
 ### What are Observables
@@ -54,6 +56,29 @@
 * An observable can deliver multiple values of any type - literals, messages, or events, depending on the context. The API for receiving values is the same whether the values are delivered synchronously or asynchronously. Because setup and teardown logic are both handled by the observable, your application code only needs to worry about subscribing to consume values, and when done, unsubscribing. Whether the stream was keystrokes, an HTTP response, or an interval timer, the interface for listening to values and stopping listening is the same.
 
 * [More Reading](https://angular.io/guide/observables).
+
+[^ Back to Top ^](#topics-covered)
+
+***
+
+### Data Streams in Observables
+
+* When you hear the phrase data stream, you may picture something like continuous water stream, but often data is not continuous like water stream. It's more discreet, like items on a conveyor. Let's take that metaphor a bit further. Imagine you work at an apple factory processing apples.
+   * You turn on the conveyor to start the stream. 
+   * Apples are collected and dumped or emitted into the stream. 
+   * Each apple passes through a set of operations, such as cleaning, filtering, or adding a label before it reaches you.
+   * As an observer of this stream, you'll receive three types of notifications.
+      * You're notified each time the next apple comes to you so you can process it. 
+      * If the machine jams, you're notified of the error, and the conveyor will stop so you can handle it. 
+      * When there are no more apples to process, you'll receive a notification that you're done for the day. 
+      * And if you need to leave before all the apples are processed, shut down the conveyor before you go; otherwise, the stream will continue after you're gone, making quite a mess. 
+
+* Let's review this process again, but this time with RxJS terms. 
+   * Before you receive any apples to process, you must first start the stream. In RxJS, we start the stream by subscribing, which starts sending, or emitting, data items along the stream. 
+   * The apples pass through a set of operations. In RxJS, we pipe the data in our stream through a set of operators. 
+   * The apples are observable, and you are the observer. 
+   * As the observer, you receive three types of notifications: next, error, and complete. In RxJS, an observer is an object with three basic methods. A next method specifies the operation to perform when each item is emitted, the error method handles an error condition, and the complete method specifies the action to take when the stream is complete. 
+   * And you can stop the apples at any time by shutting down the stream. In RxJS, we unsubscribe.
 
 [^ Back to Top ^](#topics-covered)
 
