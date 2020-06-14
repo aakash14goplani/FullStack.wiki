@@ -38,7 +38,10 @@
    * For the best user experience, we want to handle errors gracefully. RxJS has built-in error handling. 
    * And with RxJS, we can cancel asynchronous actions. For example, if a user clicks on Product A and then quickly clicks on Product B, we can cancel the request for Product A and only return Product B. 
 
-* So many great advantages to RxJS that Angular built it in to several key features. For example, Angular uses RxJS and routing to watch for changes to route parameters, route data, or router events, and reactive forms to watch for value changes as the user modifies input elements on a form, and when communicating with a back-end server, sending requests and receiving responses using HttpClient. That's why Angular installs RxJS as part of its core set of libraries. We can expand our use of RxJS in our Angular applications to move toward more reactive development.
+* So many great advantages to RxJS that Angular built it in to several key features. That's why Angular installs RxJS as part of its core set of libraries. For example, Angular uses RxJS in
+   * routing to watch for changes to route parameters, route data, or router events, 
+   * reactive forms to watch for value changes as the user modifies input elements on a form
+   * when communicating with a back-end server, sending requests and receiving responses using HttpClient.   
 
 ***
 
