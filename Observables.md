@@ -1,7 +1,9 @@
 ### Topics Covered
 
 * [What is RxJS](#what-is-rxjs)
+- [Observers and Subscribers](#observers-and-subscribers)
 * [What are Observables](#what-are-observables)   
+* [Data Streams in Observables](#data-streams-in-observables)
 * [Build-in Observables](#build-in-observables)   
 * [Custom Observables](#custom-observables)   
 * [Operators](#operators)   
@@ -47,6 +49,33 @@
 
 ***
 
+### Observers and Subscribers
+
+* As an observer in our apple factory, you observe the apples as they are emitted onto the conveyor. You are notified as the next apple comes to you so you can process it, you are notified of an error condition so you can handle it, and you are notified when the stream is complete, letting you know you are done for the day. 
+
+- In RxJS, we define an observer as an object that monitors a stream, the observer response to notifications specified as methods,
+   - next to handle the next item emitted in the stream,
+   - error to handle an error condition, 
+   - complete to do any final processing or clean up when the stream is complete. 
+
+- Here are some other ways you may hear an observer described. 
+   - The first is from the RxJS documentation. _An observer is a collection of callbacks that knows how to listen to values delivered by the observable_. Okay, that makes sense. We can think of our next, error and complete methods as callbacks that respond as each item is emitted to the stream, an error occurs, or the stream is complete. 
+   - This one is from the Angular documentation. _An observer is a JavaScript object that defines the handlers for the notifications you receive_. Here, handlers refers to our next, error, and complete methods. 
+   - Internally in RxJS, an observer is also defined as an interface with next, error, and complete methods. That ensures that any class created as an observer implements the three methods. 
+
+- One such class that implements the observer interface is a subscriber. While observer is the class we use to observe our stream **inside RxJS, each observer is converted to a subscriber**. A subscriber is basically an observer with additional features to unsubscribe from an observable. 
+
+- Let's examine what an observer looks like in code. 
+```js
+const observer = {
+   next: (value_to_emit) => { // emit values here },
+   error: (error_object_to_handle) => { // handle errors here },
+   complete: () => { // perform final steps here }
+};
+```
+
+---
+
 ### What are Observables
 
 * Observables provide support for passing messages between publishers and subscribers in your application. Observables offer significant benefits over other techniques for event handling, asynchronous programming, and handling multiple values.
@@ -77,7 +106,10 @@
    * Before you receive any apples to process, you must first start the stream. In RxJS, we start the stream by subscribing, which starts sending, or emitting, data items along the stream. 
    * The apples pass through a set of operations. In RxJS, we pipe the data in our stream through a set of operators. 
    * The apples are observable, and you are the observer. 
-   * As the observer, you receive three types of notifications: next, error, and complete. In RxJS, an observer is an object with three basic methods. A next method specifies the operation to perform when each item is emitted, the error method handles an error condition, and the complete method specifies the action to take when the stream is complete. 
+   * As the observer, you receive three types of notifications: next, error, and complete. In RxJS, an observer is an object with three basic methods. 
+      * A next method specifies the operation to perform when each item is emitted
+      * the error method handles an error condition
+      * the complete method specifies the action to take when the stream is complete. 
    * And you can stop the apples at any time by shutting down the stream. In RxJS, we unsubscribe.
 
 [^ Back to Top ^](#topics-covered)
