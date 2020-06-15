@@ -4,6 +4,8 @@
 * [Observers and Subscribers](#observers-and-subscribers)
 * [What are Observables](#what-are-observables)   
 * [Data Streams in Observables](#data-streams-in-observables)
+* [Starting Observable Streams](#starting-observable-streams)
+* [Stopping Observable Stream](#stopping-observable-stream)
 * [Build-in Observables](#build-in-observables)   
 * [Custom Observables](#custom-observables)   
 * [Operators](#operators)   
@@ -134,6 +136,30 @@ const appleStream = new Observable(appleObserver => {
 [^ Back to Top ^](#topics-covered)
 
 ***
+
+### Starting Observable Streams
+
+- In our apple factory, you start the stream of apples by turning on the conveyor. Then apples are collected and dumped, or emitted into the stream. With RxJS, we start the stream by calling the `subscribe()` method of the observable. 
+
+- We must subscribe to an observable to start the stream; otherwise, no values are emitted to the stream, and we have nothing to observe. To subscribe, we call the subscribe method on the observable, by passing in an observer to monitor that subscription and react each time an item is emitted, when an error occurs, or when the observable completes. 
+   ```js
+   const sub = appleStream.subscribe(observer);
+   ```
+
+- To say this another way, as part of the subscription process, we tell the observable how we will observe it. The subscribe method returns a subscription, which represents the execution of the observable. 
+
+- Now that we have subscribed, this code in the constructor is executed. As per our example above, it first calls next on the observer, displaying the next method message in the console. It calls next again, displaying a second message to the console. Lastly, it calls the complete method, stopping our stream and displaying our complete message. 
+
+- When you hear the term observable or stream, think sequence of emitted items, and remember that a stream won't start until we subscribe. 
+
+[^ Back to Top ^](#topics-covered)
+
+---
+
+### Stopping Observable Stream
+
+
+---
 
 ### Build-in Observables
 
