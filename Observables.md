@@ -158,6 +158,18 @@ const appleStream = new Observable(appleObserver => {
 
 ### Stopping Observable Stream
 
+- In our apple factory, we turn off the conveyor before we leave to ensure we don't end up with apples leaking everywhere. With RxJS, properly stopping each observable stream helps avoid potential memory leaks in our application. 
+
+- There are several ways to stop an observable. 
+   - Calling the `complete()` method of the observer automatically unsubscribes and executes the observer's complete method. 
+   - Some creation functions and operators, such as `of()`, `from()`, and `take()`, also automatically unsubscribe and execute the observer's complete method. 
+    - Any uncaught error executes the observer's error method and unsubscribes without calling the observer's complete method. 
+    - Calling the `unsubscribe()` method on the subscription also stops the stream. Unsubscribing does not call the observer's complete method. It simply lets the stream know that we are no longer interested in observing it, so it shouldn't emit any more items.
+      ```js
+      sub.unsubscribe();
+      ``` 
+
+[^ Back to Top ^](#topics-covered)
 
 ---
 
