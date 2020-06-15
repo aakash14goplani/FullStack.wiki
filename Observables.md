@@ -112,6 +112,25 @@ const observer = {
       * the complete method specifies the action to take when the stream is complete. 
    * And you can stop the apples at any time by shutting down the stream. In RxJS, we unsubscribe.
 
+- We omit any type of data into an observable stream, numbers, strings, or events, such as mouse events, key events, value changes, or routing events.
+   - We can emit objects into an observable stream, such as customers or products. 
+   - we can emit the response returned from an HTTP request, which is often an array of objects. 
+   - We can even emit other observable streams. 
+
+- An observable stream is also called an observable sequence, just an observable, or sometimes just a stream. An observable is the core RxJS type. 
+
+- Observables can be synchronous, meaning the items are emitted to the stream immediately, or asynchronous, meaning the items are emitted at some future point in time. 
+
+- Observables can emit a finite number of items, such as the numbers in an array, or an infinite number of items, such as a count when a timer goes off every second forever. 
+
+```js
+const appleStream = new Observable(appleObserver => {
+   appleObserver.next('Apple 1');
+   appleObserver.next('Apple 2');
+   appleObserver.complete();
+});
+```
+
 [^ Back to Top ^](#topics-covered)
 
 ***
