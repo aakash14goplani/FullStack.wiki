@@ -1,7 +1,7 @@
 ### Topics Covered
 
 * [What is RxJS](#what-is-rxjs)
-- [Observers and Subscribers](#observers-and-subscribers)
+* [Observers and Subscribers](#observers-and-subscribers)
 * [What are Observables](#what-are-observables)   
 * [Data Streams in Observables](#data-streams-in-observables)
 * [Build-in Observables](#build-in-observables)   
