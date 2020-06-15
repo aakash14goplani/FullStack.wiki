@@ -188,7 +188,7 @@ const appleStream = new Observable(appleObserver => {
       ```js
       const appleStream = Observable.from(['Apple 1', 'Apple 2']);
       ``` 
-   - In this example, the observable emits two strings and completes.
+   - In this example, the observable emits two strings and completes.   
 
 - Notice that these creation functions are static functions, meaning we call them directly without an object. So there is no something dot of or something dot from. It's just of and from. 
 
