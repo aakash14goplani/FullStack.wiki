@@ -6,6 +6,7 @@
 * [Data Streams in Observables](#data-streams-in-observables)
 * [Starting Observable Streams](#starting-observable-streams)
 * [Stopping Observable Stream](#stopping-observable-stream)
+* [Creating Observables](#creating-observables)
 * [Build-in Observables](#build-in-observables)   
 * [Custom Observables](#custom-observables)   
 * [Operators](#operators)   
@@ -168,6 +169,63 @@ const appleStream = new Observable(appleObserver => {
       ```js
       sub.unsubscribe();
       ``` 
+
+[^ Back to Top ^](#topics-covered)
+
+---
+
+### Creating Observables
+
+**Using `of()` function**
+   - Of creates an observable using a set of defined values, emitting each value and then completing the stream.
+      ```js
+      const appleStream = Observable.of('Apple 1', 'Apple 2');
+      ``` 
+   - In this example, the observable emits two strings and completes.
+
+**Using `from()` function**
+   - From creates an observable from an array or other data structure, emitting each individual value from that structure and then completing the stream.
+      ```js
+      const appleStream = Observable.from(['Apple 1', 'Apple 2']);
+      ``` 
+   - In this example, the observable emits two strings and completes.
+
+- Notice that these creation functions are static functions, meaning we call them directly without an object. So there is no something dot of or something dot from. It's just of and from. 
+
+- Let's clarify the difference between the of and from creation functions. Say we have an array of apples. If we passed that array to the from creation function, we'll get two apples emitted to the stream because the from creation function takes each element in a structure, in this case our array, and emits them. 
+   ```js
+   const apples = ['Apple 1', 'Apple 2'];
+   from(apples); // Apple 1, Apple 2
+   ```
+
+- If we pass the same array to the of function, only one item is emitted, the array of apples, not the individual apples. That's because the of function emits each of its arguments into the stream, and in this case, our first argument is the array of apples. 
+   ```js
+   const apples = ['Apple 1', 'Apple 2'];
+   of(apples); // [Apple 1, Apple 2]
+   ```
+
+- To achieve the same result as the from creation function with the of creation function, we use the JavaScript spread operator. 
+   ```js
+   const apples = ['Apple 1', 'Apple 2'];
+   of(...apples); // Apple 1, Apple 2
+   ```
+
+**Using `fromEvent()`**
+   - `fromEvent()` creates an observable from any document object model, or DOM event. 
+      ```js
+      @ViewChild('para') paragraph: ElementRef;
+      const paragraphStream = fromEvent(this.paragraph.nativeElemet, 'click').subscribe(...);
+      ```
+   - In this example, we create an observable from click events on a paragraph element. 
+   - This technique is useful if you want to combine this stream with others that want notification of the click events. 
+
+**Using `interval()`**
+   - Interval is another creation function. It creates an observable that emits a sequential number at a defined interval. 
+   - This is often used to generate an asynchronous stream for test or sample code. 
+      ```js
+      const num = interval(1000).subscribe(...);
+      ```
+   - This example emits a sequential number every 1000 ms until the stream is stopped.
 
 [^ Back to Top ^](#topics-covered)
 
