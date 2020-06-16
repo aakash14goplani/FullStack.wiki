@@ -379,48 +379,21 @@ const appleStream = new Observable(appleObserver => {
 
 ### Operators
 
-* Operators are the magic feature of the `RxJS` library and they are the thing that really turn observable into awesome constructs, as it allows you to transform it or filter out certain data points.The data points first of all reach these operators that transforms the data and then you can use this processed data in your subscription/ function.
+- An RxJS operator is a function that transforms and manipulates items in an observable stream. 
 
-* Example - Let's say here in our application, we get our values - 0, 1, 2, 3. Now I am not interested in these values but I want to have some text, e.g 'Round 0', 'Round 1'... i.e. I want to use that count add one and add the word 'Round ' in front of it.
-
-* Here we can use Operators. You can use them on any observable, like our custom interval observable, by calling a method called `pipe()`. Every observable has a `pipe()` method, the `pipe()` method is built into `RxJS`.
-
-* Here we will demonstrate use of map operator. We simply call map as a function inside of pipe here and map in turn takes a function as an argument. 
-
-* In map, we now have to return new data, that can of course be the unchanged old data in which case that map operator is totally useless but it can also be transformed data, like for example `'Round ' + count`.
-
+- We apply operators in sequence using the observable's `pipe()` method. Here is an observable stream of three numbers. We call the `pipe()` method of the observable and pass in operators, separated by commas. In this example, we use `map()`, `tap()`, and `take()`. 
    ```js
-   this.customSubscription = customObservable.pipe(map(
-      (data: string) => {
-        return 'Round ' + data;
-      }
-    )).subscribe(
-      (data: string) => {
-        console.log('data: ', data);
-      }
-   );
+   of(2, 4, 6).
+   pipe(
+      map(item => item * 2),
+      tap(item => console.log(item)),
+      take(2)
+   ).subscribe(console.log);
    ```
 
-* With pipe, we can add one or more operators, if you have more than one, you simply add them as arguments here to the pipe method, so the pipe method takes an unlimited amount of arguments and each argument would be an operator imported from `rxjs/operators` and you can add as many as you want and they will execute after each other and do different kinds of stuff on the data.
+- Many of the operators require arguments to define the details for the operation. Our original observable is the source observable. We use the `pipe()` method on this observable. When we subscribe, the source observable stream starts emitting items. Each item is piped through the series of operators in sequence. In this example, the 2 is emitted and processed through each operator. Then the 4 is emitted and processed through each operator. Then the 6. The value output by the last operator is the value emitted to the result observable and processed by the observer's next method, which we pass to the subscribe. 
 
-* Let's take example of filter, we would simply add it here separated by a comma in front of map as an extra argument here and filter also gets the data inside of that anonymous function, and finally we now have to return `true` or `false` which decides whether that data point will continue in that chain, so whether it will reach map and thereafter, the subscription or whether it will be dropped, in which case it will neither reach map nor the subscription.
-
-   ```js
-   this.customSubscription = customObservable.pipe(filter(
-      (data: string) => {
-        return (data !== undefined && data !== null && data.length() > 0);
-      }), map(
-      (data: string) => {
-        return 'Round ' + data;
-      }
-    )).subscribe(
-      (data: string) => {
-        console.log('data: ', data);
-      }
-   );
-   ```
-
-* [More on Operators](https://www.learnrxjs.io/operators/)
+* More on Operators: [RxJS DEV](https://rxjs-dev.firebaseapp.com/guide/operators), [Learn RxJS](https://www.learnrxjs.io/operators/)
 
 [^ Back to Top ^](#topics-covered)
 
