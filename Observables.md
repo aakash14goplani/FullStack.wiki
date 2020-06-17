@@ -7,9 +7,10 @@
 * [Starting Observable Streams](#starting-observable-streams)
 * [Stopping Observable Stream](#stopping-observable-stream)
 * [Creating Observables](#creating-observables)
+* [Operators](#operators)
+* [catchError](#catcherror)
 * [Build-in Observables](#build-in-observables)   
 * [Custom Observables](#custom-observables)   
-* [Operators](#operators)   
 * [Subjects](#subjects)  
 * [Commonly used Observables](#commonly-used-observables) 
 
@@ -229,7 +230,37 @@ const appleStream = new Observable(appleObserver => {
 
 [^ Back to Top ^](#topics-covered)
 
----
+***
+
+### Operators
+
+- An RxJS operator is a function that transforms and manipulates items in an observable stream. 
+
+- We apply operators in sequence using the observable's `pipe()` method. Here is an observable stream of three numbers. We call the `pipe()` method of the observable and pass in operators, separated by commas. In this example, we use `map()`, `tap()`, and `take()`. 
+   ```js
+   of(2, 4, 6).
+   pipe(
+      map(item => item * 2),
+      tap(item => console.log(item)),
+      take(2)
+   ).subscribe(console.log);
+   ```
+
+- Many of the operators require arguments to define the details for the operation. Our original observable is the source observable. We use the `pipe()` method on this observable. When we subscribe, the source observable stream starts emitting items. Each item is piped through the series of operators in sequence. In this example, the 2 is emitted and processed through each operator. Then the 4 is emitted and processed through each operator. Then the 6. The value output by the last operator is the value emitted to the result observable and processed by the observer's next method, which we pass to the subscribe. 
+
+* More on Operators: [RxJS DEV](https://rxjs-dev.firebaseapp.com/guide/operators), [Learn RxJS](https://www.learnrxjs.io/operators/)
+
+[^ Back to Top ^](#topics-covered)
+
+***
+
+### catchError
+
+* 
+
+[^ Back to Top ^](#topics-covered)
+
+***
 
 ### Build-in Observables
 
@@ -372,28 +403,6 @@ const appleStream = new Observable(appleObserver => {
    * You might think that complete, so that complete function here also fires when you're getting an error, after all the observable does finish after throwing an error - Well that's not the case. When it cancels due to an error, then that's a different thing than when it completes. An error cancels the observable, it does not complete it, technically in both cases, no new values are emitted but regarding the functions that get called here, there is a difference.
 
 * **NOTE**: Whenever you subscribe and you set up your different handler functions here, `RxJS` in the end merges them all together into one object and passes that object, the observer to the observable and inside of the observable, it will then interact with the observer and let the observer know about new data and errors and so on and that is how your functions get called.
-
-[^ Back to Top ^](#topics-covered)
-
-***
-
-### Operators
-
-- An RxJS operator is a function that transforms and manipulates items in an observable stream. 
-
-- We apply operators in sequence using the observable's `pipe()` method. Here is an observable stream of three numbers. We call the `pipe()` method of the observable and pass in operators, separated by commas. In this example, we use `map()`, `tap()`, and `take()`. 
-   ```js
-   of(2, 4, 6).
-   pipe(
-      map(item => item * 2),
-      tap(item => console.log(item)),
-      take(2)
-   ).subscribe(console.log);
-   ```
-
-- Many of the operators require arguments to define the details for the operation. Our original observable is the source observable. We use the `pipe()` method on this observable. When we subscribe, the source observable stream starts emitting items. Each item is piped through the series of operators in sequence. In this example, the 2 is emitted and processed through each operator. Then the 4 is emitted and processed through each operator. Then the 6. The value output by the last operator is the value emitted to the result observable and processed by the observer's next method, which we pass to the subscribe. 
-
-* More on Operators: [RxJS DEV](https://rxjs-dev.firebaseapp.com/guide/operators), [Learn RxJS](https://www.learnrxjs.io/operators/)
 
 [^ Back to Top ^](#topics-covered)
 
