@@ -224,3 +224,27 @@ Topics Covered:
    ```
 
 * With this in place, In output screen, there's nothing there at the beginning but after two seconds, you see online/offline and this is what `async` does, it recognizes that this is a promise/observables, it will simply recognize that something changed and it will print this data to the screen.
+
+**From Deborah**
+
+* We access an observable directly in a template using the async pipe. 
+* The async pipe automatically subscribes to the observable when the component is initialized. 
+* It returns each emitted value from that observable. 
+* When a new item is emitted, the component is marked to be checked for changes and runs change detection, modifying the UI as needed. 
+* The async pipe automatically unsubscribes when the component is destroyed to avoid potential memory leaks.
+* In example below, we pipe data through the async pipe to access its emitted values.
+   * This automatically subscribes for us and handles unsubscribing. 
+   * We'll use the `as` clause to assign each emitted item to a variable we use in other places in the template. 
+   * So `products$` is the observable, and `products` is the _array of products_ emitted from that observable. We use the `products` variable here in `ngfor` as we iterate through, displaying each product in the template.
+   ```js
+   products$: Observable<Product[]>;
+   ngOnInit(): void {
+      this.products$ = this.productService.getProducts();
+   }
+   ```
+   ```html
+   <table class="table mb-0" *ngIf="products$ | async as products">
+   ...
+   <tbody *ngFor="let product of products">
+   ...
+   ```
