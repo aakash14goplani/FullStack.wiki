@@ -1,3 +1,8 @@
+**Topics Covered**
+* [Life Cycle Hooks](#life-cycle-hooks)
+* [ContentChild](#contentchild)
+* [Change Detection](#change-detection)
+
 ### Life Cycle Hooks
 
 If a new component is created in Angular and of course Angular is responsible for creating these components when it finds one of our selectors for example, it will instantiate a new version of that component and add it into the DOM.   
@@ -51,3 +56,21 @@ We can hook into these phases by implementing some methods Angular will call if 
 * In Angular 8, the `@ContentChild('contentParagraph', {static: true})paragraph: ElementRef;` syntax requires `{ static: true}` as a second argument, if you use the selected element inside of `ngOnInit`. If you DON'T use the selected element in `ngOnInit`, set static: false instead.
 
 * [More details here](https://jaxenter.com/simplifying-viewchild-contentchild-angular-142894.html)
+
+***
+
+### Change Detection
+
+* Angular uses change detection to track changes to the application's data structures so it knows when to update bound elements in the UI with changed data. Change detection ensure our template bindings display the current data from our component. 
+
+* There are two basic change detection strategies. 
+   * Default uses the default **checkAlways** strategy. Every component is checked when any change is detected. 
+   * **OnPush** improves performance by minimizing change detection cycles. With OnPush, the component is only checked for changes when input properties change, an event emits, or when an observable emits, if that observable is bound in the template using an async pipe. 
+
+* We set the change detection strategy as part of the component decorator. 
+   ```js
+   @Component({
+      ...
+      changeDetection: changeDetection.OnPush
+   })
+   ```
