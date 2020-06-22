@@ -8,7 +8,7 @@
 * [Stopping Observable Stream](#stopping-observable-stream)
 * [Creating Observables](#creating-observables)
 * [Operators](#operators)
-* [catchError](#catcherror)
+* [Handling Errors](#handling-errors)
 * [Build-in Observables](#build-in-observables)   
 * [Custom Observables](#custom-observables)   
 * [Subjects](#subjects)  
@@ -254,9 +254,83 @@ const appleStream = new Observable(appleObserver => {
 
 ***
 
-### catchError
+### Handling Errors
 
-* 
+* In real-world applications, we need to handle errors. When working with observables, it's important to catch errors. Any error stops the observable stream, it won't emit any more items. 
+
+* There are two basic strategies for handling errors with observables:
+   * catch and replace 
+   * catch and rethrow. 
+
+* In both cases, the first step is the catch the error. That brings us to our next operator. The `catchError()` operator catches any errors that occur on an observable. Note that the `catchError()` operator must be sequentially after any operator that could generate an error. Use `catchError()` for catching errors and rethrowing and error or replacing the errored observable with a new observable so we can continue through our pipeline after an error occurs. 
+
+* Let's examine the **catch and replace strategy** first. 
+   * The catch and replace strategy involves catching the error and replacing the errored observable with a new observable. 
+   * What do we replace the errored observable with? 
+      * Depending on the error and the observable, we could return an observable created from hard-coded data or data stored locally for the user. For example, if the application uses local storage to store a list of items, the stored list could be used if an error occurs retrieving the current list of items. 
+      * We could return an observable that emits an empty value or empty array. Or we could return EMPTY, which is an RxJS constant defining an observable that emits no items and immediately completes. 
+   * In this example, we catch the error and log it to the console. If the observable has an error, it stops and won't emit anymore items, so we create a new observable and return it, effectively replacing the errored observable. 
+   * In this example, we use the `of()` creation function to emit a default array of products. In a real application, if a retrieve is unsuccessful, we may fall back to a locally safe set of items or return an empty set. 
+      ```js
+      return this.http.get<Product[]>(this.productsUrl)
+      .pipe(
+        catchError(err => {
+          console.log(err);
+          return of([{id: 1, name: 'test'}, {id: 2, name: 'demo'}]);
+        });
+      );
+      ```
+   * The observer does not get notified of the error because the `catchError()` caught and handled it. Instead, the observer's next method is called with the emitted array from the new observable.
+      ```js
+      this.sub = this.productService.getProducts()
+      .subscribe(
+        products => this.products = products,
+        error => this.errorMessage = error
+      );
+      ```
+   * Here our source observable generates an error. The `catchError()` operator catches the error and creates a new observable, which emits the array of two products. That array is emitted to the result stream, and processing continues as if there were no error. 
+   * More formally, `catchError()` is an error handling operator. Just like every other operator, it takes an observable stream as an input, subscribes to it, and creates an output stream. 
+   * When an item is emitted from the input stream, it's emitted to the output stream. If there is no error, `catchError()` outputs a stream identical to its input stream. If an error occurs, `catchError()` catches the error, unsubscribes from the input stream, and returns a replacement observable. 
+   * It optionally rethrows the error, propagating it further up the chain. We've just talked through the replacement strategy, now let's look at how to rethrow the error.
+
+* **catch and rethrow**
+   * In this example, we again catch the error with the `catchError()` operator and log it. Once an observable has an error, it stops and won't emit any more items. We use `throwError()` to return a replacement observable and rethrow the error, propagating it further up the chain.
+      ```js
+      return this.http.get<Product[]>(this.productsUrl)
+      .pipe(
+        catchError(this.handleError)
+      );
+      private handleError(err: any) {
+        // ...
+        return throwError(err);
+      }
+      ```
+   *  `throwError()` is actually a creation function that create an observable that emits no items and immediately emits an error notification. Here we throw the specified error. Use `throwError()` to propagate an error to other parts of the application.
+   *  `throwError()` is a creation function that creates and returns a replacement observable that emits no items. Its returned value is represented as Observable of never because it emits no values and never completes. 
+   * After creating the observable, `throwError()` immediately emits an error notification, stopping the newly created observable. 
+   * In our existing service code, the `handleError()` function executes some code to log the error and build a user-friendly error message. 
+   * The `throwError()` replaces the original observable with Observable of never and then emits an error, essentially rethrowing. 
+   * Since the service rethrows the error, it's up to the component to catch that error. Our original component code used the subscribe to provide an error method.
+      ```js
+      this.sub = this.productService.getProducts()
+      .subscribe(
+        products => this.products = products,
+        error => this.errorMessage = error
+      );
+      ```
+   * We set the local errorMessage property there. But now that we've changed to a more reactive development approach, we aren't subscribing. We instead catch the error, propagate it from the service by piping the emitted item through the `catchError()` operator, like this. In the catchError, we set the local errorMessage property to the error message propagated by the service. 
+
+* We don't want to rethrow from our component because the error will propagate to our template. We'll instead catch and replace. If, due to the error, we don't get data from our service, our component may want to replace the errored observable with an empty observable. 
+      ```js
+      return this.http.get<Product[]>(this.productsUrl)
+      .pipe(
+        catchError(err => {
+          this.errorMessage = err;
+          return EMPTY;
+        });
+      );
+      ```
+* EMPTY is an RxJS constant that returns an observable that emits no items and immediately emits a complete notification. Here we return EMPTY. Use EMPTY to return an empty observable. It is especially useful when replacing an errored observable when you have no default value or to catch and ignore the error. In our error handling then, we replace the errored observable by returning EMPTY.   
 
 [^ Back to Top ^](#topics-covered)
 
