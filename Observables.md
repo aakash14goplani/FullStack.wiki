@@ -320,8 +320,8 @@ const appleStream = new Observable(appleObserver => {
       ```
    * We set the local errorMessage property there. But now that we've changed to a more reactive development approach, we aren't subscribing. We instead catch the error, propagate it from the service by piping the emitted item through the `catchError()` operator, like this. In the catchError, we set the local errorMessage property to the error message propagated by the service. 
 
-* We don't want to rethrow from our component because the error will propagate to our template. We'll instead catch and replace. If, due to the error, we don't get data from our service, our component may want to replace the errored observable with an empty observable. 
-      ```js
+* We don't want to rethrow from our component because the error will propagate to our template. We'll instead catch and replace. If, due to the error, we don't get data from our service, our component may want to replace the errored observable with an empty observable.
+   ```js
       return this.http.get<Product[]>(this.productsUrl)
       .pipe(
         catchError(err => {
@@ -329,7 +329,7 @@ const appleStream = new Observable(appleObserver => {
           return EMPTY;
         });
       );
-      ```
+   ```
 * EMPTY is an RxJS constant that returns an observable that emits no items and immediately emits a complete notification. Here we return EMPTY. Use EMPTY to return an empty observable. It is especially useful when replacing an errored observable when you have no default value or to catch and ignore the error. In our error handling then, we replace the errored observable by returning EMPTY.   
 
 [^ Back to Top ^](#topics-covered)
