@@ -556,8 +556,10 @@ const appleStream = new Observable(appleObserver => {
 
 ### Reference
 
-[Official Docs](https://rxjs-dev.firebaseapp.com/)   
-
-[RxJS Series](https://academind.com/learn/javascript/understanding-rxjs/)   
-
-[Updating to RxJS 6](https://academind.com/learn/javascript/rxjs-6-what-changed/)   
+- [Official Docs](https://rxjs-dev.firebaseapp.com/)   
+- [RxJS Series](https://academind.com/learn/javascript/understanding-rxjs/)   
+- [Updating to RxJS 6](https://academind.com/learn/javascript/rxjs-6-what-changed/)   
+- **Unsubscribe from observables** - [one](https://blog.bitsrc.io/6-ways-to-unsubscribe-from-observables-in-angular-ab912819a78f), [two](https://medium.com/angular-in-depth/the-best-way-to-unsubscribe-rxjs-observable-in-the-angular-applications-d8f9aa42f6a0)
+- [Angular Memory Leaks - Observables](https://itnext.io/angular-rxjs-detecting-memory-leaks-bdd312a070a0)
+- [When to subscribe to Observable](https://indepth.dev/rxjs-in-angular-when-to-subscribe-rarely/)
+- []()
