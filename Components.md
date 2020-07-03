@@ -6,7 +6,6 @@
 * [What are Modules](#what-are-modules)
 * [Component Communication](#component-communication)
    * [Using `@Input()` and `@Output()` selector](#using-input-and-output-selector)
-   * [Using `ViewChild()`]()
 
 ### What are Components
 
