@@ -19,7 +19,8 @@
    * [Array of Form Control](#array-of-form-control)
    * [Custom Validators](#custom-validators)
    * [Setting and Patching form values](#setting-and-patching-form-values)
-   * [Example](#example)
+   * [General Example](#example)
+   * [Example with nested form array and checkboxes](#example2)
 
 ***
 
@@ -599,6 +600,111 @@ input[type='radio'] {
 input[type="checkbox"] {
     margin-right: 4px;
 }
+```
+
+***
+
+### Example2
+
+```html
+<div class="row">
+  <div class="card margin-b30">
+    <form [formGroup]="formData" (ngSubmit)="saveUpdates()">
+      <div class="card-header">Update {{ userToUpdate.displayName + '\'s' }} Details</div>
+        <div class="card-body">
+          <div class="card-text" formArrayName="user_data">
+            <ng-container *ngFor="let userDataControl of getUserDataControl(formData); let i=index" [formGroupName]="i">
+              <!-- update user role -->
+              <div class="form-group">
+                <label for="roleType">Update User Role:</label>
+                <select class="form-control" formControlName="access_level">
+                  <option *ngFor="let type of roleTypes" [ngValue]="type">{{type}}</option>
+                </select>
+              </div>
+              <!-- update assignd projects -->
+              <div class="form-group" formArrayName="user_project_data">
+                <label for="roleType">Update Assigned Projects to User:</label>
+                <ng-container *ngFor="let projectDataControl of getProjectDataControl(userDataControl); let j=index" [formGroupName]="j">
+                  <div class="checkbox">
+                    <input type="checkbox" [formControl]="projectDataControl" (change)="getProjectValue()">
+                    <label for="{{ userToUpdate.pid[j] }}">{{ userToUpdate.pid[j] }}</label>
+                  </div>
+                </ng-container>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button (click)="cancelUpdates()" class="btn btn-dark">Cancel</button>
+          <button type="submit" [disabled]="!formData.valid" class="btn btn-dark pull-right">Save</button>
+        </div>
+    </form>
+  </div>
+</div>
+```
+
+```js
+  @Input() userToUpdate: User;
+
+  formData: FormGroup;
+  selectedProjects: string[];
+  private userProjectDataControl: FormControl[];
+
+  readonly roleTypes: Array<string> = [
+    AppConstants.SYSTEM_ADMIN,
+    AppConstants.ADVANCE_USER,
+    AppConstants.READ_ONLY
+  ];
+
+  ngOnInit(): void {
+    this.formData = new FormGroup({
+      user_data: new FormArray([
+        new FormGroup({
+          access_level: new FormControl(this.userToUpdate.accessLevel, Validators.required),
+          user_project_data: new FormArray(
+            this.userToUpdate.pid.map(project => {
+              return new FormControl(true); // every project should be selected
+            })
+          )
+        })
+      ])
+    });
+  }
+
+  getUserDataControl(form) {
+    return form.controls.user_data.controls;
+  }
+
+  getProjectDataControl(form) {
+    this.userProjectDataControl = form.controls.user_project_data.controls;
+    /**
+     * this value is equivalent to:
+     * this.formData.controls.user_data['controls'][0]['controls'].user_project_data['controls']
+     */
+    return form.controls.user_project_data.controls;
+  }
+
+  getProjectValue(): void {
+    this.selectedProjects = this.userProjectDataControl.map((project, i) => {
+      return project.value && this.userToUpdate.pid[i];
+    });
+
+    this.selectedProjects = this.selectedProjects.filter((project) => {
+      if (!!project) {
+        return project;
+      }
+    });
+  }
+
+  saveUpdates(): void {
+    ...
+    this.getProjectValue();
+    ...
+  }
+
+  cancelUpdates(): void {
+    ...
+  }
 ```
 
 ***
