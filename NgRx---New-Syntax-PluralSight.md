@@ -1,6 +1,7 @@
 ### Topics Covered
 
-- [](#)
+- [What is NgRx](#what-is-ngrx)
+- [Why use NgRx](#why-use-ngrx)
 - [](#)
 
 ---
