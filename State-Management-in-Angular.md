@@ -1,5 +1,6 @@
 **Topics Covered**
 
+* [New Course with New Syntax](NgRx---New-Syntax-PluralSight)
 * [When to use Redux](#when-to-use-redux)
 * [Application State](#application-state)
 * [NgRx Redux](#ngrx-redux)
