@@ -135,6 +135,14 @@ export const getShowProductCode = createSelector(
 );
 ```
 
+**State**
+```js
+export interface State {
+  users: UserState;
+  products: ProductState;
+}
+```
+
 ---
 
 ![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/component_communication_ngrx.png)
