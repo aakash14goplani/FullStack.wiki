@@ -103,4 +103,7 @@ The Redux Pattern, which NgRx is based on, has three main principles.
 
 ---
 
+![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/component_communication_ngrx.png)
+![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/HTTP_Communication_ngRx.png)
+
 ### 
