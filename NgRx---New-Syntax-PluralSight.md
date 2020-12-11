@@ -103,6 +103,40 @@ The Redux Pattern, which NgRx is based on, has three main principles.
 
 ---
 
+**Action**
+```js
+export const toggleProductCodeAction = createAction(
+  '[Product] Toggle Product Code'
+);
+```
+
+**Reducer**
+```js
+export const productReducer = createReducer<ProductState>(
+  initialState,
+  on(ProductsAction.toggleProductCodeAction, (state: ProductState) => {
+    return {
+      ...state,
+      showProductCode: !state.showProductCode
+    };
+  }),
+  on(..),
+  on(..),
+);
+```
+
+**Selector**
+```js
+const getProductFeatureState = createFeatureSelector<ProductState>('products');
+
+export const getShowProductCode = createSelector(
+  getProductFeatureState,
+  state => state.showProductCode
+);
+```
+
+---
+
 ![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/component_communication_ngrx.png)
 ![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/HTTP_Communication_ngRx.png)
 
