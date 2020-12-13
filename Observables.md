@@ -248,6 +248,8 @@ const appleStream = new Observable(appleObserver => {
 
 - Many of the operators require arguments to define the details for the operation. Our original observable is the source observable. We use the `pipe()` method on this observable. When we subscribe, the source observable stream starts emitting items. Each item is piped through the series of operators in sequence. In this example, the 2 is emitted and processed through each operator. Then the 4 is emitted and processed through each operator. Then the 6. The value output by the last operator is the value emitted to the result observable and processed by the observer's next method, which we pass to the subscribe. 
 
+![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/rxjs_operators.png)
+
 * More on Operators: [RxJS DEV](https://rxjs-dev.firebaseapp.com/guide/operators), [Learn RxJS](https://www.learnrxjs.io/operators/)
 
 [^ Back to Top ^](#topics-covered)
