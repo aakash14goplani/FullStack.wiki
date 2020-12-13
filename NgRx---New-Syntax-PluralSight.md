@@ -167,4 +167,40 @@ loadProducts$ = createEffect(() => {
 
 [Top](#topics-covered)   
 
-### 
+### Basics Steps
+
+**General Steps**
+he N GRX store provides a single container for our application state. Our goal is to interact with that state in an immutable way, replacing the state instead of modifying the state structure or values. To use the store, start by installing the N GRX store package. Consider organizing your application state by feature. The name each feature slice with a feature name initialized the store both in the root application module and in each feature module that uses the store. An action represents an event that changes the state of the application, such as these user checking a box or selecting an item or the component loading data. Define an action for each event worth tracking in the application. Don't track events local to a component unless those events changed data that must be tracked after the component is destroyed. A reduce a response to dispatched actions and replaces the reducer slice of state with new state Based on the action. Build a reducer function. To process the actions, you'll often have one reducer function per feature. Implement the reducer function using create reducer and don't forget to spread the state as needed. This copies these existing state to a new object and allows updating that copy before overriding the existing store state. With that copy. Once we have the state actions and reducers in place, we are ready to dispatch an action. Dispatching an action is often done in response to a user event. Has checking a box or selecting an item or foreign operation, such as retrieving data? First, inject the store in the components constructor to dispatch an action. Call the dispatch method of the store and pass in the action to dispatch the action is dispatched to all reducers and process by any matching on functions for any of our components. To react to changes in the store they subscribe. Subscribing to the store is often done in the energy on innit lifecycle hook. This provides any current store values when the component is initialized and immediately starts watching for change notifications. First, inject the store into the components constructor, then use the store. Select function passing in the desired slice of state. Lastly, subscribe to get the current store values and watch for changes. The component receives notifications whenever the selected slice of state changes. As we work through this module, you may have contemplated how nice it would be to actually watch these actions get dispatched and see the state in the store. We'll see how in the next module, but first an optional homework assignment to try out what you learned in this module or practice a bit more within GRX. Give these steps a try. Here is the log in page displayed in the app M application. Notice that it also has a check box at the bottom If checked. This masks the username. Run the application and examine the log in page specifically how this check box works and notice that when you leave this page and come back by clicking on your username in the menu bar, the value is not retained. Note that there is no verification of the user name and password, so you can put in any value. Your task should you decide to accept it, is to retain the value for this check box in the store, similar to how we handled the show product detail. State initializer the store in the user module to find the state and action, create the reducer function, dispatch the action and subscribe to the user feature slice of state. The completed steps are in the app m Demo one folder in the same GitHub repo as the starter files enjoy.
+
+**Steps to build selectors**:
+1. Strongly type our application State by defining an interface for each slice of state.
+2. Compose those interfaces to define the global application state.
+3. Use the interfaces to strongly typed the state throughout.
+4. To aid with predictability always provide initial values for each slice of state. One way to set initial values is to define a constant with an object literal that defines a default value for each state property.
+5. We then initializer the state by setting the reducer functions state parameter to this object literal build selectors to define reusable queries against the store state. These selectors decouple the component from the store and can encapsulate complex state of manipulation.
+6. Selectors are conceptually similar to stored procedures.
+7. Define a feature selector to return a feature slice of state.
+8. Use a general selector to return any bit of state from the store By composing selector functions to navigate down the state tree, we now have strongly type state and selectors to access that state.
+
+**Steps to strongly type actions**:
+1. Define the set of actions appropriate for a specific feature.
+2. Then, for each defined action export a constant that calls create action.
+3. Be sure to specify a clear and unique action type string as the first argument past to create action.
+4. If the action requires data, use props to specify metadata, defining the structure of that Associated Data.
+For more complex operations, we may need to define an action to kick off the operation and additional success and fail actions to handle the result of that operation.
+
+There is a basic set of **steps to use NgRx effects in your applications**:
+1. Add NgRx effects - `@ngrx/effects`.
+2. Build the effect to process in action and dispatch the success and fail actions.
+3. Initializer the effects module in the root module.
+4. Register feature module effects.
+5. Process the success and fail actions in the reducer.
+
+There is a basic set of **steps to follow each time you perform an operation with side effects**:
+1. Using NgRx identify the state needed for the operation and actions required to modify that state
+2. Strongly typed the state with an interface and build selectors.
+3. Strongly typed the actions by building action creators.
+4. Dispatch in action to kick off the operation
+5. Build the effect to process that action and dispatch a success or fail action.
+6. Process the success and fail actions in the reducer.
+Use these steps for any operation that your application performs that has side effects such as async operations. Following these steps help you implement NgRx from start to finish up.
