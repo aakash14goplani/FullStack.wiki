@@ -146,6 +146,19 @@ export interface State {
 }
 ```
 
+**Effects**
+```js
+loadProducts$ = createEffect(() => {
+    return this.action$.pipe(
+      ofType(ProductActions.loadProducts),
+      mergeMap(() => this.productService.getProducts().pipe(
+        map(products => ProductActions.loadProductsSuccess({ products }))
+      )
+    )
+  )
+});
+```
+
 **FLOW**
 
 ![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/component_communication_ngrx.png)
