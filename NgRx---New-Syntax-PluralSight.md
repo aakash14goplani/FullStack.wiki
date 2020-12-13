@@ -100,7 +100,7 @@ The Redux Pattern, which NgRx is based on, has three main principles.
 
 - **The Redux Pattern is not great for making simple things quickly. It's great for making really hard things simple.**
 
-[Top](##topics-covered)   
+[Top](#topics-covered)   
 
 ---
 
@@ -151,6 +151,6 @@ export interface State {
 ![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/component_communication_ngrx.png)
 ![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/HTTP_Communication_ngRx.png)
 
-[Top](##topics-covered)   
+[Top](#topics-covered)   
 
 ### 
