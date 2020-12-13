@@ -3,6 +3,7 @@
 - [What is NgRx](#what-is-ngrx)
 - [Why use NgRx](#why-use-ngrx)
 - [Redux Principle](#redux-principle)
+- [Syntax](#syntax)
 
 ---
 
@@ -103,6 +104,8 @@ The Redux Pattern, which NgRx is based on, has three main principles.
 
 ---
 
+### Syntax
+
 **Action**
 ```js
 export const toggleProductCodeAction = createAction(
@@ -143,9 +146,11 @@ export interface State {
 }
 ```
 
----
+**FLOW**
 
 ![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/component_communication_ngrx.png)
 ![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/HTTP_Communication_ngRx.png)
+
+[Top](##topics-covered)   
 
 ### 
