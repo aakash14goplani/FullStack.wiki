@@ -163,6 +163,7 @@ loadProducts$ = createEffect(() => {
 
 ![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/component_communication_ngrx.png)
 ![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/HTTP_Communication_ngRx.png)
+![](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/Angular/mutable_vs_immutable_array_operations.png)
 
 [Top](#topics-covered)   
 
