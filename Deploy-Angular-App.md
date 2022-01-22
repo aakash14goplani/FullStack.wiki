@@ -1,6 +1,6 @@
 **Topics Covered:**   
 [Firebase](#firebase)   
-[GitHub](#gitHub)   
+[GitHub](#github)   
 
 ***
 
