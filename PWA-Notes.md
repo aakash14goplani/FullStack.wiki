@@ -1,6 +1,7 @@
 ## Topics Covered
 
 * [Understanding App Manifest](#understanding-app-manifest)
+* [Service Workers](#service-workers)
 
 ---
 
@@ -11,7 +12,9 @@
 * [App Manifest](#app-manifest)
 * [Adding Manifest file to project](#adding-manifest-file-to-project)
 * [Manifest file properties](#manifest-file-properties)
-* [](#)
+* [Testing on Android Studio](#testing-on-android-studio)
+* [Working with Safari Devices](#working-with-safari-devices)
+* [Web App Install Banner](#web-app-install-banner)
 
 #### App Manifest
 
@@ -35,14 +38,49 @@ the home screen. Hence if we get on the home screen with our application, if we 
 
 #### Manifest file properties
 
+[Blog](https://web.dev/add-manifest/)
 ![Manifest file properties](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/PWA/manifest_file_properties.png)
 
 [TOP](#topics-covered)
 
-####
+#### Testing on Android Studio
 
+Install Android Studio to get easy access to the Android Virtual Device (AVD) Manager though. You can access that Manager under "Tools" => "Device Manager" => "Select Device". (If it's your first time, you'd have to  create a device before using that) 
 
+[TOP](#topics-covered)
+
+#### Working with Safari Devices
+
+Need to add additional meta tags so that safari based devices are able to recognize configurations for our PWA. Some of those are:
+```html
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="PWAGram">
+  <link rel="apple-touch-icon" href="/src/images/icons/apple-icon-57x57.png" sizes="57x57">
+  <link rel="apple-touch-icon" href="/src/images/icons/apple-icon-60x60.png" sizes="60x60">
+  <link rel="apple-touch-icon" href="/src/images/icons/apple-icon-72x72.png" sizes="72x72">
+  <link rel="apple-touch-icon" href="/src/images/icons/apple-icon-76x76.png" sizes="76x76">
+  <link rel="apple-touch-icon" href="/src/images/icons/apple-icon-114x114.png" sizes="114x114">
+  <link rel="apple-touch-icon" href="/src/images/icons/apple-icon-120x120.png" sizes="120x120">
+  <link rel="apple-touch-icon" href="/src/images/icons/apple-icon-144x144.png" sizes="144x144">
+  <link rel="apple-touch-icon" href="/src/images/icons/apple-icon-152x152.png" sizes="152x152">
+  <link rel="apple-touch-icon" href="/src/images/icons/apple-icon-180x180.png" sizes="180x180">
+```
+
+[Blog for more information](https://medium.com/appscope/designing-native-like-progressive-web-apps-for-ios-1b3cdda1d0e8)
+
+[TOP](#topics-covered)
+
+#### Web App Install Banner
+
+[Web App Install Banner](https://developers.google.com/web/fundamentals/engage-and-retain/app-install-banners/)
 
 [TOP](#topics-covered)
 
 ---
+
+### Service Workers
+
+
+
+[TOP](#topics-covered)
