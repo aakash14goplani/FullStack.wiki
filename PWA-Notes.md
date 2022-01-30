@@ -10,7 +10,8 @@
 
 * [App Manifest](#app-manifest)
 * [Adding Manifest file to project](#adding-manifest-file-to-project)
-* []()
+* [Manifest file properties](#manifest-file-properties)
+* [](#)
 
 #### App Manifest
 
@@ -32,10 +33,16 @@ the home screen. Hence if we get on the home screen with our application, if we 
 
 [TOP](#topics-covered)
 
-####
+#### Manifest file properties
 
+![Manifest file properties](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/PWA/manifest_file_properties.png)
 
 [TOP](#topics-covered)
 
+####
+
+
+
+[TOP](#topics-covered)
 
 ---
