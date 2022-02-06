@@ -22,6 +22,8 @@ Progressive Web Apps (PWA) are built and enhanced with modern APIs to deliver en
 
 [Reference](https://web.dev/what-are-pwas/)
 
+[TOP](#topics-covered)
+
 ---
 
 ### Understanding App Manifest
@@ -99,6 +101,33 @@ Need to add additional meta tags so that safari based devices are able to recogn
 ---
 
 ### Service Workers
+
+#### Topics Covered
+
+* [Introduction to Service Workers](#introduction-to-service-workers)
+* [Events that Service Workers responds to](#events-that-service-workers-responds-to)
+
+---
+
+#### Introduction to Service Workers
+
+Service workers do a lot of work behind the scenes, they allow us to make our application offline ready so that it works even if we have no internet connection and they allow us to use a lot of other next generation web application features, like push notifications or background synchronization.
+
+To dive deep into service workers let us first start with normal Javascript, Javascript runs on a single thread. That means that if you visit a web application and that returns you a HTML page which then execute some Javascript, the Javascript code loaded by this page runs on one thread. Even if you have multiple Javascript files loaded by one and the same page, they still share one thread on which they execute their code.
+
+Now do service workers fit into this picture? - Service workers are also Javascript files, Javascript code, however they have access to a different set of features, they also run on a **separate single thread** i.e. they don't share the same thread as the normal Javascript code loaded by our HTML pages. Having their own thread is what decouples them for main HTML page and hence it is then able to perform tasks like push notifications, background synchronization etc.
+
+Whilst we do register a service worker through code initially, once we have registered it, for example that could be the domain of your page. So the service worker is then not attached to a single page but available to all the pages of your web application. So if you have multiple HTML files served from different URLs and the service worker is attached to your root page, to your domain therefore, then it is applicable to all these HTML pages and not attached to a single page like your normal Javascript is.
+
+Service workers also live on even after you closed all the pages in the browser, it's a **background process**. You use Javascript in there but they work totally different than the normal Javascript code, they can't attract with the DOM, they are not attached to a page, they are attached to a certain scope.
+
+What can you do in service workers then? - Well since they run in the background, they're really good at one thing, reacting to events. They can listen to incoming events either emitted by your Javascript code or by another server like web push notifications.
+
+![Service Workers](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/PWA/service_worker_intro.png)
+
+[TOP](#topics-covered)
+
+#### Events that Service Workers responds to
 
 
 
