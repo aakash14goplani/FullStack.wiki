@@ -2,5 +2,6 @@
 ### [HTML 5](HTML-5-Notes)
 ### [GitHub](GitHub-Notes)
 ### [Angular](Angular-Notes)
+### [PWA](PWA-Notes)
 ### [Node JS](Node-JS-Notes)
 ### [JavaScript](JavaScript-Notes)
