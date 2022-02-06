@@ -107,6 +107,7 @@ Need to add additional meta tags so that safari based devices are able to recogn
 * [Introduction to Service Workers](#introduction-to-service-workers)
 * [Events that Service Workers responds to](#events-that-service-workers-responds-to)
 * [Service Worker Lifecycle](#service-worker-lifecycle)
+* [Non Lifecycle Events](#non-lifecycle-events)
 
 ---
 
@@ -170,9 +171,26 @@ Project
          - favicon.ico
 ```
 
-We have an index.html file which loads an *app.js* file. In the *app.js* file, we can execute some code to register a service worker which lives in its own Javascript file. This is some code which tells the browser, hey the content of the *service-worker.js* file is Javascript but don't execute it right now as you do with all the other Javascript files, instead please take it and register it as a background process, as a service worker. During that registration, two lifecycle phases are reached-
+We have an *index.html* file which loads an *app.js* file. In the *app.js* file, we can execute some code to register a service worker which lives in its own Javascript file. This is some code which tells the browser, hey the content of the *service-worker.js* file is Javascript but don't execute it right now as you do with all the other Javascript files, instead please take it and register it as a background process, as a service worker.
+```js
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/service-worker.js').then(() => {
+    console.log('service worker registered');
+  });
+}
+```
+During that registration, two lifecycle phases are reached-
 1. the browser installs the service worker. During that it emits an **install** event which we can hook into to execute some code inside of the service worker whilst it is getting installed. 
 2. There is another event which is executed as soon as installation finishes, once the service worker is **activated**.
+```js
+this.addEventListener('install', (e) => {
+  console.log('Service Worker: Installed', e);
+});
+
+this.addEventListener('activate', (e) => {
+  console.log('Service Worker: Activated', e);
+});
+```
 
 Now it's not necessarily activated right after the installation finishes, it's activated as soon as it can be activated which depends on the question whether there is an old version of the service worker running or not. **Service workers will only get active if there is no old service worker instance running**, so you might need to close existing tabs and re-open them to install a new version of the service worker.
 
@@ -190,5 +208,32 @@ Once we have an activated service worker, it enters idle mode which means it's b
 After a time of idling around, it will terminate, this does not mean that it is uninstalled or unregistered, it just means it's kind of sleeping. You can wake it up though or actually it will wake up automatically as soon as events are coming in.
 
 ![lifecycle](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/PWA/service_worker_lifecycle.png)
+
+If we run the contents of service worker file now
+```js
+this.addEventListener('install', (e) => {
+  console.log('Service Worker: Installed', e);
+});
+
+this.addEventListener('activate', (e) => {
+  console.log('Service Worker: Activated', e);
+});
+```
+The code will react to the install and activate event and once we did so and reloaded the page, we see 'service worker registered' (from *app.js*) and 'Service Worker: Installed' (from service-worker.js*) message in the console and we can see installing service worker.
+
+The 'Service Worker: Activated' log is missing - shouldn't this execute once registration is done? Well actually since we have two separate threads here, *app.js*, your normal Javascript code in the service worker, Chrome can't guarantee the order here but in theory this executes after you installed the service worker, however you can't rely on this.
+
+Now it's important to understand if you have a tab open or if you have a window open with your page, then new service workers will get installed but not activated. The reason for this is that the page is maybe still communicating with the old service worker and activating a new one which might introduce breaking changes might break the running page. Therefore the way to activate a new version is to close the existing tab and reopen it so that you have
+all tabs closed, if you have multiple ones open, close all the tabs. Re-open it and now you see the new version is activated and running and in the console, you now see installing and then activating messages.
+
+This is crucial to understand, **if you change code in your service worker, you need to close all the existing tabs and open a new one to load the newest version.** Now when using the developer tools, there are shortcuts, you can check
+(1) *update and reload* - and then reload will have hard overwrite existing service workers, so you don't need to close that page.
+(2) click *unregistered and reload* to fetch a new version
+
+[TOP](#topics-covered)
+
+#### Non Lifecycle Events
+
+
 
 [TOP](#topics-covered)
