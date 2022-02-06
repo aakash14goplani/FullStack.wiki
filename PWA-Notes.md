@@ -106,6 +106,7 @@ Need to add additional meta tags so that safari based devices are able to recogn
 
 * [Introduction to Service Workers](#introduction-to-service-workers)
 * [Events that Service Workers responds to](#events-that-service-workers-responds-to)
+* [Service Worker Lifecycle](#service-worker-lifecycle)
 
 ---
 
@@ -154,7 +155,20 @@ if it can't be executed right now and you execute it once Internet connection wa
 
 #### Service Worker Lifecycle
 
-Let's understand how a service worker is registered.
+Let's understand how a service worker is registered. This is my project structure
+```
+Project
+   - public
+      - src
+         - css
+         - images
+         - js
+            - app.js
+         - index.html
+         - manifest.json
+         - service-worker.js
+         - favicon.ico
+```
 
 We have an index.html file which probably loads an app.js file,
 
@@ -289,5 +303,7 @@ This is the service worker lifecycle,
 now let's have a look at this in our code
 
 and let's see how we actually register, install and activate the service worker and what we have to watch
+
+![lifecycle](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/PWA/service_worker_lifecycle.png)
 
 [TOP](#topics-covered)
