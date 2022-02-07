@@ -6,7 +6,7 @@
 * [Non Lifecycle Events](#non-lifecycle-events)
 * [Enable USB debugging using Android device](#enable-usb-debugging-using-android-device)
 * [Adding Banner](#adding-banner)
-* [FAQs](#faqs]
+* [FAQs](#faqs)
 
 ---
 
