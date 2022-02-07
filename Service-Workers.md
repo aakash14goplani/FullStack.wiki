@@ -4,6 +4,7 @@
 * [Events that Service Workers responds to](#events-that-service-workers-responds-to)
 * [Service Worker Lifecycle](#service-worker-lifecycle)
 * [Non Lifecycle Events](#non-lifecycle-events)
+* [Enable USB debugging using Android device](#enable-usb-debugging-using-android-device)
 
 ---
 
@@ -164,6 +165,16 @@ It's important to understand that fetch is triggered by the actual page whilst i
 
 ***
 
+### Enable USB debugging using Android device
 
+1. [Enable developer options and USB debugging](https://developer.android.com/studio/debug/dev-options#enable)
+2. Connect mobile device to PC via USB
+3. Click "Ok" when prompted to "Use this device for USB debugging" on your smartphone
+4. Open `chrome://inspect/#devices` in chrome browser of your PC
+5. Make sure *Discover USB devices* is already checked
+6. Click on *Port forwarding button* -> enter URL of localhost (e.g. http://localhost:8080) -> mostly it is already entered. Click on checkbox "Enable Port Forwarding"
+7. You can now see localhost:8080 on your smartphone & when you click on *inspect* option in chrome browser under your mobile phone name, you will see new developer tools window pops up for your phone.
+
+[Reference](https://developer.chrome.com/docs/devtools/remote-debugging/)
 
 [TOP](#topics-covered)
