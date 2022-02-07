@@ -136,6 +136,34 @@ This is crucial to understand, **if you change code in your service worker, you 
 
 ### Non Lifecycle Events
 
+Another important event to be discussed here is `fetch` event. Fetch will get triggered whenever our web application fetches something. Example - load assets like the scripts, CSS etc.
+```js
+this.addEventListener('fetch', (e) => {
+  console.log('Service Worker: Fetch', e);
+});
+```
+
+If we reload, this won't activate the new service worker, it only installs it. Click on *Update and reload* option under *Application* tab and reload the page, now service worker is activated. Another important thing is, once you activated it, all pages are under control of the service worker except for the page you are currently on, you need to reload this once for the service worker to control this too. So if you reload one more time, you'll see that now we're fetching stuff here and we're emitting the fetch event therefore.
+
+We can use the event which gets passed into the event listener and there we can execute `respondWith`. This allows us to overwrite the data which gets sent back. Since service worker kind of acts as a network proxy, so every outgoing fetch request goes through the service worker and so does every response.
+
+Now if we don't do anything the response is simply passed on. However, if you add `respondWith`, you can basically overwrite with what you want to respond. If you `respondWith(null)` here and reload, we see it's showing us this site can't be reached window here for a brief second before it recovers simply because we return null initially here.
+
+Now if we return fetch event request here, which basically means return the fetch request and this is a promise, so this will automatically be parsed thereafter and this will also then use the response of this promise automatically, if we reload now, we don't get this in-between site not-reachable window because now it never has this point of time where it's not getting its data and where it then has to fallback to some browser mechanism.
+```js
+this.addEventListener('fetch', (e) => {
+  e.respondWith(null); // 
+  e.respondWith(event.request); //
+});
+```
+This has multiple benefits like we can intercept request and return different things depending on whether we have online access, if we have internet access or not, we can then use respond with to simply check the internet connection basically and return stuff from our cache or from the network.
+
+It's important to understand that fetch is triggered by the actual page whilst install and activate are triggered by the browser when the service worker is getting installed or was activated.
+
+[TOP](#topics-covered)
+
+***
+
 
 
 [TOP](#topics-covered)
