@@ -5,6 +5,7 @@
 * [Service Worker Lifecycle](#service-worker-lifecycle)
 * [Non Lifecycle Events](#non-lifecycle-events)
 * [Enable USB debugging using Android device](#enable-usb-debugging-using-android-device)
+* [Adding Banner](#adding-banner)
 
 ---
 
@@ -176,5 +177,45 @@ It's important to understand that fetch is triggered by the actual page whilst i
 7. You can now see localhost:8080 on your smartphone & when you click on *inspect* option in chrome browser under your mobile phone name, you will see new developer tools window pops up for your phone.
 
 [Reference](https://developer.chrome.com/docs/devtools/remote-debugging/)
+
+[TOP](#topics-covered)
+
+***
+
+### Adding Banner
+
+Defer the installation banner unless user interacts with your site
+
+```js
+// app.js file
+
+var deferredPrompt;
+
+this.addEventListener('beforeinstallprompt', (e) => {
+  console.log('beforeinstallprompt', e);
+  e.preventDefault();
+  deferredPrompt = e;
+  return false;
+});
+
+// feed.js file -> file on which you want to trigger installation banner
+function openCreatePostModal() {
+  createPostArea.style.display = 'block';
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choiceResult) => {
+      console.log(choiceResult.outcome);
+
+      if (choiceResult.outcome === 'dismissed') {
+        console.log('User cancelled installation');
+      } else {
+        console.log('User added to home screen');
+      }
+    });
+
+    deferredPrompt = null;
+  }
+}
+```
 
 [TOP](#topics-covered)
