@@ -7,3 +7,4 @@
 ### [MongoDB]()
 ### [Google Analytics]()
 ### [Ionic]()
+### [NgRx - RxJs](NGRX-RXJS)
