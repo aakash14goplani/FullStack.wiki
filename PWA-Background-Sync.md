@@ -9,3 +9,11 @@ graph TD;
    E --> F(Service Worker deletes data from indexedDB);
    F --> G(Done);
 ```
+
+![online](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/PWA/bg_sync_nw_online.png)
+
+---
+
+### When network is offline
+
+![offline](https://github.com/aakash14goplani/FullStack/blob/master/images/1.%20GitHub/PWA/bg_sync_nw_offline.png)
