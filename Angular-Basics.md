@@ -152,6 +152,8 @@ File Structure | File Name
 * The differential loading feature what you get out of the box and you do partly configure it in the `browserslist` file. 
 You tell Angular which browsers you want to support and this tells angular how it should build and optimize these different bundles.
 
+- List of generated files post [build](https://stackoverflow.com/a/60177764/3411606)
+
 ***
 
 ### Angular Libraries
