@@ -5,6 +5,8 @@
 
 ### Life Cycle Hooks
 
+- Follow [this blog](https://indepth.dev/posts/1494/complete-guide-angular-lifecycle-hooks)
+
 If a new component is created in Angular and of course Angular is responsible for creating these components when it finds one of our selectors for example, it will instantiate a new version of that component and add it into the DOM.   
 
 So once a new component is instantiated, Angular goes through a couple of different phases in this creation process and it will actually give us a chance to hook into these phases and execute some code.   
