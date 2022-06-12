@@ -79,7 +79,8 @@
 
 #### View Encapsulation & Shadow DOM
 
-[Official Angular Docs](https://angular.io/guide/view-encapsulation#view-encapsulation)   
+- [Official Angular Docs](https://angular.io/guide/view-encapsulation#view-encapsulation)  
+- [Host-Context, Host, NG-DEEP](https://blog.angular-university.io/angular-host-context/) 
 
 * The shadow DOM is a technology not supported by all browsers where each element has its kind of own shadow DOM behind it, where you then could assign styles to each element. Shadow DOM allows hidden DOM trees to be attached to elements in the regular DOM tree
 * [More Reading](https://developer.mozilla.org/en-US/docs/Web/Web_Components/Using_shadow_DOM)
