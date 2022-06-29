@@ -936,6 +936,7 @@ URL | Pattern
 [smashingmagazine](https://www.smashingmagazine.com/2018/11/a-complete-guide-to-routing-in-angular/)   
 [codecraft](https://codecraft.tv/courses/angular/routing/route-configuration/)   
 [angularindepth](https://blog.angularindepth.com/the-three-pillars-of-angular-routing-angular-router-series-introduction-fb34e4e8758e)   
-[imp - tektutorialshub](https://www.tektutorialshub.com/angular-2-tutorial)
+[imp - tektutorialshub](https://www.tektutorialshub.com/angular-2-tutorial)   
+[stackoverflow - pathmact: prefix vs full](https://stackoverflow.com/a/62476799/3411606)
 
 [^ Back to Top ^](#topics-covered)
